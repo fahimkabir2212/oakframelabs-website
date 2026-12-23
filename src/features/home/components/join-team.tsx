@@ -10,7 +10,7 @@ export function JoinTeam() {
         <p className="max-w-[400px]">
           Work on client projects and on our own products, with a team of engineers and designers.
         </p>
-        <ButtonLink className="mt-2 self-start" href="/careers" tone="on-blue">
+        <ButtonLink className="mt-2 self-start" href="/careers">
           See open roles
         </ButtonLink>
       </div>

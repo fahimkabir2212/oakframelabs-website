@@ -2,26 +2,23 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowIcon } from "./icons";
 
-type Tone = "default" | "dark" | "on-blue";
-
-const base =
-  "group/button inline-flex cursor-pointer text-md/none font-medium whitespace-nowrap";
-
-const tones: Record<Tone, { text: string; label: string; icon: string }> = {
-  default: { text: "text-ink", label: "bg-mist", icon: "bg-blue" },
-  dark: { text: "text-mist", label: "bg-ink", icon: "bg-blue" },
-  "on-blue": { text: "text-ink", label: "bg-mist", icon: "bg-ink" },
+const tones = {
+  /** For dark and blue backgrounds. */
+  default: "bg-mist text-ink",
+  /** For light backgrounds. */
+  dark: "bg-ink text-mist",
 };
 
-function ButtonFace({ tone, children }: { tone: Tone; children: ReactNode }) {
-  const { label, icon } = tones[tone];
+type Tone = keyof typeof tones;
 
+const base =
+  "group/button inline-flex h-11 cursor-pointer items-center gap-2 rounded-full pr-4 pl-5 text-md/none font-medium whitespace-nowrap";
+
+function ButtonContent({ children }: { children: ReactNode }) {
   return (
     <>
-      <span className={`flex h-11 items-center rounded-[22px] px-5 ${label}`}>{children}</span>
-      <ArrowIcon
-        className={`size-11 shrink-0 p-3.5 text-white transition-transform duration-250 ease-[ease] group-hover/button:translate-x-1 ${icon}`}
-      />
+      {children}
+      <ArrowIcon className="size-4 shrink-0 transition-transform duration-250 ease-[ease] group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5" />
     </>
   );
 }
@@ -42,27 +39,27 @@ export function ButtonLink({
   children,
   ...props
 }: ButtonLinkProps) {
-  const classes = `${base} ${tones[tone].text} ${className}`;
+  const classes = `${base} ${tones[tone]} ${className}`;
 
   if (href.startsWith("#")) {
     return (
       <a href={href} className={classes} {...props}>
-        <ButtonFace tone={tone}>{children}</ButtonFace>
+        <ButtonContent>{children}</ButtonContent>
       </a>
     );
   }
 
   return (
     <Link href={href} className={classes} {...props}>
-      <ButtonFace tone={tone}>{children}</ButtonFace>
+      <ButtonContent>{children}</ButtonContent>
     </Link>
   );
 }
 
 export function SubmitButton({ tone = "default", children }: { tone?: Tone; children: ReactNode }) {
   return (
-    <button type="submit" className={`${base} ${tones[tone].text} self-start justify-self-start`}>
-      <ButtonFace tone={tone}>{children}</ButtonFace>
+    <button type="submit" className={`${base} ${tones[tone]} self-start justify-self-start`}>
+      <ButtonContent>{children}</ButtonContent>
     </button>
   );
 }
