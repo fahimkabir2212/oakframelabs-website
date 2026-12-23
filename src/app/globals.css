@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 /* Global colours, text sizes, fonts and spacing */
 @import "../shared/styles/token.css";
@@ -7,6 +8,9 @@
 /* Raw CSS, only for what Tailwind classes don't express well */
 @import "../shared/styles/select.css";
 @import "../shared/styles/glow.css";
+@import "../shared/styles/page-transition.css";
+@import "../shared/styles/scrollbar.css";
 @import "../features/home/styles/design-art.css";
+@import "../features/home/styles/art-motion.css";
 @import "../features/work/styles/stepped-frame.css";
 @import "../features/products/styles/uptime.css";

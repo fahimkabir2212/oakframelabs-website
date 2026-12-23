@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/shared/components/reveal";
+import { TileStage } from "./tile-stage";
 
 const tones = {
   light: {
@@ -27,15 +29,17 @@ export function ServiceTile({
   children,
 }: ServiceTileProps) {
   return (
-    <article
-      className={`relative h-[400px] overflow-hidden border sm:h-[440px]  ${tones[tone].tile} ${wide ? "sm:col-span-2" : ""}`}
-    >
-      {children}
-      <div className="absolute inset-x-6 bottom-6 flex flex-col gap-1.5 sm:inset-x-8 sm:bottom-[30px]">
-        <h3 className="text-title">{title}</h3>
-        <p className={`max-w-[300px] ${tones[tone].text}`}>{text}</p>
-      </div>
-    </article>
+    <Reveal className={`group/tile ${wide ? "sm:col-span-2" : ""}`}>
+      <TileStage
+        className={`relative h-[400px] overflow-hidden border transition-[translate,box-shadow] duration-500 ease-smooth group-hover/tile:shadow-lift motion-safe:group-hover/tile:-translate-y-1.5 sm:h-[440px] ${tones[tone].tile}`}
+      >
+        {children}
+        <div className="absolute inset-x-6 bottom-6 flex flex-col gap-1.5 sm:inset-x-8 sm:bottom-[30px]">
+          <h3 className="text-title">{title}</h3>
+          <p className={`max-w-[300px] ${tones[tone].text}`}>{text}</p>
+        </div>
+      </TileStage>
+    </Reveal>
   );
 }
 
@@ -53,7 +57,7 @@ type TileArtProps = {
 export function TileArt({ className = "", fadeClass, children }: TileArtProps) {
   return (
     <div
-      className={`absolute inset-x-0 top-0 h-[268px] overflow-hidden sm:h-[290px] ${fadeClass ? `${fade} ${fadeClass}` : ""} ${className}`}
+      className={`absolute inset-x-0 top-0 h-[268px] overflow-hidden transition-[scale] duration-700 ease-smooth motion-safe:group-hover/tile:scale-[1.03] sm:h-[290px] ${fadeClass ? `${fade} ${fadeClass}` : ""} ${className}`}
       aria-hidden="true"
     >
       {children}

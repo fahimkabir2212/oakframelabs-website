@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/shared/components/button";
+import { Reveal } from "@/shared/components/reveal";
 import { Section } from "@/shared/components/section";
 import type { Product } from "../data/products";
 import { ProductPicture } from "./product-picture";
@@ -19,7 +20,7 @@ export function ProductSection({ product, alternate }: ProductSectionProps) {
       light={alternate}
       contentClass={`grid grid-cols-1 items-center gap-split ${columns}`}
     >
-      <div className="flex flex-col gap-[18px]">
+      <Reveal className="flex flex-col gap-[18px]">
         <h2>{product.name}</h2>
         <p className="max-w-[440px] text-quiet">{product.description}</p>
         <ul className="pt-2 text-md">
@@ -35,11 +36,10 @@ export function ProductSection({ product, alternate }: ProductSectionProps) {
         >
           Ask for a demo
         </ButtonLink>
-      </div>
-      <ProductPicture
-        id={product.id}
-        className={`h-[360px] sm:h-[380px] md:h-[460px] ${alternate ? "md:-order-1" : ""}`}
-      />
+      </Reveal>
+      <Reveal className={alternate ? "md:-order-1" : ""}>
+        <ProductPicture id={product.id} className="h-[360px] sm:h-[380px] md:h-[460px]" />
+      </Reveal>
     </Section>
   );
 }

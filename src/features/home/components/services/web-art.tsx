@@ -28,15 +28,16 @@ export function WebArt() {
           </div>
           <div className="flex-1 px-5 py-3.5 text-sm/[26px]">
             <strong className="block pb-2.5 text-base font-semibold">Orders</strong>
-            {orders.map(({ number, status, total }) => (
+            {orders.map(({ number, status, total }, index) => (
               <div
-                className="grid h-[43px] grid-cols-[86px_110px_80px] items-center border-t border-hairline"
+                className="grid h-[43px] animate-art-rise grid-cols-[86px_110px_80px] items-center border-t border-hairline"
                 key={number}
+                style={{ animationDelay: `${450 + index * 110}ms` }}
               >
                 <b className="font-medium">{number}</b>
                 <span
                   className={`justify-self-start rounded-[11px] px-2.5 text-xs/[22px] font-medium ${
-                    status === "Packing" ? "bg-[#e0e8ff] text-[#2447c4]" : "bg-[#d9eeec] text-[#1f6964]"
+                    status === "Packing" ? "animate-art-status bg-[#e0e8ff] text-[#2447c4] [animation-delay:1350ms]" : "bg-[#d9eeec] text-[#1f6964]"
                   }`}
                 >
                   {status}

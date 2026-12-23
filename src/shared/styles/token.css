@@ -73,7 +73,23 @@
   --spacing-split: clamp(32px, 6vw, 88px);
 
   --shadow-lift: 0 18px 40px rgb(11 12 15 / 0.12);
+
+  /* Motion: ease-smooth and animate-rise */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-rise: rise 900ms var(--ease-smooth) backwards;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
 }
+
+/* first-load: until the visitor opens another page. page-change: while one page
+   turns into the next. */
+@custom-variant first-load (:root:not([data-navigated]) &);
+@custom-variant page-change (:root:active-view-transition &);
 
 /* Fonts, and colours that follow the section they are used in */
 @theme inline {

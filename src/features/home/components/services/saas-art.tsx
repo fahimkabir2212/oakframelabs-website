@@ -39,17 +39,17 @@ export function SaasArt() {
         </div>
         <div className={`flex-1 px-5 pt-[18px] sm:px-[26px] sm:pt-[22px] ${panel}`}>
           <div className="flex justify-between text-sm text-quiet-dark">
-            Monthly revenue<b className="font-medium text-[#7fd0ca]">+18%</b>
+            Monthly revenue<b className="animate-art-pop font-medium [animation-delay:1500ms] text-[#7fd0ca]">+18%</b>
           </div>
           <strong className="block text-[28px]/[38px] font-semibold tracking-[-0.02em]">
             $64,200
           </strong>
           <div className="flex h-[134px] items-end gap-2.5 pt-4 sm:h-[226px]">
-            {months.map((height) => (
+            {months.map((height, index) => (
               <i
                 key={height}
-                className="flex-1 rounded-t-md bg-slate last:bg-blue"
-                style={{ height: `${height}%` }}
+                className="flex-1 origin-bottom animate-art-grow rounded-t-md bg-slate last:bg-blue"
+                style={{ height: `${height}%`, animationDelay: `${450 + index * 80}ms` }}
               />
             ))}
           </div>

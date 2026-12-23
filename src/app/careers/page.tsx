@@ -15,6 +15,8 @@ import markSide from "@/features/careers/assets/mark-side.webp";
 import { ButtonLink } from "@/shared/components/button";
 import { Columns, Steps } from "@/shared/components/columns";
 import { Lead, PageHero } from "@/shared/components/page-hero";
+import { PageTransition } from "@/shared/components/page-transition";
+import { Reveal } from "@/shared/components/reveal";
 import { Section } from "@/shared/components/section";
 
 export const metadata: Metadata = {
@@ -42,41 +44,48 @@ export default function Page() {
           <ButtonLink href="#roles">View open roles</ButtonLink>
         </div>
       </PageHero>
+      <PageTransition>
+        <Section id="roles" light>
+          <RoleFilter
+            teams={teams}
+            roles={roles.map((role, index) => ({
+              id: role.title,
+              team: role.team,
+              content: <RoleDetails role={role} open={index === 0} />,
+            }))}
+          />
+        </Section>
 
-      <Section id="roles" light>
-        <RoleFilter
-          teams={teams}
-          roles={roles.map((role, index) => ({
-            id: role.title,
-            team: role.team,
-            content: <RoleDetails role={role} open={index === 0} />,
-          }))}
-        />
-      </Section>
+        <Section>
+          <Reveal>
+            <h2>Working at Oakframe Labs</h2>
+          </Reveal>
+          <Columns items={benefits} />
+        </Section>
 
-      <Section>
-        <h2>Working at Oakframe Labs</h2>
-        <Columns items={benefits} />
-      </Section>
+        <Section spacing="joined">
+          <Reveal>
+            <h2>How we hire</h2>
+          </Reveal>
+          <Steps items={hiringSteps} />
+        </Section>
 
-      <Section spacing="joined">
-        <h2>How we hire</h2>
-        <Steps items={hiringSteps} />
-      </Section>
-
-      <Section
-        id="apply"
-        light
-        contentClass="grid grid-cols-1 gap-split md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
-      >
-        <div>
-          <h2 className="mb-3">Apply</h2>
-          <p className="max-w-[360px] text-quiet">
-            Tell us a little about yourself. If no role fits, send an open application.
-          </p>
-        </div>
-        <ApplicationForm />
-      </Section>
+        <Section
+          id="apply"
+          light
+          contentClass="grid grid-cols-1 gap-split md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
+        >
+          <Reveal>
+            <h2 className="mb-3">Apply</h2>
+            <p className="max-w-[360px] text-quiet">
+              Tell us a little about yourself. If no role fits, send an open application.
+            </p>
+          </Reveal>
+          <Reveal>
+            <ApplicationForm />
+          </Reveal>
+        </Section>
+      </PageTransition>
     </ChosenRoleProvider>
   );
 }

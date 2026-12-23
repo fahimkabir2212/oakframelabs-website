@@ -1,0 +1,73 @@
+/* Raw CSS: the transition between pages. Tailwind has no classes for these
+   browser-made snapshots. See page-transition.tsx.
+   Nothing travels: --page-scroll is how far the old page was scrolled, and keeps
+   its snapshots where they were on screen while the new page starts at the top. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Header area: only its height changes, and the gradient blends into itself */
+::view-transition-group(.page-hero) {
+  overflow: clip;
+  transform: none !important;
+  animation-duration: 650ms;
+  animation-timing-function: var(--ease-smooth);
+}
+
+::view-transition-old(.page-hero),
+::view-transition-new(.page-hero) {
+  animation-duration: 450ms;
+}
+
+::view-transition-old(.page-hero),
+::view-transition-old(.page-hero-text),
+::view-transition-old(site-header) {
+  translate: 0 calc(-1 * var(--page-scroll, 0px));
+}
+
+/* Its text: the old one fades out, then the new one fades in */
+::view-transition-group(.page-hero-text) {
+  animation: none;
+}
+
+::view-transition-old(.page-hero-text),
+::view-transition-old(.page) {
+  animation: page-out 200ms ease-out both;
+}
+
+::view-transition-new(.page-hero-text) {
+  animation: page-in 450ms ease-out 170ms both;
+}
+
+/* The page below follows */
+::view-transition-new(.page) {
+  animation: page-in 550ms ease-out 200ms both;
+}
+
+/* Logo, menu and scrollbar stay above both pages */
+::view-transition-group(site-header),
+::view-transition-group(scrollbar) {
+  animation: none;
+  z-index: 100;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

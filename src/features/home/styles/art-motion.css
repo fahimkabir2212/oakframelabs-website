@@ -1,0 +1,76 @@
+/* The small animations inside the service tiles. Each one ends on the finished
+   picture. Delays are set where they are used, with [animation-delay:…]. */
+@theme {
+  --animate-art-rise: art-rise 700ms var(--ease-smooth) both;
+  --animate-art-pop: art-pop 500ms var(--ease-smooth) both;
+  --animate-art-grow: art-grow 900ms var(--ease-smooth) both;
+  --animate-art-status: art-status 700ms ease-out both;
+  --animate-art-cursor: art-cursor 1000ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-art-press: art-press 360ms ease-in-out both;
+
+  /* Slides up into place */
+  @keyframes art-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes art-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
+
+  /* A bar of the chart */
+  @keyframes art-grow {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  /* An order changes from grey to its new status */
+  @keyframes art-status {
+    from {
+      background-color: var(--color-hairline);
+      color: var(--color-edge);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  /* From the picture down to the button */
+  @keyframes art-cursor {
+    from {
+      opacity: 0;
+      transform: translate(-84px, -128px);
+    }
+    25% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes art-press {
+    50% {
+      transform: scale(0.94);
+    }
+  }
+}
+
+/* Raw CSS: wait for the tile to be on screen, see tile-stage.tsx */
+.tile-stage:not([data-playing]) * {
+  animation-play-state: paused;
+}
+
+/* Without JavaScript and on paper, show the finished pictures */
+@media (scripting: none), print {
+  .tile-stage * {
+    animation: none !important;
+  }
+}

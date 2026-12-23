@@ -1,4 +1,5 @@
 import { Steps } from "@/shared/components/columns";
+import { Reveal } from "@/shared/components/reveal";
 import { Section } from "@/shared/components/section";
 
 // Sample process. Check it before launch.
@@ -12,7 +13,9 @@ const steps = [
 export function HowWeWork() {
   return (
     <Section light>
-      <h2>How we work</h2>
+      <Reveal>
+        <h2>How we work</h2>
+      </Reveal>
       <Steps items={steps} />
     </Section>
   );

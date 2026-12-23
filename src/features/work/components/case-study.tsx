@@ -1,3 +1,4 @@
+import { Reveal } from "@/shared/components/reveal";
 import type { Project } from "../data/projects";
 import { ProjectPicture } from "./project-picture";
 
@@ -36,8 +37,10 @@ export function CaseStudy({ project, pictureHeight, layout = "default" }: CaseSt
 
   return (
     <article className={`grid grid-cols-1 items-center ${classes.article}`}>
-      <ProjectPicture id={project.id} height={pictureHeight} className={classes.picture} />
-      <div className={classes.text}>
+      <Reveal className={classes.picture}>
+        <ProjectPicture id={project.id} height={pictureHeight} />
+      </Reveal>
+      <Reveal className={classes.text}>
         <div className="flex flex-col gap-1.5">
           <p className="text-sm text-quiet">{project.category}</p>
           <h2 className="text-title">{project.title}</h2>
@@ -50,7 +53,7 @@ export function CaseStudy({ project, pictureHeight, layout = "default" }: CaseSt
           <h3>What we built</h3>
           <p className="text-quiet">{project.solution}</p>
         </div>
-      </div>
+      </Reveal>
     </article>
   );
 }

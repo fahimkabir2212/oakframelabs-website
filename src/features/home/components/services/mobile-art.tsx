@@ -16,8 +16,8 @@ export function MobileArt() {
           </div>
         </div>
       </div>
-      <div className="absolute top-[184px] left-1/2 -ml-14 flex w-[212px] items-center gap-3 rounded-2xl bg-white p-3 text-sm/5 whitespace-nowrap text-quiet-light shadow-[0_8px_20px_rgb(5_6_8/0.22)] sm:top-[200px] sm:-ml-[30px]">
-        <CheckIcon className="size-[34px] shrink-0 rounded-[10px] bg-teal p-2 text-white" />
+      <div className="absolute top-[184px] left-1/2 -ml-14 flex w-[212px] animate-art-rise [animation-delay:700ms] items-center gap-3 rounded-2xl bg-white p-3 text-sm/5 whitespace-nowrap text-quiet-light shadow-[0_8px_20px_rgb(5_6_8/0.22)] sm:top-[200px] sm:-ml-[30px]">
+        <CheckIcon className="size-[34px] animate-art-pop [animation-delay:1100ms] shrink-0 rounded-[10px] bg-teal p-2 text-white" />
         <div>
           <b className="block font-semibold text-ink">Payment received</b>$240.00 from Maya
         </div>

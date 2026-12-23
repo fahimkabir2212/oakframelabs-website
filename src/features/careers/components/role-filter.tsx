@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { Reveal } from "@/shared/components/reveal";
 import type { Team } from "../data/roles";
 
 type RoleFilterProps = {
@@ -15,7 +16,7 @@ export function RoleFilter({ teams, roles }: RoleFilterProps) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-3">
+      <Reveal className="flex flex-wrap items-center justify-between gap-x-16 gap-y-3">
         <h2>Open roles</h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filter roles by team">
           {[null, ...teams].map((option) => (
@@ -30,14 +31,14 @@ export function RoleFilter({ teams, roles }: RoleFilterProps) {
             </button>
           ))}
         </div>
-      </div>
-      <div className="border-b border-line-light">
+      </Reveal>
+      <Reveal className="border-b border-line-light">
         {roles.map((role) => (
           <div key={role.id} hidden={team !== null && role.team !== team}>
             {role.content}
           </div>
         ))}
-      </div>
+      </Reveal>
     </>
   );
 }

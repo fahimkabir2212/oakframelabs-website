@@ -1,0 +1,31 @@
+/* Raw CSS: the page's own scrollbar gives way to scrollbar.tsx where there is a
+   mouse. Touch screens, forced colours and pages without JavaScript keep it. */
+.scrollbar {
+  display: none;
+}
+
+@media (scripting: enabled) and (pointer: fine) and (forced-colors: none) {
+  html {
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar {
+    display: block;
+  }
+}
+
+@media print {
+  .scrollbar {
+    display: none;
+  }
+}
+
+/* Text areas that scroll */
+textarea {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-edge) transparent;
+}

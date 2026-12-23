@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <PageHero
-      sizeClass="pt-[120px]"
-      contentClass="grid grid-cols-1 content-center gap-x-[clamp(40px,6.7vw,96px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"
+      sizeClass="pt-18"
+      contentClass="grid grid-cols-1 content-center pt-12 sm:pt-0 gap-x-[clamp(40px,6.7vw,96px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"
     >
       <div className="flex flex-col gap-6">
         <h1 className="max-w-[420px]">Tell us about your project</h1>

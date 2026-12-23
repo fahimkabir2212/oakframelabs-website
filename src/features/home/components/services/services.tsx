@@ -1,3 +1,4 @@
+import { Reveal } from "@/shared/components/reveal";
 import { Section } from "@/shared/components/section";
 import { AiArt } from "./ai-art";
 import { DesignArt } from "./design-art";
@@ -9,12 +10,12 @@ import { WebArt } from "./web-art";
 export function Services() {
   return (
     <Section light>
-      <div className="flex flex-col items-center gap-3 text-center">
+      <Reveal className="flex flex-col items-center gap-3 text-center">
         <h2>One team for your whole product</h2>
         <p className="text-balance text-quiet">
           We design, build and support it from start to finish.
         </p>
-      </div>
+      </Reveal>
       <div className="grid grid-flow-dense grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         <ServiceTile
           title="Product design"

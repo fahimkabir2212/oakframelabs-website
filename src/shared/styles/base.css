@@ -1,9 +1,5 @@
 /* Defaults for plain elements. Tailwind classes always win over these. */
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     overflow-x: clip;
     background: var(--color-ink);
@@ -48,10 +44,6 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {

@@ -37,12 +37,12 @@ export function DesignArt() {
         </strong>
         <i className={`w-[82%] ${textLine}`} />
         <i className={`w-[60%] ${textLine}`} />
-        <b className="mt-[13px] block rounded-[15px] bg-blue text-center text-xs/[29px] font-medium text-white">
+        <b className="mt-[13px] block animate-art-press [animation-delay:1650ms] rounded-[15px] bg-blue text-center text-xs/[29px] font-medium text-white">
           Book a desk
         </b>
-        <div className="selection-handles absolute -inset-1.5 border-[1.5px] border-blue" />
+        <div className="selection-handles animate-art-rise [animation-delay:350ms] absolute -inset-1.5 border-[1.5px] border-blue" />
         <svg
-          className="absolute top-[196px] right-2 size-6 sm:top-[212px] sm:right-auto sm:left-32"
+          className="absolute top-[196px] animate-art-cursor [animation-delay:650ms] right-2 size-6 sm:top-[212px] sm:right-auto sm:left-32"
           viewBox="0 0 24 24"
         >
           <path
