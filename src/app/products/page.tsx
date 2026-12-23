@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ProductSection, products } from "@/features/products";
-import ribbons from "@/shared/assets/ribbons.webp";
 import { Lead, PageHero } from "@/shared/components/page-hero";
 
 export const metadata: Metadata = {
@@ -11,7 +10,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero image={ribbons} imageClass="object-[50%_70%] opacity-70">
+      <PageHero>
         <h1 className="max-w-[560px]">Software products built by our team</h1>
         <Lead>Ready to use from day one, and open to customization for your business.</Lead>
       </PageHero>

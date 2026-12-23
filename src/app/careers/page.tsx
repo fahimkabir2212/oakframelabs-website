@@ -12,7 +12,6 @@ import {
   teams,
 } from "@/features/careers";
 import markSide from "@/features/careers/assets/mark-side.webp";
-import ribbons from "@/shared/assets/ribbons.webp";
 import { ButtonLink } from "@/shared/components/button";
 import { Columns, Steps } from "@/shared/components/columns";
 import { Lead, PageHero } from "@/shared/components/page-hero";
@@ -26,12 +25,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ChosenRoleProvider initialRole={roles[0]?.title ?? openApplication}>
-      <PageHero
-        image={ribbons}
-        flip
-        imageClass="object-[50%_60%] opacity-62"
-        sizeClass="min-h-[660px] pt-18 sm:min-h-[600px]"
-      >
+      <PageHero sizeClass="min-h-[660px] pt-18 sm:min-h-[600px]">
         <Image
           className="absolute top-1 right-3 -z-1 h-auto w-[270px] sm:top-5 sm:right-5 sm:w-[34vw] lg:w-[min(440px,38vw)]"
           src={markSide}

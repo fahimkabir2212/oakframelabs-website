@@ -33,7 +33,7 @@ Raw CSS is kept for these parts only:
 
 - `shared/styles/base.css`: defaults for headings, paragraphs and focus outlines
 - `shared/styles/select.css`: the arrow of select fields
-- `features/home/styles/glow.css`: the animated gradient
+- `shared/styles/glow.css`: the animated gradient of the page headers
 - `features/home/styles/design-art.css`: dotted canvas and selection handles
 - `features/work/styles/stepped-frame.css`: pictures cut with the logo's stepped corner
 - `features/products/styles/uptime.css`: uptime bars

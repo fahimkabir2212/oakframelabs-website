@@ -1,4 +1,4 @@
-/* Raw CSS: the animated gradient of the home hero. Each light is one soft
+/* Raw CSS: the animated gradient of every page header. Each light is one soft
    ellipse that drifts. To change the pace, edit the seconds of an animation. */
 @layer components {
   .glow { position: absolute; inset: 0; overflow: hidden; background: #0b0d12; }

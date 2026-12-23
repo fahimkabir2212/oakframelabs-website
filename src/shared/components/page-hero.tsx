@@ -1,12 +1,7 @@
-import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import { AnimatedGradient } from "./animated-gradient";
 
 type PageHeroProps = {
-  image: StaticImageData;
-  /** Mirrors the background picture. */
-  flip?: boolean;
-  /** Extra classes for the background picture, such as its position. */
-  imageClass?: string;
   /** Height and top padding. Replaces the default. */
   sizeClass?: string;
   /** Layout of the content. Replaces the default column. */
@@ -14,26 +9,21 @@ type PageHeroProps = {
   children: ReactNode;
 };
 
-/** The hero of every page but the home page: a picture that fades into the page below. */
+/**
+ * The hero of every page but the home page: the same animated gradient, fading
+ * into the page below. On a short page it
+ * grows, so that the footer sits at the bottom of the screen.
+ */
 export function PageHero({
-  image,
-  flip = false,
-  imageClass = "",
   sizeClass = "min-h-[400px] pt-18 sm:min-h-[480px]",
   contentClass = "flex flex-col justify-end gap-6 sm:justify-center",
   children,
 }: PageHeroProps) {
   return (
     <section
-      className={`relative flex overflow-hidden bg-deep px-gutter pb-10 after:absolute after:inset-x-0 after:top-[38%] after:bottom-0 after:bg-[linear-gradient(transparent,rgb(11_12_15/0.9)_55%,var(--color-ink))] sm:pt-22 sm:pb-16 sm:after:top-[60%] sm:after:bg-[linear-gradient(transparent,var(--color-ink))] ${sizeClass}`}
+      className={`relative flex shrink-0 grow overflow-hidden bg-deep px-gutter pb-10 after:absolute after:inset-x-0 after:top-[55%] after:bottom-0 after:bg-[linear-gradient(transparent,var(--color-ink))] sm:pt-22 sm:pb-16 ${sizeClass}`}
     >
-      <Image
-        className={`absolute inset-0 size-full object-cover ${flip ? "-scale-x-100" : ""} ${imageClass}`}
-        src={image}
-        alt=""
-        sizes="100vw"
-        preload
-      />
+      <AnimatedGradient />
       <div className={`relative z-1 mx-auto max-w-page flex-1 ${contentClass}`}>{children}</div>
     </section>
   );

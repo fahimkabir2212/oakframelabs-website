@@ -1,17 +1,11 @@
+import { AnimatedGradient } from "@/shared/components/animated-gradient";
 import { ButtonLink } from "@/shared/components/button";
 import { TextLink } from "@/shared/components/text-link";
-
-/** The soft lights of the animated gradient. Their colours and pace are in glow.css. */
-const lights = ["navy", "sky", "left", "blue", "teal", "orange"];
 
 export function HomeHero() {
   return (
     <section className="relative flex min-h-[760px] overflow-hidden bg-deep px-gutter pt-18 pb-10 after:absolute after:inset-x-0 after:top-[55%] after:bottom-0 after:bg-[linear-gradient(transparent,var(--color-ink))] sm:min-h-[800px] sm:pt-22 sm:pb-14">
-      <div className="glow" aria-hidden="true">
-        {lights.map((light) => (
-          <i key={light} className={light} />
-        ))}
-      </div>
+      <AnimatedGradient />
       <div className="relative z-1 mx-auto flex max-w-page flex-1 flex-col justify-end gap-7 sm:gap-12">
         <h1 className="max-w-[720px] text-display">We design and build custom software</h1>
         <div className="flex flex-col items-start justify-between gap-x-12 gap-y-8 lg:flex-row lg:items-center">

@@ -6,7 +6,7 @@
 
 /* Raw CSS, only for what Tailwind classes don't express well */
 @import "../shared/styles/select.css";
-@import "../features/home/styles/glow.css";
+@import "../shared/styles/glow.css";
 @import "../features/home/styles/design-art.css";
 @import "../features/work/styles/stepped-frame.css";
 @import "../features/products/styles/uptime.css";

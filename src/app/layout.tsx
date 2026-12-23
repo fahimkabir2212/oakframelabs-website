@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
-      <body>
+      <body className="flex min-h-svh flex-col">
         <a
           className="absolute -top-15 left-4 z-20 bg-mist px-4 py-2.5 text-ink underline focus:top-4"
           href="#main"
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main">{children}</main>
+        <main id="main" className="flex grow flex-col">{children}</main>
         <SiteFooter />
       </body>
     </html>

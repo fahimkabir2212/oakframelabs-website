@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { CaseStudy, projects } from "@/features/work";
-import light from "@/shared/assets/light.webp";
 import { ButtonLink } from "@/shared/components/button";
 import { Lead, PageHero } from "@/shared/components/page-hero";
 import { Section } from "@/shared/components/section";
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero image={light} flip>
+      <PageHero>
         <h1 className="max-w-[560px]">Software we have designed and built</h1>
         <Lead>Web platforms, mobile apps and AI tools for companies at different stages.</Lead>
       </PageHero>
