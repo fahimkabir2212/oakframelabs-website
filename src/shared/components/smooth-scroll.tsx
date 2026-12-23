@@ -12,6 +12,12 @@ export function jumpTo(top: number) {
   else window.scrollTo({ top, behavior: "instant" });
 }
 
+/** Holds the page still while something lies over it. */
+export function lockScroll(locked: boolean) {
+  if (locked) lenis?.stop();
+  else lenis?.start();
+}
+
 /**
  * Client component: eases mouse wheel, trackpad and keyboard scrolling. Touch screens keep
  * their own scrolling, and Lenis steps aside for visitors who prefer reduced motion.
