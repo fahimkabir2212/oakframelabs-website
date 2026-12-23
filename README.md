@@ -41,6 +41,16 @@ Raw CSS is kept for these parts only:
 - `features/work/styles/stepped-frame.css`: pictures cut with the logo's stepped corner
 - `features/products/styles/uptime.css`: uptime bars
 
+## Search engines and shared links
+
+- `src/shared/config/site.ts` has the live address, `url`. The sitemap, robots.txt, canonical
+  links, structured data and share images all use it.
+- Every `page.tsx` sets its title and description with `pageMetadata` and has an
+  `opengraph-image.tsx` next to it, the picture shown when its link is shared.
+- `src/app/sitemap.ts` lists the pages, and `src/app/robots.ts` makes robots.txt.
+- The sample projects, products and roles are left out of the structured data
+  (`src/shared/seo/structured-data.tsx`). Add them once they are real.
+
 ## Motion
 
 - Wrap content in `Reveal` to fade it in on scroll. Cards that arrive together follow
@@ -66,7 +76,8 @@ Everything is a server component except these, which need the browser:
 
 ## Before launch
 
-1. Forms: set the addresses in `src/shared/config/forms.ts`. Until then the forms
+1. Address: set `url` in `src/shared/config/site.ts` to the live address.
+2. Forms: set the addresses in `src/shared/config/forms.ts`. Until then the forms
    say that nothing was sent.
-2. Replace the sample content in `features/work/data`, `features/products/data`,
+3. Replace the sample content in `features/work/data`, `features/products/data`,
    `features/careers/data` and `features/home/components/how-we-work.tsx`.

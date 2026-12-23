@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import {
   ApplicationForm,
@@ -18,15 +17,20 @@ import { Lead, PageHero } from "@/shared/components/page-hero";
 import { PageTransition } from "@/shared/components/page-transition";
 import { Reveal } from "@/shared/components/reveal";
 import { Section } from "@/shared/components/section";
+import { pageMetadata } from "@/shared/seo/metadata";
+import { BreadcrumbStructuredData } from "@/shared/seo/structured-data";
 
-export const metadata: Metadata = {
-  title: "Careers",
-  description: "Open roles at Oakframe Labs, what working here is like and how we hire.",
-};
+export const metadata = pageMetadata({
+  title: "Software engineering and design careers",
+  description:
+    "Join a team of software engineers and designers working on client projects and our own products. See open roles, what working here is like and how we hire.",
+  path: "/careers",
+});
 
 export default function Page() {
   return (
     <ChosenRoleProvider initialRole={roles[0]?.title ?? openApplication}>
+      <BreadcrumbStructuredData name="Careers" path="/careers" />
       <PageHero sizeClass="min-h-[660px] pt-18 sm:min-h-[600px]">
         <Image
           className="absolute top-1 right-3 -z-1 h-auto w-[270px] sm:top-5 sm:right-5 sm:w-[34vw] lg:w-[min(440px,38vw)]"

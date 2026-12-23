@@ -1,19 +1,23 @@
-import type { Metadata } from "next";
 import { CaseStudy, projects } from "@/features/work";
 import { ButtonLink } from "@/shared/components/button";
 import { Lead, PageHero } from "@/shared/components/page-hero";
 import { PageTransition } from "@/shared/components/page-transition";
 import { Reveal } from "@/shared/components/reveal";
 import { Section } from "@/shared/components/section";
+import { pageMetadata } from "@/shared/seo/metadata";
+import { BreadcrumbStructuredData } from "@/shared/seo/structured-data";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Web platforms, mobile apps and AI tools designed and built by Oakframe Labs.",
-};
+export const metadata = pageMetadata({
+  title: "Web, mobile and AI software projects",
+  description:
+    "See the web platforms, mobile apps and AI tools we design and build for our clients, with the brief and the solution behind each software project.",
+  path: "/work",
+});
 
 export default function Page() {
   return (
     <>
+      <BreadcrumbStructuredData name="Work" path="/work" />
       <PageHero>
         <h1 className="max-w-[560px]">Software we have designed and built</h1>
         <Lead>Web platforms, mobile apps and AI tools for companies at different stages.</Lead>
