@@ -1,0 +1,20 @@
+import { Steps } from "@/shared/components/columns";
+
+// Sample process. Check it before launch.
+const steps = [
+  { title: "Discover", text: "We define the goals, users, scope and budget with you." },
+  { title: "Design", text: "You review user flows and a clickable prototype." },
+  { title: "Develop", text: "We build and test in two-week sprints, with regular demos." },
+  { title: "Support", text: "We launch, monitor and keep improving the software." },
+];
+
+export function HowWeWork() {
+  return (
+    <section className="section light">
+      <div>
+        <h2>How we work</h2>
+        <Steps items={steps} />
+      </div>
+    </section>
+  );
+}

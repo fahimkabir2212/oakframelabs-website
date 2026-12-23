@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  images: {
+    // Keeps the fine grain in the background pictures.
+    qualities: [90],
+  },
   turbopack: {
     rules: {
       "*.css": {

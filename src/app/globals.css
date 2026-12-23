@@ -1,26 +1,19 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Shared styles come first, then each feature's own. Keep this order. */
+@import "../shared/styles/base.css";
+@import "../shared/styles/buttons.css";
+@import "../shared/styles/site-header.css";
+@import "../shared/styles/site-footer.css";
+@import "../shared/styles/hero.css";
+@import "../shared/styles/sections.css";
+@import "../shared/styles/pictures.css";
+@import "../shared/styles/forms.css";
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@import "../features/home/styles/home-hero.css";
+@import "../features/home/styles/services.css";
+@import "../features/home/styles/join.css";
+@import "../features/work/styles/work.css";
+@import "../features/products/styles/products.css";
+@import "../features/careers/styles/careers.css";
+@import "../features/contact/styles/contact.css";

@@ -1,0 +1,99 @@
+/* Work: project pictures, cards and case studies */
+/* A picture with the logo's stepped corner */
+.frame { position: relative; container-type: inline-size; --step: 44px; }
+.frame > div {
+  height: var(--h, 460px); overflow: hidden; background: var(--panel); color: var(--mist);
+  clip-path: polygon(0 0, calc(100% - var(--step)) 0, calc(100% - var(--step)) var(--step), 100% var(--step), 100% 100%, 0 100%);
+}
+.frame::after {
+  content: ""; position: absolute; right: 0; top: 0;
+  width: calc(var(--step) - 6px); height: calc(var(--step) - 6px); background: var(--blue);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 54% 100%, 54% 46%, 0 46%);
+}
+
+/* Analytics platform */
+.dash { display: flex; }
+.dash-side { flex: none; width: 168px; padding: 24px 16px; border-right: 1px solid var(--line-dark); font-size: 14px; line-height: 22px; color: var(--quiet-dark); }
+.dash-side span { display: block; margin-bottom: 4px; padding: 8px 12px; }
+.dash-side span:first-child { background: #262a33; color: #fff; font-weight: 500; }
+.dash-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding: 26px 32px 26px 28px; }
+.dash-main > strong { font-size: 18px; font-weight: 500; }
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.figures div { padding: 14px 16px; border: 1px solid var(--line-dark); font-size: 13px; line-height: 20px; color: var(--quiet-dark); white-space: nowrap; }
+.figures b { display: block; font-size: 22px; line-height: 30px; font-weight: 500; color: var(--mist); }
+.chart { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 22px; color: #d5dbe3; }
+.chart svg { flex: 1; min-height: 0; width: 100%; }
+.months { display: flex; justify-content: space-between; font-size: 13px; line-height: 20px; color: var(--quiet-dark); }
+.narrow-only { display: none; }
+@container (max-width: 560px) {
+  .dash-side, .wide-only { display: none; }
+  .narrow-only { display: inline; }
+  .dash-main { gap: 14px; padding: 18px 14px; }
+  .figures { gap: 8px; }
+  .figures div { padding: 10px; }
+  .figures b { font-size: 17px; line-height: 26px; }
+}
+
+/* Banking app */
+.on-glow { position: relative; background: var(--deep) !important; }
+.on-glow > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.phones { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 28px; padding: 82px 16px 0; }
+.phones.near { padding-top: 36px; }
+.phone { flex: none; width: 212px; padding: 7px; border: 1px solid #3a404c; border-radius: 32px; background: var(--deep); box-shadow: 0 24px 56px rgb(0 0 0 / 0.5); }
+.phone > div { display: flex; flex-direction: column; gap: 12px; padding: 20px 15px 16px; border-radius: 25px; background: var(--mist); color: var(--ink); font-size: 13px; line-height: 20px; }
+.phone strong { display: block; font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -0.02em; }
+.phone strong.title { font-size: 15px; line-height: 22px; letter-spacing: 0; }
+.phone small { font-size: 13px; color: var(--quiet-light); }
+.phone-actions { display: flex; gap: 8px; }
+.phone-actions span { flex: 1; border-radius: 18px; background: var(--ink); color: var(--mist); line-height: 36px; text-align: center; }
+.phone-actions span:first-child { background: var(--blue); color: #fff; }
+.phone .bank-card { height: 104px; margin: 0; border-radius: 12px; font-size: 13px; }
+@container (max-width: 520px) { .phones .second { display: none; } .phones:not(.near) { padding-top: 70px; } }
+
+/* Support assistant */
+.chat { display: flex; align-items: center; justify-content: center; padding: 0 clamp(20px, 3vw, 40px); }
+.chat-window { position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 380px; padding: 16px; border: 1px solid var(--line-dark); background: var(--ink); font-size: 14px; line-height: 21px; }
+.chat-window strong { display: flex; align-items: center; gap: 10px; padding-bottom: 2px; font-weight: 500; }
+.chat-window strong::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+.chat-window span { align-self: flex-start; max-width: 82%; padding: 10px 14px; border-radius: 14px 14px 14px 0; background: #262a33; }
+.chat-window span.me { align-self: flex-end; border-radius: 14px 14px 0 14px; background: var(--blue); color: #fff; }
+
+/* Cards and case studies */
+.work-card { display: flex; flex-direction: column; gap: 16px; color: inherit; text-decoration: none; }
+.work-card:hover h3 { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+.work-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; }
+.work-side { display: flex; flex-direction: column; justify-content: space-between; gap: 36px; }
+.work-grid > .work-card .frame { --h: 592px; }
+.work-side .frame { --h: 236px; }
+
+.cases { gap: clamp(72px, 7.8vw, 112px) !important; }
+.case { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 72px; }
+.case.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.case.flip .frame { order: 1; }
+.case-text { display: flex; flex-direction: column; gap: 24px; }
+.case-text > div { display: flex; flex-direction: column; gap: 6px; }
+.case.full { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.case.full .frame { --h: 540px; }
+.case.full .case-text { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; }
+
+@media (max-width: 1080px) {
+  .work-grid { grid-template-columns: minmax(0, 1fr); }
+  .work-grid > .work-card .frame { --h: 480px; }
+  .work-side { gap: 32px; }
+  .work-side .frame { --h: 280px; }
+  .case { gap: 40px; }
+}
+
+@media (max-width: 800px) {
+  .case, .case.flip, .case.full .case-text { grid-template-columns: minmax(0, 1fr); }
+  .case { gap: 24px; }
+  .case.flip .frame { order: -1; }
+}
+
+@media (max-width: 680px) {
+  .frame { --step: 32px; }
+  .frame, .work-grid > .work-card .frame, .case.full .frame { --h: 400px; }
+  .case .frame:has(.chat) { --h: 430px; }
+  .work-side .frame { --h: 250px; }
+  .phones.near { padding-top: 28px; }
+}

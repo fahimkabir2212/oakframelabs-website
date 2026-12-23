@@ -1,0 +1,27 @@
+/* Buttons and links */
+.button {
+  display: inline-flex; align-self: flex-start; justify-self: start;
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: 500 15px/1 var(--font-inter), system-ui, sans-serif; text-decoration: none; white-space: nowrap;
+  color: var(--ink);
+}
+.button span {
+  display: flex; align-items: center; height: 44px; padding: 0 20px;
+  border-radius: 22px; background: var(--mist);
+}
+.button svg {
+  flex: none;
+  width: 44px; height: 44px; padding: 14px;
+  background: var(--blue); color: #fff;
+  transition: transform 0.25s ease;
+}
+.button:hover svg { transform: translateX(4px); }
+.button.dark { color: var(--mist); }
+.button.dark span { background: var(--ink); }
+.button.on-blue svg { background: var(--ink); }
+
+.text-link {
+  font-size: 15px; line-height: 44px; font-weight: 500; white-space: nowrap;
+  color: inherit; text-decoration: underline; text-underline-offset: 5px;
+}
+.text-link:hover { color: #8fa9ff; }
