@@ -4,11 +4,13 @@ import { ProductPicture } from "./product-picture";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Link className="product-card" href="/products">
-      <ProductPicture id={product.id} />
+    <Link className="group/card flex flex-col gap-4" href="/products">
+      <ProductPicture id={product.id} className="h-[360px] sm:h-[400px]" />
       <div>
-        <h3>{product.name}</h3>
-        <p className="quiet">{product.summary}</p>
+        <h3 className="decoration-1 underline-offset-[5px] group-hover/card:underline">
+          {product.name}
+        </h3>
+        <p className="text-quiet">{product.summary}</p>
       </div>
     </Link>
   );

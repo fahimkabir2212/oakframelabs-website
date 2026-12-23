@@ -1,0 +1,30 @@
+/* Raw CSS: details of the product design picture that are drawn with
+   several layered backgrounds. */
+@layer components {
+  /* Dotted canvas */
+  .dot-grid { background: radial-gradient(var(--color-line-light) 1px, transparent 1.3px) 0 0 / 20px 20px; }
+
+  /* Line with a blue handle, from the wireframe to the finished screen */
+  .connector::after {
+    content: ""; position: absolute; left: 100%; top: 50%; width: 24px; height: 8px; margin-top: -4px;
+    background:
+      linear-gradient(var(--color-blue), var(--color-blue)) 50% 50% / 8px 8px no-repeat,
+      linear-gradient(var(--color-edge), var(--color-edge)) 0 50% / 100% 1px no-repeat;
+  }
+
+  @media (width < 681px) {
+    .connector::after { width: 18px; }
+  }
+
+  /* White squares on the four corners of the selection */
+  .selection-handles::before, .selection-handles::after {
+    content: ""; position: absolute; left: -5px; right: -5px; height: 9px;
+    background:
+      linear-gradient(#fff, #fff) 1.5px 50% / 6px 6px no-repeat,
+      linear-gradient(#fff, #fff) calc(100% - 1.5px) 50% / 6px 6px no-repeat,
+      linear-gradient(var(--color-blue), var(--color-blue)) 0 0 / 9px 9px no-repeat,
+      linear-gradient(var(--color-blue), var(--color-blue)) 100% 0 / 9px 9px no-repeat;
+  }
+  .selection-handles::before { top: -5px; }
+  .selection-handles::after { bottom: -5px; }
+}

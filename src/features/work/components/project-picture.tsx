@@ -9,12 +9,20 @@ const pictures = {
   support: SupportPicture,
 };
 
-export function ProjectPicture({ id, compact }: { id: ProjectId; compact?: boolean }) {
+type ProjectPictureProps = {
+  id: ProjectId;
+  /** Tailwind height classes of the picture. */
+  height: string;
+  compact?: boolean;
+  className?: string;
+};
+
+export function ProjectPicture({ id, height, compact, className = "" }: ProjectPictureProps) {
   const Picture = pictures[id];
 
   return (
-    <div className="frame">
-      <Picture compact={compact} />
+    <div className={`stepped-frame @container ${className}`}>
+      <Picture height={height} compact={compact} />
     </div>
   );
 }

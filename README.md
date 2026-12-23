@@ -18,13 +18,25 @@ src/
     <feature>/
       components/   The sections and parts it is made of
       data/         Its text and content
-      styles/       Its CSS
+      styles/       Raw CSS, only where Tailwind does not fit
       index.ts      What other features and routes may import
   shared/       Used by several features: header, footer, buttons, forms, styles, images.
 ```
 
-Styles are loaded in order from `src/app/globals.css`. The colours are at the top
-of `src/shared/styles/base.css`.
+## Styling
+
+Tailwind is the default. Global colours, text sizes, fonts, spacing and screen sizes
+are tokens in `src/shared/styles/token.css`. Each token becomes Tailwind classes:
+`--color-ink` gives `bg-ink` and `text-ink`, `--text-h1` gives `text-h1`.
+
+Raw CSS is kept for these parts only:
+
+- `shared/styles/base.css`: defaults for headings, paragraphs and focus outlines
+- `shared/styles/select.css`: the arrow of select fields
+- `features/home/styles/glow.css`: the animated gradient
+- `features/home/styles/design-art.css`: dotted canvas and selection handles
+- `features/work/styles/stepped-frame.css`: pictures cut with the logo's stepped corner
+- `features/products/styles/uptime.css`: uptime bars
 
 ## Server and client components
 

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { CaseStudy, projects } from "@/features/work";
 import light from "@/shared/assets/light.webp";
 import { ButtonLink } from "@/shared/components/button";
-import { PageHero } from "@/shared/components/page-hero";
+import { Lead, PageHero } from "@/shared/components/page-hero";
+import { Section } from "@/shared/components/section";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -12,29 +13,35 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero name="work" image={light} flip>
-        <h1>Software we have designed and built</h1>
-        <p className="lead">
-          Web platforms, mobile apps and AI tools for companies at different stages.
-        </p>
+      <PageHero image={light} flip>
+        <h1 className="max-w-[560px]">Software we have designed and built</h1>
+        <Lead>Web platforms, mobile apps and AI tools for companies at different stages.</Lead>
       </PageHero>
 
-      <section className="section">
-        <div className="cases">
-          <CaseStudy project={projects.analytics} layout="full" />
-          <CaseStudy project={projects.banking} />
-          <CaseStudy project={projects.support} layout="flip" />
-        </div>
-      </section>
+      <Section contentClass="flex flex-col gap-[clamp(72px,7.8vw,112px)]">
+        <CaseStudy
+          project={projects.analytics}
+          pictureHeight="h-[400px] sm:h-[540px]"
+          layout="full"
+        />
+        <CaseStudy project={projects.banking} pictureHeight="h-[400px] sm:h-[460px]" />
+        <CaseStudy
+          project={projects.support}
+          pictureHeight="h-[430px] sm:h-[460px]"
+          layout="flip"
+        />
+      </Section>
 
-      <section className="section light call">
-        <div>
-          <h2>Have a software project in mind?</h2>
-          <ButtonLink href="/contact" tone="dark">
-            Start a project
-          </ButtonLink>
-        </div>
-      </section>
+      <Section
+        light
+        spacing="compact"
+        contentClass="flex flex-wrap items-center justify-between gap-6"
+      >
+        <h2>Have a software project in mind?</h2>
+        <ButtonLink className="self-center" href="/contact" tone="dark">
+          Start a project
+        </ButtonLink>
+      </Section>
     </>
   );
 }

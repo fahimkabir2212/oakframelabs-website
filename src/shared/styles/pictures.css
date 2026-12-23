@@ -1,4 +1,0 @@
-/* Details shared by the software pictures of several features */
-.bank-card { display: flex; flex-direction: column; justify-content: space-between; height: 112px; margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--ink); color: var(--mist); font-size: 14px; line-height: 20px; }
-.rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 1px solid var(--line-light); }
-.rows b { font-weight: 500; }

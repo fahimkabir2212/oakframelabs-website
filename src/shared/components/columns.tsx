@@ -1,10 +1,13 @@
 type Item = { title: string; text: string };
 
+const grid = "grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4";
+const column = "flex flex-col gap-2 border-t pt-5";
+
 function ColumnText({ title, text }: Item) {
   return (
     <>
       <h3>{title}</h3>
-      <p className="quiet">{text}</p>
+      <p className="text-quiet">{text}</p>
     </>
   );
 }
@@ -12,9 +15,9 @@ function ColumnText({ title, text }: Item) {
 /** Four short texts side by side. */
 export function Columns({ items }: { items: Item[] }) {
   return (
-    <div className="columns-4">
+    <div className={grid}>
       {items.map((item) => (
-        <div key={item.title}>
+        <div key={item.title} className={`${column} border-line`}>
           <ColumnText {...item} />
         </div>
       ))}
@@ -25,9 +28,12 @@ export function Columns({ items }: { items: Item[] }) {
 /** The same columns as an ordered process. */
 export function Steps({ items }: { items: Item[] }) {
   return (
-    <ol className="columns-4 steps">
+    <ol className={grid}>
       {items.map((item) => (
-        <li key={item.title}>
+        <li
+          key={item.title}
+          className={`${column} relative border-step before:absolute before:-top-1 before:left-0 before:size-2 before:bg-blue`}
+        >
           <ColumnText {...item} />
         </li>
       ))}

@@ -1,0 +1,16 @@
+/* Raw CSS: a picture cut with the logo's stepped corner. */
+@layer components {
+  .stepped-frame { --step: 32px; position: relative; }
+  .stepped-frame > * {
+    clip-path: polygon(0 0, calc(100% - var(--step)) 0, calc(100% - var(--step)) var(--step), 100% var(--step), 100% 100%, 0 100%);
+  }
+  .stepped-frame::after {
+    content: ""; position: absolute; right: 0; top: 0;
+    width: calc(var(--step) - 6px); height: calc(var(--step) - 6px); background: var(--color-blue);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 54% 100%, 54% 46%, 0 46%);
+  }
+
+  @media (width >= 681px) {
+    .stepped-frame { --step: 44px; }
+  }
+}

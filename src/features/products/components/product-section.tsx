@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/shared/components/button";
+import { Section } from "@/shared/components/section";
 import type { Product } from "../data/products";
 import { ProductPicture } from "./product-picture";
 
@@ -9,26 +10,36 @@ type ProductSectionProps = {
 };
 
 export function ProductSection({ product, alternate }: ProductSectionProps) {
+  const columns = alternate
+    ? "md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"
+    : "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]";
+
   return (
-    <section className={alternate ? "section light" : "section"}>
-      <div className={alternate ? "product flip" : "product"}>
-        <div className="product-text">
-          <h2>{product.name}</h2>
-          <p className="quiet">{product.description}</p>
-          <ul className="features">
-            {product.features.map((feature) => (
-              <li key={feature}>{feature}</li>
-            ))}
-          </ul>
-          <ButtonLink
-            href={`/contact?topic=${encodeURIComponent(product.name)}`}
-            tone={alternate ? "dark" : "default"}
-          >
-            Ask for a demo
-          </ButtonLink>
-        </div>
-        <ProductPicture id={product.id} />
+    <Section
+      light={alternate}
+      contentClass={`grid grid-cols-1 items-center gap-split ${columns}`}
+    >
+      <div className="flex flex-col gap-[18px]">
+        <h2>{product.name}</h2>
+        <p className="max-w-[440px] text-quiet">{product.description}</p>
+        <ul className="pt-2 text-md">
+          {product.features.map((feature) => (
+            <li key={feature} className="border-t border-line py-3">
+              {feature}
+            </li>
+          ))}
+        </ul>
+        <ButtonLink
+          href={`/contact?topic=${encodeURIComponent(product.name)}`}
+          tone={alternate ? "dark" : "default"}
+        >
+          Ask for a demo
+        </ButtonLink>
       </div>
-    </section>
+      <ProductPicture
+        id={product.id}
+        className={`h-[360px] sm:h-[380px] md:h-[460px] ${alternate ? "md:-order-1" : ""}`}
+      />
+    </Section>
   );
 }

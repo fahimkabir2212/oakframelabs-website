@@ -36,7 +36,7 @@ export function SiteNav({ links, children }: SiteNavProps) {
     <>
       <button
         ref={menuButton}
-        className="menu-button"
+        className="block size-11 cursor-pointer bg-blue p-3 text-white md:hidden"
         type="button"
         aria-label="Menu"
         aria-expanded={open}
@@ -48,14 +48,19 @@ export function SiteNav({ links, children }: SiteNavProps) {
         </svg>
       </button>
       <nav
-        className={open ? "site-nav open" : "site-nav"}
+        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-18 flex-col border-b border-line-dark bg-deep px-gutter pt-2 pb-6 md:contents`}
         id="site-nav"
         aria-label="Main"
         onClick={closeOnLink}
       >
-        <div className="nav-links">
+        <div className="flex flex-col md:flex-row md:gap-10">
           {links.map(({ href, label }) => (
-            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+            <Link
+              key={href}
+              className="border-b border-line-dark text-lg/14 text-mist hover:text-white aria-[current=page]:font-medium aria-[current=page]:text-white md:border-0 md:text-md/11"
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+            >
               {label}
             </Link>
           ))}

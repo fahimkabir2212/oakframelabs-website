@@ -1,62 +1,62 @@
-/* Design tokens and base elements */
-:root {
-  --ink: #0b0c0f;
-  --deep: #050608;
-  --mist: #e9edf0;
-  --blue: #3d6bff;
-  --teal: #3f9a95;
-  --orange: #f2592a;
+/* Defaults for plain elements. Tailwind classes always win over these. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-  --panel: #14161b;
-  --card: #fafbfc;
-  --line-dark: #2b2f37;
-  --line-light: #c3cbd5;
-  --line-card: #d5dce3;
-  --quiet-dark: #a3acba;   /* quiet text on dark */
-  --quiet-light: #4c5563;  /* quiet text on light */
+  body {
+    overflow-x: clip;
+    background: var(--color-ink);
+    color: var(--color-mist);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+  }
 
-  --gutter: clamp(20px, 5.7vw - 2px, 80px);
-  --space: clamp(64px, 3vw + 52px, 96px);
-  --lift: 0 18px 40px rgb(11 12 15 / 0.12);
-}
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
 
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--ink);
-  color: var(--mist);
-  font: 400 16px/26px var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  overflow-x: clip;
-}
-img, svg { display: block; }
-h1, h2, h3, p, ul { margin: 0; }
-ul { padding: 0; list-style: none; }
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: var(--text-h1--letter-spacing);
+  }
 
-h1, h2, h3 { font-weight: 500; text-wrap: balance; }
-h1 { font-size: clamp(36px, 1.52vw + 30px, 52px); line-height: 1.13; letter-spacing: -0.03em; }
-h2 { font-size: clamp(28px, 0.57vw + 25.8px, 34px); line-height: 1.24; letter-spacing: -0.025em; }
-h3 { font-size: 18px; line-height: 26px; letter-spacing: -0.015em; }
-h3.large, .case-title { font-size: clamp(21px, 0.29vw + 19.9px, 24px); line-height: 1.33; }
-p { max-width: 56ch; text-wrap: pretty; }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: var(--text-h2--letter-spacing);
+  }
 
-.lead { font-size: clamp(16px, 0.19vw + 15.3px, 18px); line-height: 1.56; color: #cfd6df; max-width: 480px; }
-.quiet { color: var(--quiet-dark); }
-.light .quiet { color: var(--quiet-light); }
-.small { font-size: 14px; line-height: 22px; }
+  h3 {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+    letter-spacing: -0.015em;
+  }
 
-.skip {
-  position: absolute; left: 16px; top: -60px; z-index: 20;
-  padding: 10px 16px; background: var(--mist); color: var(--ink); text-decoration: underline;
-}
-.skip:focus { top: 16px; }
-:focus-visible { outline: 2px solid #8fa9ff; outline-offset: 3px; }
-.light :focus-visible { outline-color: var(--ink); }
+  p {
+    max-width: 56ch;
+    text-wrap: pretty;
+  }
 
-/* The logo mark. Main shape takes the text colour, corner takes --corner. */
-.mark { flex: none; width: 24px; height: 24px; }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
 }

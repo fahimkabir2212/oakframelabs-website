@@ -9,8 +9,8 @@ const pictures = {
   billing: BillingPicture,
 };
 
-export function ProductPicture({ id }: { id: ProductId }) {
+export function ProductPicture({ id, className }: { id: ProductId; className: string }) {
   const Picture = pictures[id];
 
-  return <Picture />;
+  return <Picture className={className} />;
 }

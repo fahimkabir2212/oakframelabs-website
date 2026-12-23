@@ -1,19 +1,12 @@
 @import "tailwindcss";
 
-/* Shared styles come first, then each feature's own. Keep this order. */
+/* Global colours, text sizes, fonts and spacing */
+@import "../shared/styles/token.css";
 @import "../shared/styles/base.css";
-@import "../shared/styles/buttons.css";
-@import "../shared/styles/site-header.css";
-@import "../shared/styles/site-footer.css";
-@import "../shared/styles/hero.css";
-@import "../shared/styles/sections.css";
-@import "../shared/styles/pictures.css";
-@import "../shared/styles/forms.css";
 
-@import "../features/home/styles/home-hero.css";
-@import "../features/home/styles/services.css";
-@import "../features/home/styles/join.css";
-@import "../features/work/styles/work.css";
-@import "../features/products/styles/products.css";
-@import "../features/careers/styles/careers.css";
-@import "../features/contact/styles/contact.css";
+/* Raw CSS, only for what Tailwind classes don't express well */
+@import "../shared/styles/select.css";
+@import "../features/home/styles/glow.css";
+@import "../features/home/styles/design-art.css";
+@import "../features/work/styles/stepped-frame.css";
+@import "../features/products/styles/uptime.css";

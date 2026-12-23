@@ -1,0 +1,12 @@
+/* Raw CSS: the 24 bars of an uptime chart, drawn as one repeating gradient. */
+@layer components {
+  .uptime {
+    --bars: repeating-linear-gradient(90deg, var(--color-teal) 0 calc(100% / 24 - 3px), transparent 0 calc(100% / 24));
+    background: var(--bars);
+  }
+
+  /* One orange bar over the others */
+  .uptime-incident {
+    background: linear-gradient(90deg, transparent 62.5%, var(--color-orange) 0 calc(66.666% - 3px), var(--color-ink) 0 66.666%, transparent 0), var(--bars);
+  }
+}

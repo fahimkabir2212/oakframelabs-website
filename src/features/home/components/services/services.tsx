@@ -1,3 +1,4 @@
+import { Section } from "@/shared/components/section";
 import { AiArt } from "./ai-art";
 import { DesignArt } from "./design-art";
 import { MobileArt } from "./mobile-art";
@@ -7,44 +8,45 @@ import { WebArt } from "./web-art";
 
 export function Services() {
   return (
-    <section className="section light">
-      <div>
-        <div className="section-intro">
-          <h2>One team for your whole product</h2>
-          <p className="quiet">We design, build and support it from start to finish.</p>
-        </div>
-        <div className="bento">
-          <ServiceTile
-            title="Product design"
-            text="Clickable prototypes you can test before we build."
-          >
-            <DesignArt />
-          </ServiceTile>
-          <ServiceTile
-            title="Web applications"
-            text="Platforms and portals built around how you work."
-          >
-            <WebArt />
-          </ServiceTile>
-          <ServiceTile
-            title="Mobile apps"
-            text="iOS and Android, from prototype to app store."
-            variant="blue"
-          >
-            <MobileArt />
-          </ServiceTile>
-          <ServiceTile
-            title="SaaS products"
-            text="We help you launch, bill and grow."
-            variant="wide dark"
-          >
-            <SaasArt />
-          </ServiceTile>
-          <ServiceTile title="AI and automation" text="Assistants that take over repetitive work.">
-            <AiArt />
-          </ServiceTile>
-        </div>
+    <Section light>
+      <div className="flex flex-col items-center gap-3 text-center">
+        <h2>One team for your whole product</h2>
+        <p className="text-balance text-quiet">
+          We design, build and support it from start to finish.
+        </p>
       </div>
-    </section>
+      <div className="grid grid-flow-dense grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+        <ServiceTile
+          title="Product design"
+          text="Clickable prototypes you can test before we build."
+        >
+          <DesignArt />
+        </ServiceTile>
+        <ServiceTile
+          title="Web applications"
+          text="Platforms and portals built around how you work."
+        >
+          <WebArt />
+        </ServiceTile>
+        <ServiceTile
+          title="Mobile apps"
+          text="iOS and Android, from prototype to app store."
+          tone="blue"
+        >
+          <MobileArt />
+        </ServiceTile>
+        <ServiceTile
+          title="SaaS products"
+          text="We help you launch, bill and grow."
+          tone="dark"
+          wide
+        >
+          <SaasArt />
+        </ServiceTile>
+        <ServiceTile title="AI and automation" text="Assistants that take over repetitive work.">
+          <AiArt />
+        </ServiceTile>
+      </div>
+    </Section>
   );
 }

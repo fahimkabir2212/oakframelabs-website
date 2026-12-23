@@ -1,28 +1,54 @@
 import type { Project } from "../data/projects";
 import { ProjectPicture } from "./project-picture";
 
-type CaseStudyProps = {
-  project: Project;
-  /** "full" puts the text under a wide picture, "flip" puts the picture on the right. */
-  layout?: "full" | "flip";
+const stacked = "flex flex-col gap-6";
+
+const layouts = {
+  /** Picture on the left, text on the right. */
+  default: {
+    article: "gap-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-10 lg:gap-18",
+    picture: "",
+    text: stacked,
+  },
+  /** Picture on the right. */
+  flip: {
+    article: "gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-10 lg:gap-18",
+    picture: "md:order-1",
+    text: stacked,
+  },
+  /** Text under a wide picture. */
+  full: {
+    article: "gap-8",
+    picture: "",
+    text: "grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]",
+  },
 };
 
-export function CaseStudy({ project, layout }: CaseStudyProps) {
+type CaseStudyProps = {
+  project: Project;
+  /** Tailwind height classes of the picture. */
+  pictureHeight: string;
+  layout?: keyof typeof layouts;
+};
+
+export function CaseStudy({ project, pictureHeight, layout = "default" }: CaseStudyProps) {
+  const classes = layouts[layout];
+
   return (
-    <article className={layout ? `case ${layout}` : "case"}>
-      <ProjectPicture id={project.id} />
-      <div className="case-text">
-        <div>
-          <p className="quiet small">{project.category}</p>
-          <h2 className="case-title">{project.title}</h2>
+    <article className={`grid grid-cols-1 items-center ${classes.article}`}>
+      <ProjectPicture id={project.id} height={pictureHeight} className={classes.picture} />
+      <div className={classes.text}>
+        <div className="flex flex-col gap-1.5">
+          <p className="text-sm text-quiet">{project.category}</p>
+          <h2 className="text-title">{project.title}</h2>
         </div>
-        <div>
+        <div className="flex flex-col gap-1.5">
           <h3>The brief</h3>
-          <p className="quiet">{project.brief}</p>
+          <p className="text-quiet">{project.brief}</p>
         </div>
-        <div>
+        <div className="flex flex-col gap-1.5">
           <h3>What we built</h3>
-          <p className="quiet">{project.solution}</p>
+          <p className="text-quiet">{project.solution}</p>
         </div>
       </div>
     </article>

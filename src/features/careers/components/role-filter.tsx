@@ -15,12 +15,13 @@ export function RoleFilter({ teams, roles }: RoleFilterProps) {
 
   return (
     <>
-      <div className="section-head middle">
+      <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-3">
         <h2>Open roles</h2>
-        <div className="filters" role="group" aria-label="Filter roles by team">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter roles by team">
           {[null, ...teams].map((option) => (
             <button
               key={option ?? "all"}
+              className="h-11 cursor-pointer rounded-[22px] border border-edge px-[18px] text-md/[normal] font-medium hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-mist"
               type="button"
               aria-pressed={team === option}
               onClick={() => setTeam(option)}
@@ -30,7 +31,7 @@ export function RoleFilter({ teams, roles }: RoleFilterProps) {
           ))}
         </div>
       </div>
-      <div className="roles">
+      <div className="border-b border-line-light">
         {roles.map((role) => (
           <div key={role.id} hidden={team !== null && role.team !== team}>
             {role.content}

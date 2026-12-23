@@ -24,14 +24,17 @@ export function Form({ label, endpoint, children }: FormProps) {
 
   return (
     <form
-      className="form"
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2"
       method="post"
       action={endpoint || undefined}
       aria-label={label}
       onSubmit={handleSubmit}
     >
       {children}
-      <p className="form-note full" role="status">
+      <p
+        className="col-span-full max-w-none bg-note px-4 py-3 text-note-ink empty:hidden"
+        role="status"
+      >
         {note}
       </p>
     </form>

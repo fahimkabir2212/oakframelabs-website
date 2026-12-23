@@ -15,7 +15,8 @@ import markSide from "@/features/careers/assets/mark-side.webp";
 import ribbons from "@/shared/assets/ribbons.webp";
 import { ButtonLink } from "@/shared/components/button";
 import { Columns, Steps } from "@/shared/components/columns";
-import { PageHero } from "@/shared/components/page-hero";
+import { Lead, PageHero } from "@/shared/components/page-hero";
+import { Section } from "@/shared/components/section";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -25,55 +26,63 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <ChosenRoleProvider initialRole={roles[0]?.title ?? openApplication}>
-      <PageHero name="careers" image={ribbons} flip>
-        <Image className="hero-mark" src={markSide} alt="" width={440} height={440} loading="eager" />
-        <h1>Build software with us</h1>
-        <p className="lead">
+      <PageHero
+        image={ribbons}
+        flip
+        imageClass="object-[50%_60%] opacity-62"
+        sizeClass="min-h-[660px] pt-18 sm:min-h-[600px]"
+      >
+        <Image
+          className="absolute top-1 right-3 -z-1 h-auto w-[270px] sm:top-5 sm:right-5 sm:w-[34vw] lg:w-[min(440px,38vw)]"
+          src={markSide}
+          alt=""
+          width={440}
+          height={440}
+          loading="eager"
+        />
+        <h1 className="max-w-[560px]">Build software with us</h1>
+        <Lead className="max-w-[380px] lg:max-w-[480px]">
           Join a team of engineers and designers working on client projects and our own products.
-        </p>
-        <div className="hero-actions">
+        </Lead>
+        <div className="flex pt-2">
           <ButtonLink href="#roles">View open roles</ButtonLink>
         </div>
       </PageHero>
 
-      <section className="section light" id="roles">
-        <div>
-          <RoleFilter
-            teams={teams}
-            roles={roles.map((role, index) => ({
-              id: role.title,
-              team: role.team,
-              content: <RoleDetails role={role} open={index === 0} />,
-            }))}
-          />
-        </div>
-      </section>
+      <Section id="roles" light>
+        <RoleFilter
+          teams={teams}
+          roles={roles.map((role, index) => ({
+            id: role.title,
+            team: role.team,
+            content: <RoleDetails role={role} open={index === 0} />,
+          }))}
+        />
+      </Section>
 
-      <section className="section">
-        <div>
-          <h2>Working at Oakframe Labs</h2>
-          <Columns items={benefits} />
-        </div>
-      </section>
+      <Section>
+        <h2>Working at Oakframe Labs</h2>
+        <Columns items={benefits} />
+      </Section>
 
-      <section className="section joined">
-        <div>
-          <h2>How we hire</h2>
-          <Steps items={hiringSteps} />
-        </div>
-      </section>
+      <Section spacing="joined">
+        <h2>How we hire</h2>
+        <Steps items={hiringSteps} />
+      </Section>
 
-      <section className="section light" id="apply">
-        <div className="apply">
-          <div>
-            <h2>Apply</h2>
-            <p className="quiet">
-              Tell us a little about yourself. If no role fits, send an open application.
-            </p>
-          </div>
-          <ApplicationForm />
+      <Section
+        id="apply"
+        light
+        contentClass="grid grid-cols-1 gap-split md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
+      >
+        <div>
+          <h2 className="mb-3">Apply</h2>
+          <p className="max-w-[360px] text-quiet">
+            Tell us a little about yourself. If no role fits, send an open application.
+          </p>
         </div>
-      </section>
+        <ApplicationForm />
+      </Section>
     </ChosenRoleProvider>
   );
 }

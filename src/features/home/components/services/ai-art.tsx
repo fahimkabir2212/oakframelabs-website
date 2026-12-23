@@ -4,17 +4,22 @@ const terms = ["12-month term", "Renews automatically", "30 days’ notice to ca
 
 export function AiArt() {
   return (
-    <div className="tile-art art-ai" aria-hidden="true">
-      <div className="ask">Summarize this contract</div>
-      <div className="answer">
-        <div>
+    <div className="absolute inset-x-0 top-0 px-6 pt-[22px] sm:px-8 sm:pt-9" aria-hidden="true">
+      <div className="ml-auto w-fit rounded-[18px_18px_4px_18px] bg-blue px-[22px] py-[11px] text-md text-white">
+        Summarize this contract
+      </div>
+      <div className="mt-2.5 w-[calc(100%-40px)] max-w-[340px] rounded-[4px_18px_18px_18px] border border-line-card bg-white px-5 pt-4 pb-2 text-sm shadow-lift sm:mt-4">
+        <div className="flex items-center gap-2.5 pb-3 text-md font-semibold">
           <LogoMark />
           Key terms
         </div>
         <ul>
           {terms.map((term) => (
-            <li key={term}>
-              <CheckIcon />
+            <li
+              key={term}
+              className="flex items-center gap-2.5 border-t border-hairline py-[9px]"
+            >
+              <CheckIcon className="size-[18px] shrink-0 text-blue" />
               {term}
             </li>
           ))}

@@ -26,7 +26,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable} data-scroll-behavior="smooth">
       <body>
-        <a className="skip" href="#main">
+        <a
+          className="absolute -top-15 left-4 z-20 bg-mist px-4 py-2.5 text-ink underline focus:top-4"
+          href="#main"
+        >
           Skip to content
         </a>
         <SiteHeader />
