@@ -5,6 +5,7 @@ import { SiteFooter } from "@/shared/components/site-footer";
 import { SiteHeader } from "@/shared/components/site-header";
 import { SmoothScroll } from "@/shared/components/smooth-scroll";
 import { site } from "@/shared/config/site";
+import { SiteStructuredData } from "@/shared/seo/structured-data";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,11 +14,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: `${site.name} | Custom software, designed and built`,
-    template: `%s | ${site.name}`,
-  },
+  metadataBase: new URL(site.url),
+  title: { default: site.name, template: `%s | ${site.name}` },
   description: site.description,
+  applicationName: site.name,
+  // Lets search results show large pictures of the site
+  robots: { "max-image-preview": "large" },
 };
 
 export const viewport: Viewport = {
@@ -28,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable}>
       <body className="flex min-h-svh flex-col">
+        <SiteStructuredData />
         <SmoothScroll />
         <a
           className="absolute -top-15 left-4 z-20 bg-mist px-4 py-2.5 text-ink underline focus:top-4"
