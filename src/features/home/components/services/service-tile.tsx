@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 
 const tones = {
-  light: { tile: "border-line-card bg-card text-ink", text: "text-quiet-light" },
+  light: {
+    tile: "border-line-card bg-card text-ink",
+    text: "text-quiet-light",
+  },
   blue: { tile: "border-blue bg-blue text-white", text: "text-white" },
   dark: { tile: "border-ink bg-ink text-mist", text: "text-soft" },
 };
@@ -25,7 +28,7 @@ export function ServiceTile({
 }: ServiceTileProps) {
   return (
     <article
-      className={`relative h-[400px] overflow-hidden rounded-[20px] border sm:h-[440px] sm:rounded-3xl ${tones[tone].tile} ${wide ? "sm:col-span-2" : ""}`}
+      className={`relative h-[400px] overflow-hidden border sm:h-[440px]  ${tones[tone].tile} ${wide ? "sm:col-span-2" : ""}`}
     >
       {children}
       <div className="absolute inset-x-6 bottom-6 flex flex-col gap-1.5 sm:inset-x-8 sm:bottom-[30px]">
