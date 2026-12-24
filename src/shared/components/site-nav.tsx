@@ -19,6 +19,12 @@ const easeIn =
 const buttonLine =
   "absolute left-3 h-0.5 w-5 rounded-full bg-current transition-[translate,rotate] duration-300 ease-smooth";
 
+/** "page" on the page itself, "true" on the pages under it. */
+function currentState(pathname: string, href: string) {
+  if (pathname === href) return "page";
+  return pathname.startsWith(`${href}/`) ? "true" : undefined;
+}
+
 /**
  * Client component: marks the current page, and on phones opens the menu over the
  * whole screen. The menu stays open until the next page is there.
@@ -100,14 +106,14 @@ export function SiteNav({ links, children }: SiteNavProps) {
             {links.map(({ href, label }, index) => (
               <Link
                 key={href}
-                className={`${easeIn} group/link flex items-center justify-between border-b border-white/15 py-4 text-h1 font-medium text-white md:border-0 md:py-0 md:text-md/11 md:font-normal md:tracking-normal md:text-mist md:hover:text-white md:aria-[current=page]:font-medium md:aria-[current=page]:text-white`}
+                className={`${easeIn} group/link flex items-center justify-between border-b border-white/15 py-4 text-h1 font-medium text-white md:border-0 md:py-0 md:text-md/11 md:font-normal md:tracking-normal md:text-mist md:hover:text-white md:aria-[current]:font-medium md:aria-[current]:text-white`}
                 style={{ transitionDelay: `${140 + index * 60}ms` }}
                 href={href}
-                aria-current={pathname === href ? "page" : undefined}
+                aria-current={currentState(pathname, href)}
               >
                 {label}
-                <ArrowIcon className="size-6 text-white/60 group-aria-[current=page]/link:hidden md:hidden" />
-                <span className="hidden size-2.5 bg-blue group-aria-[current=page]/link:block md:hidden!" />
+                <ArrowIcon className="size-6 text-white/60 group-aria-[current]/link:hidden md:hidden" />
+                <span className="hidden size-2.5 bg-blue group-aria-[current]/link:block md:hidden!" />
               </Link>
             ))}
           </div>

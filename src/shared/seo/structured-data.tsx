@@ -46,7 +46,7 @@ export function SiteStructuredData() {
 }
 
 /** The path from the home page to this page. */
-export function BreadcrumbStructuredData({ name, path }: { name: string; path: string }) {
+export function BreadcrumbStructuredData({ trail }: { trail: { name: string; path: string }[] }) {
   return (
     <JsonLd
       graph={[
@@ -54,7 +54,12 @@ export function BreadcrumbStructuredData({ name, path }: { name: string; path: s
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-            { "@type": "ListItem", position: 2, name, item: `${site.url}${path}` },
+            ...trail.map(({ name, path }, index) => ({
+              "@type": "ListItem",
+              position: index + 2,
+              name,
+              item: `${site.url}${path}`,
+            })),
           ],
         },
       ]}

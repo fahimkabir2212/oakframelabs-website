@@ -56,10 +56,22 @@ export function ButtonLink({
   );
 }
 
-export function SubmitButton({ tone = "default", children }: { tone?: Tone; children: ReactNode }) {
+type ButtonProps = ComponentProps<"button"> & { tone?: Tone };
+
+/** A button for something on the page. className works as on ButtonLink. */
+export function Button({
+  tone = "default",
+  className = "self-start justify-self-start",
+  children,
+  ...props
+}: ButtonProps) {
   return (
-    <button type="submit" className={`${base} ${tones[tone]} self-start justify-self-start`}>
+    <button type="button" className={`${base} ${tones[tone]} ${className}`} {...props}>
       <ButtonContent>{children}</ButtonContent>
     </button>
   );
+}
+
+export function SubmitButton(props: Omit<ButtonProps, "type">) {
+  return <Button {...props} type="submit" />;
 }

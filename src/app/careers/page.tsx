@@ -1,12 +1,10 @@
 import Image from "next/image";
 import {
   ApplicationForm,
-  ChosenRoleProvider,
-  RoleDetails,
   RoleFilter,
+  RoleRow,
   benefits,
   hiringSteps,
-  openApplication,
   roles,
   teams,
 } from "@/features/careers";
@@ -29,8 +27,8 @@ export const metadata = pageMetadata({
 
 export default function Page() {
   return (
-    <ChosenRoleProvider initialRole={roles[0]?.title ?? openApplication}>
-      <BreadcrumbStructuredData name="Careers" path="/careers" />
+    <>
+      <BreadcrumbStructuredData trail={[{ name: "Careers", path: "/careers" }]} />
       <PageHero sizeClass="min-h-[660px] pt-18 sm:min-h-[600px]">
         <Image
           className="absolute top-1 right-3 -z-1 h-auto w-[270px] sm:top-5 sm:right-5 sm:w-[34vw] lg:w-[min(440px,38vw)]"
@@ -52,10 +50,10 @@ export default function Page() {
         <Section id="roles" light>
           <RoleFilter
             teams={teams}
-            roles={roles.map((role, index) => ({
-              id: role.title,
+            roles={roles.map((role) => ({
+              id: role.id,
               team: role.team,
-              content: <RoleDetails role={role} open={index === 0} />,
+              content: <RoleRow role={role} />,
             }))}
           />
         </Section>
@@ -86,10 +84,10 @@ export default function Page() {
             </p>
           </Reveal>
           <Reveal>
-            <ApplicationForm />
+            <ApplicationForm id="apply" />
           </Reveal>
         </Section>
       </PageTransition>
-    </ChosenRoleProvider>
+    </>
   );
 }
