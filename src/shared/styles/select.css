@@ -1,9 +1,124 @@
-/* Raw CSS: the arrow of a select field. */
-@layer components {
-  .select-arrow {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E99A8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 12px center;
-    background-size: 18px;
+/* Raw CSS: the dropdown of a select field. Tailwind can't reach its parts.
+   The list opens from the field itself, so it keeps the keyboard and screen
+   reader behaviour of the browser. */
+.select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238E99A8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 18px;
+}
+
+/* Browsers without this keep their own list, below the same field */
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+
+  .select {
+    display: flex;
+    align-items: center;
+    padding-right: 12px;
+    background-image: none;
+  }
+
+  .select::picker-icon {
+    content: "";
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin: 0 5px 4px auto;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    rotate: 45deg;
+    transition:
+      rotate 300ms var(--ease-smooth),
+      margin 300ms var(--ease-smooth);
+  }
+
+  .select:open {
+    border-color: var(--field-focus);
+    outline-color: color-mix(in oklab, var(--field-focus) 35%, transparent);
+  }
+
+  .select:open::picker-icon {
+    margin-bottom: -4px;
+    rotate: 225deg;
+  }
+
+  .select::picker(select) {
+    box-sizing: border-box;
+    margin-block: 6px;
+    /* Below the field, and above it only where there is no room */
+    position-try-order: normal;
+    padding: 6px;
+    border: 1px solid var(--field-line);
+    background: var(--picker);
+    color: var(--picker-ink);
+    box-shadow: 0 18px 40px rgb(11 12 15 / 0.28);
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity 200ms,
+      translate 300ms var(--ease-smooth),
+      display 300ms allow-discrete,
+      overlay 300ms allow-discrete;
+  }
+
+  .select:open::picker(select) {
+    opacity: 1;
+    translate: 0;
+  }
+
+  @starting-style {
+    .select:open::picker(select) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+
+  .select option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 8px 12px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 150ms;
+  }
+
+  .select option:hover,
+  .select option:focus-visible {
+    outline: none;
+    background: var(--picker-hover);
+  }
+
+  .select option:focus-visible {
+    box-shadow: inset 2px 0 0 var(--field-focus);
+  }
+
+  .select option:checked {
+    font-weight: 500;
+  }
+
+  /* The same blue square that marks the current page in the phone menu */
+  .select option::checkmark {
+    content: "";
+    order: 1;
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-left: auto;
+    background: var(--color-blue);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .select::picker(select),
+    .select::picker-icon {
+      transition: none;
+    }
   }
 }

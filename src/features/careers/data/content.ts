@@ -14,6 +14,14 @@ export const benefits = [
   { title: "Room to grow", text: "Time to learn, share and try new technology." },
 ];
 
+// What every role comes with. Sample content: check each line before launch.
+export const offers = [
+  "Remote or hybrid work with flexible hours",
+  "Paid holidays and sick leave",
+  "A laptop and the tools you need",
+  "Time and a budget for learning",
+];
+
 // Sample hiring process. Check it before launch.
 export const hiringSteps = [
   { title: "Apply", text: "Send your CV and a link to your work." },

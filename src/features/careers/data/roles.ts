@@ -1,10 +1,13 @@
 export type Team = "Engineering" | "Design" | "Product";
 
 export type Role = {
+  /** The last part of the page's address: /careers/<id>. Keep it once the role is published. */
+  id: string;
   title: string;
   team: Team;
   hours: string;
   location: string;
+  salary: string;
   summary: string;
   duties: string[];
   requirements: string[];
@@ -14,13 +17,15 @@ export const teams: Team[] = ["Engineering", "Design", "Product"];
 
 export const openApplication = "Open application";
 
-// Sample roles. Replace them with real openings before launch.
+// Sample roles with made-up salaries. Replace them with real openings before launch.
 export const roles: Role[] = [
   {
+    id: "full-stack-engineer",
     title: "Full-stack engineer",
     team: "Engineering",
     hours: "Full time",
     location: "Remote or hybrid",
+    salary: "$70,000 – $95,000 a year",
     summary:
       "Build web applications for our clients and our own products, from the database and API to the interface.",
     duties: [
@@ -35,10 +40,12 @@ export const roles: Role[] = [
     ],
   },
   {
+    id: "mobile-app-developer",
     title: "Mobile app developer",
     team: "Engineering",
     hours: "Full time",
     location: "Remote or hybrid",
+    salary: "$70,000 – $95,000 a year",
     summary:
       "Build iOS and Android apps for our clients, from the first prototype to the store release.",
     duties: [
@@ -53,10 +60,12 @@ export const roles: Role[] = [
     ],
   },
   {
+    id: "product-designer",
     title: "Product designer",
     team: "Design",
     hours: "Full time",
     location: "Remote or hybrid",
+    salary: "$60,000 – $85,000 a year",
     summary:
       "Design web and mobile products with our engineers, from early sketches to finished screens.",
     duties: [
@@ -71,10 +80,12 @@ export const roles: Role[] = [
     ],
   },
   {
+    id: "software-product-manager",
     title: "Software product manager",
     team: "Product",
     hours: "Full time",
     location: "Remote or hybrid",
+    salary: "$75,000 – $100,000 a year",
     summary:
       "Lead client projects and our own products, and keep each team working on what matters most.",
     duties: [
@@ -89,3 +100,7 @@ export const roles: Role[] = [
     ],
   },
 ];
+
+export function findRole(id: string) {
+  return roles.find((role) => role.id === id);
+}

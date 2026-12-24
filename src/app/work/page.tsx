@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
 export default function Page() {
   return (
     <>
-      <BreadcrumbStructuredData name="Work" path="/work" />
+      <BreadcrumbStructuredData trail={[{ name: "Work", path: "/work" }]} />
       <PageHero>
         <h1 className="max-w-[560px]">Software we have designed and built</h1>
         <Lead>Web platforms, mobile apps and AI tools for companies at different stages.</Lead>

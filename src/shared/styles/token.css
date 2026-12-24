@@ -101,6 +101,8 @@
   --color-focus: var(--focus);
   --color-field: var(--field);
   --color-field-line: var(--field-line);
+  --color-field-focus: var(--field-focus);
+  --color-danger: var(--danger);
   --color-note: var(--note);
   --color-note-ink: var(--note-ink);
 }
@@ -113,6 +115,11 @@
   --focus: var(--color-sky);
   --field: rgb(11 12 15 / 0.55);
   --field-line: #6c7586;
+  --field-focus: var(--color-sky);
+  --picker: var(--color-panel);
+  --picker-ink: var(--color-mist);
+  --picker-hover: var(--color-raised);
+  --danger: #ff9b8a;
   --note: var(--color-mist);
   --note-ink: var(--color-ink);
 }
@@ -125,6 +132,11 @@
   --focus: var(--color-ink);
   --field: #fff;
   --field-line: var(--color-edge);
+  --field-focus: var(--color-blue);
+  --picker: #fff;
+  --picker-ink: var(--color-ink);
+  --picker-hover: var(--color-mist);
+  --danger: #b3261e;
   --note: var(--color-ink);
   --note-ink: var(--color-mist);
 }

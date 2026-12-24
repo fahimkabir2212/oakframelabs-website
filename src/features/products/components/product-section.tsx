@@ -1,7 +1,8 @@
-import { ButtonLink } from "@/shared/components/button";
+import { Modal } from "@/shared/components/modal";
 import { Reveal } from "@/shared/components/reveal";
 import { Section } from "@/shared/components/section";
 import type { Product } from "../data/products";
+import { DemoForm } from "./demo-form";
 import { ProductPicture } from "./product-picture";
 
 type ProductSectionProps = {
@@ -30,12 +31,14 @@ export function ProductSection({ product, alternate }: ProductSectionProps) {
             </li>
           ))}
         </ul>
-        <ButtonLink
-          href={`/contact?topic=${encodeURIComponent(product.name)}`}
-          tone={alternate ? "dark" : "default"}
+        <Modal
+          buttonLabel="Ask for a demo"
+          buttonTone={alternate ? "dark" : "default"}
+          title="Ask for a demo"
+          subtitle={product.name}
         >
-          Ask for a demo
-        </ButtonLink>
+          <DemoForm product={product} />
+        </Modal>
       </Reveal>
       <Reveal className={alternate ? "md:-order-1" : ""}>
         <ProductPicture id={product.id} className="h-[360px] sm:h-[380px] md:h-[460px]" />

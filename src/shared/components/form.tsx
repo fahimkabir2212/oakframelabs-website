@@ -6,6 +6,8 @@ type FormProps = {
   label: string;
   /** Address the form posts to. Empty means the form is not connected yet. */
   endpoint: string;
+  /** Set this when the form has a file field, or only the name of the file is sent. */
+  hasFiles?: boolean;
   children: ReactNode;
 };
 
@@ -13,7 +15,7 @@ type FormProps = {
  * Client component around server-rendered fields. With an endpoint the browser
  * posts the form there. Without one it says plainly that nothing was sent.
  */
-export function Form({ label, endpoint, children }: FormProps) {
+export function Form({ label, endpoint, hasFiles = false, children }: FormProps) {
   const [note, setNote] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -27,6 +29,7 @@ export function Form({ label, endpoint, children }: FormProps) {
       className="grid grid-cols-1 gap-5 sm:grid-cols-2"
       method="post"
       action={endpoint || undefined}
+      encType={hasFiles ? "multipart/form-data" : undefined}
       aria-label={label}
       onSubmit={handleSubmit}
     >
