@@ -30,8 +30,11 @@ export const useFormBusy = () => use(FormState).busy;
 export type Refusal = { error?: string; fields?: Record<string, string> };
 
 type CheckedFormProps = Omit<ComponentProps<"form">, "onSubmit" | "onChange" | "noValidate"> & {
-  /** Sends the form once all fields are right. Returns what the server refused. */
-  onSend: (form: HTMLFormElement) => Promise<Refusal | void>;
+  /**
+   * Sends the form once all fields are right. Returns what the server refused. `button` is the
+   * one that was pressed.
+   */
+  onSend: (form: HTMLFormElement, button?: HTMLElement | null) => Promise<Refusal | void>;
 };
 
 /**
@@ -56,13 +59,14 @@ export function CheckedForm({ onSend, children, ...props }: CheckedFormProps) {
     event.preventDefault();
     if (sending.current) return;
     const form = event.currentTarget;
+    const { submitter } = event.nativeEvent as SubmitEvent;
     const fields = [...form.elements].filter(isField);
     if (show(form, Object.fromEntries(fields.map((field) => [field.id, fieldProblem(field)]))))
       return;
 
     sending.current = true;
     setBusy(true);
-    const refusal = await onSend(form);
+    const refusal = await onSend(form, submitter);
     sending.current = false;
     setBusy(false);
     if (!refusal) return;

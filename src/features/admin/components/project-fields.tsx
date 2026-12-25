@@ -26,7 +26,11 @@ export function ProjectFields({ project }: { project: Project | null }) {
             <PositionField id="position" value={project?.position} />
           </FormSection>
           <FormSection title="Picture">
-            <ImageField url={project?.imageUrl ?? ""} alt={project?.imageAlt ?? ""} />
+            <ImageField
+              use="projects"
+              url={project?.imageUrl ?? ""}
+              alt={project?.imageAlt ?? ""}
+            />
           </FormSection>
         </>
       }

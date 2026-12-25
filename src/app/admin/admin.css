@@ -9,6 +9,7 @@
 @source "../../shared/ui";
 @source "../../shared/components/animated-gradient.tsx";
 @source "../../shared/components/logo.tsx";
+@source "../../shared/config/picture-shapes.ts";
 
 /* Variants that the components of shadcn/ui use */
 @custom-variant dark (&:is(.dark *));
@@ -64,6 +65,16 @@
 /* The sign-in page has square corners and tall fields, like the forms of the website */
 body:has([data-square]) {
   --radius: 0px;
+}
+
+/* Buttons that float at the bottom: fields that get the focus and toasts stay clear of them */
+html:has([data-floating-actions]) {
+  scroll-padding-bottom: 6.5rem;
+
+  [data-sonner-toaster] {
+    --offset-bottom: 6rem !important;
+    --mobile-offset-bottom: 6rem !important;
+  }
 }
 
 @theme inline {

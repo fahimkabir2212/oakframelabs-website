@@ -46,6 +46,9 @@ are in `src/shared/ui`. Add another with `npx shadcn@latest add <name>`, which f
 `components.json`. A table keeps its search, filter, order and page in the address
 (`features/admin/table-view.ts`), and `features/admin/components/data-table.tsx` draws it.
 
+The size and shape of pictures are in `shared/config/picture-shapes.ts`: for the boxes on the
+site, the hints under the fields and the checks before an upload.
+
 ## APIs
 
 Each takes a form or JSON. Mistakes come back as `{ error, code?, fields? }`.
@@ -73,7 +76,7 @@ Each takes a form or JSON. Mistakes come back as `{ error, code?, fields? }`.
 | `POST /api/admin/team/<id>/invitation` | none: emails a new generated password |
 | `GET /api/admin/resumes/<id>` | none: opens the resume of an application |
 | `PUT /api/admin/footer` | replaces the footer: heading, buttonLabel, buttonHref, email?, groups, socials |
-| `POST /api/admin/images` | image (file) |
+| `POST /api/admin/images` | use (`posts`, `projects`, `products` or `text`), image (file) |
 
 The tokens are in cookies that scripts on the page can't read. The access token works for
 15 minutes, a sign-in for 30 days. An API for admins is wrapped in `adminRoute`.

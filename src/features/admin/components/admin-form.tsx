@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 import { CheckedForm, useFormBusy } from "@/shared/components/checked-form";
 import { showToast } from "@/shared/components/toasts";
 import { Button } from "@/shared/ui/button";
@@ -23,16 +23,19 @@ type AdminFormProps = {
   stayUnder?: string;
   /** Called once it is saved, such as to close a dialog. */
   onSaved?: () => void;
-  /** The text of the button. */
-  button?: string;
+  /**
+   * The text of the button, or null when the fields have buttons of their own. One with a name
+   * and a value sets that field, and its data-done is what to say once it is saved.
+   */
+  button?: string | null;
   children: ReactNode;
 };
 
 /** Client component: sends the form around it, and shows that it is busy. */
-export function SendButton({ children, className }: { children: ReactNode; className?: string }) {
+export function SendButton({ children, ...props }: ComponentProps<typeof Button>) {
   const busy = useFormBusy();
   return (
-    <Button type="submit" className={className} disabled={busy}>
+    <Button {...props} type="submit" disabled={busy}>
       {busy && <Spinner />}
       {children}
     </Button>
@@ -54,10 +57,12 @@ export function AdminForm({
   const [changed, setChanged] = useState(false);
   useLeaveWarning(changed);
 
-  async function handleSend(form: HTMLFormElement) {
-    const answer = await callApi(endpoint, method, new FormData(form));
+  async function handleSend(form: HTMLFormElement, pressed?: HTMLElement | null) {
+    const data = new FormData(form);
+    if (pressed instanceof HTMLButtonElement && pressed.name) data.set(pressed.name, pressed.value);
+    const answer = await callApi(endpoint, method, data);
     if (!answer.ok) return answer;
-    showToast(answer.message ?? "");
+    showToast(pressed?.dataset.done ?? answer.message ?? "");
     onSaved?.();
     setChanged(false);
     if (after) router.push(after);
@@ -75,7 +80,7 @@ export function AdminForm({
       onInput={stayUnder && !changed ? () => setChanged(true) : undefined}
     >
       {children}
-      <SendButton className="self-start">{button}</SendButton>
+      {button && <SendButton className="self-start">{button}</SendButton>}
     </CheckedForm>
   );
 }

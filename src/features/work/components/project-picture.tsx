@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { UploadedPicture } from "@/shared/components/uploaded-picture";
+import { pictureShapes } from "@/shared/config/picture-shapes";
 import type { Project } from "../data/projects";
 import { AnalyticsPicture } from "./analytics-picture";
 import { BankingPicture } from "./banking-picture";
@@ -15,13 +16,21 @@ const pictures: Partial<Record<string, Picture>> = {
 
 type ProjectPictureProps = {
   project: Project;
-  /** Tailwind height classes of the picture. */
+  /** Tailwind height classes of a drawn picture. */
   height: string;
   compact?: boolean;
+  /** The box of an uploaded picture. It shows the whole picture unless something else is given. */
+  uploadedClass?: string;
   className?: string;
 };
 
-export function ProjectPicture({ project, height, compact, className = "" }: ProjectPictureProps) {
+export function ProjectPicture({
+  project,
+  height,
+  compact,
+  uploadedClass = pictureShapes.projects.className,
+  className = "",
+}: ProjectPictureProps) {
   const { imageUrl, imageAlt, picture } = project;
   const Drawn = imageUrl ? undefined : pictures[picture ?? ""];
 
@@ -34,7 +43,7 @@ export function ProjectPicture({ project, height, compact, className = "" }: Pro
             <Drawn height={height} compact={compact} />
           </div>
         ) : (
-          <UploadedPicture url={imageUrl} alt={imageAlt} className={height} />
+          <UploadedPicture url={imageUrl} alt={imageAlt} className={uploadedClass} />
         )}
       </div>
     </div>

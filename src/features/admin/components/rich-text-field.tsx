@@ -44,6 +44,9 @@ export function RichTextField({ id, name, label, value }: RichTextFieldProps) {
     // The server can't render it
     immediatelyRender: false,
     editorProps: {
+      // Keeps the line that is being written above the floating buttons
+      scrollThreshold: { top: 60, right: 0, bottom: 110, left: 0 },
+      scrollMargin: { top: 70, right: 0, bottom: 120, left: 0 },
       attributes: {
         class: "post-text min-h-80 px-4 py-4 outline-none sm:px-5",
         role: "textbox",

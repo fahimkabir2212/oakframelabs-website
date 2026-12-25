@@ -3,7 +3,7 @@
 import { useEditorState, type Editor } from "@tiptap/react";
 import { ImagePlusIcon, LinkIcon } from "lucide-react";
 import { useState, type KeyboardEvent, type ReactNode } from "react";
-import { showToast } from "@/shared/components/toasts";
+import { pictureHint } from "@/shared/config/picture-shapes";
 import { Button } from "@/shared/ui/button";
 import {
   Dialog,
@@ -145,7 +145,7 @@ function ImageForm({ editor, onClose }: { editor: Editor; onClose: () => void })
   const [alt, setAlt] = useState<string>(old?.alt ?? "");
   const [file, setFile] = useState<File>();
   const [busy, setBusy] = useState(false);
-  const [wrong, setWrong] = useState(false);
+  const [problem, setProblem] = useState<string>();
 
   async function save() {
     if (busy) return;
@@ -153,11 +153,11 @@ function ImageForm({ editor, onClose }: { editor: Editor; onClose: () => void })
       editor.chain().focus().updateAttributes("image", { alt: alt.trim() }).run();
       return onClose();
     }
-    if (!file) return setWrong(true);
+    if (!file) return setProblem("Choose a picture.");
     setBusy(true);
-    const { url, width, height, error } = await uploadImage(file);
+    const { url, width, height, error } = await uploadImage(file, "text");
     setBusy(false);
-    if (!url) return showToast(error ?? "", { failed: true });
+    if (!url) return setProblem(error);
     editor.chain().focus().setImage({ src: url, alt: alt.trim(), width, height }).run();
     onClose();
   }
@@ -165,23 +165,20 @@ function ImageForm({ editor, onClose }: { editor: Editor; onClose: () => void })
   return (
     <>
       {!old && (
-        <Field data-invalid={wrong || undefined}>
+        <Field data-invalid={problem ? true : undefined}>
           <FieldLabel htmlFor="text-picture">Picture</FieldLabel>
           <Input
             id="text-picture"
             type="file"
             accept={imageTypes}
-            aria-invalid={wrong || undefined}
+            aria-invalid={problem ? true : undefined}
             onChange={(event) => {
               setFile(event.target.files?.[0]);
-              setWrong(false);
+              setProblem(undefined);
             }}
           />
-          {wrong ? (
-            <FieldError>Choose a picture.</FieldError>
-          ) : (
-            <FieldDescription>JPG, PNG or WebP, up to 4 MB.</FieldDescription>
-          )}
+          {problem && <FieldError>{problem}</FieldError>}
+          <FieldDescription>{pictureHint("text")}</FieldDescription>
         </Field>
       )}
       <Field>

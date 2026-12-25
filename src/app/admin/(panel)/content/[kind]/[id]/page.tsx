@@ -1,4 +1,3 @@
-import { ExternalLinkIcon } from "lucide-react";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { AdminForm } from "@/features/admin/components/admin-form";
@@ -6,6 +5,7 @@ import { AdminGate } from "@/features/admin/components/admin-gate";
 import { DeleteButton } from "@/features/admin/components/delete-button";
 import { JobFields } from "@/features/admin/components/job-fields";
 import { PageTitle } from "@/features/admin/components/page-title";
+import { PostMenu } from "@/features/admin/components/post-actions";
 import { PostFields } from "@/features/admin/components/post-fields";
 import { ProductFields } from "@/features/admin/components/product-fields";
 import { ProjectFields } from "@/features/admin/components/project-fields";
@@ -19,7 +19,6 @@ import {
 } from "@/features/admin/server/content";
 import { getCurrentUser } from "@/features/auth/server/session";
 import type { Post } from "@/generated/prisma/client";
-import { Button } from "@/shared/ui/button";
 import type { ContentKind } from "@/shared/server/content-cache";
 
 type Props = PageProps<"/admin/content/[kind]/[id]">;
@@ -61,23 +60,17 @@ async function Editor({ params }: Props) {
   const list = `/admin/content/${kind}`;
   const endpoint = `/api/admin/content/${kind}${id ? `/${id}` : ""}`;
   const { one } = contentKinds[kind];
+  const removal = id ? { label: "Delete", endpoint, what: `this ${one}`, after: list } : undefined;
 
   return (
     <div className="flex flex-col gap-6">
       <PageTitle title={title ?? `New ${one}`}>
-        {post && (
-          <Button variant="outline" asChild>
-            <a
-              href={post.published ? `/blog/${post.slug}` : `/admin/preview/${post.id}`}
-              target="_blank"
-            >
-              <ExternalLinkIcon />
-              {post.published ? "See on the site" : "Preview"}
-            </a>
-          </Button>
-        )}
-        {id && (
-          <DeleteButton label="Delete" endpoint={endpoint} what={`this ${one}`} after={list} />
+        {kind === "posts" ? (
+          <PostMenu
+            post={post ? { id: post.id, slug: post.slug, published: post.published } : null}
+          />
+        ) : (
+          removal && <DeleteButton {...removal} />
         )}
       </PageTitle>
       <AdminForm
@@ -86,6 +79,7 @@ async function Editor({ params }: Props) {
         method={id ? "PUT" : "POST"}
         after={kind === "posts" ? undefined : list}
         stayUnder={kind === "posts" ? list : undefined}
+        button={kind === "posts" ? null : undefined}
       >
         {fields}
       </AdminForm>
