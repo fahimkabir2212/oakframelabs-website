@@ -22,10 +22,10 @@ function isPicture(content: Buffer) {
   );
 }
 
-/** Uploads a picture for a project or a product, and gives its address. */
+/** Uploads a picture for the site, and gives its address and size. */
 export const POST = adminRoute(async (request) => {
   const { image } = await readInput(request, schema, maxBytes + 10 * 1024);
   const content = Buffer.from(await image.arrayBuffer());
   if (!isPicture(content)) throw new ApiError(422, "The picture has to be a JPG, PNG or WebP file.");
-  return Response.json({ url: await uploadImage(content) }, { status: 201 });
+  return Response.json(await uploadImage(content), { status: 201 });
 });

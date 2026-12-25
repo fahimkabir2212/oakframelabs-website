@@ -25,13 +25,13 @@ type Common = {
 };
 
 /** Tells screen readers that a field is wrong, and where it says why. */
-function useInvalid(id: string) {
+export function useInvalid(id: string) {
   const problem = useProblem(id);
   return problem ? { "aria-invalid": true, "aria-describedby": `${id}-problem` } : {};
 }
 
 /** A label with its field, and under it what is wrong or else the hint. */
-function Labelled({
+export function Labelled({
   id,
   label,
   hint,

@@ -27,7 +27,8 @@ export function SiteStructuredData() {
           url: site.url,
           logo: `${site.url}/icon.svg`,
           description: site.description,
-          makesOffer: site.services.map((name) => ({
+          email: site.email,
+          makesOffer: site.services.map(({ name }) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name },
           })),
@@ -39,6 +40,55 @@ export function SiteStructuredData() {
           url: site.url,
           inLanguage: "en",
           publisher: { "@id": organizationId },
+        },
+      ]}
+    />
+  );
+}
+
+type ArticleFacts = {
+  path: string;
+  title: string;
+  description: string;
+  topic: string;
+  words: number;
+  /** Without one the firm itself is the author. */
+  author: string | null;
+  imageUrl: string | null;
+  publishedAt: string | null;
+  updatedAt: string;
+};
+
+/** One post of the blog. */
+export function ArticleStructuredData({ article }: { article: ArticleFacts }) {
+  const url = `${site.url}${article.path}`;
+
+  return (
+    <JsonLd
+      graph={[
+        {
+          "@type": "BlogPosting",
+          "@id": `${url}#article`,
+          mainEntityOfPage: url,
+          url,
+          headline: article.title,
+          description: article.description,
+          image: article.imageUrl ? [article.imageUrl] : undefined,
+          datePublished: article.publishedAt ?? undefined,
+          dateModified: article.updatedAt,
+          articleSection: article.topic,
+          wordCount: article.words,
+          inLanguage: "en",
+          author: article.author
+            ? { "@type": "Person", name: article.author, worksFor: { "@id": organizationId } }
+            : { "@type": "Organization", "@id": organizationId, name: site.name, url: site.url },
+          publisher: {
+            "@type": "Organization",
+            "@id": organizationId,
+            name: site.name,
+            url: site.url,
+          },
+          isPartOf: { "@id": websiteId },
         },
       ]}
     />

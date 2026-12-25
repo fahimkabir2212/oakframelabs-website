@@ -32,8 +32,8 @@ calls `/api/emails/send` to send it, again later if that fails. It calls the add
 `.env.local`, others on its Team page or by `npm run admin:create`. On the Team page they
 get a generated password by email, which they have to change when they first sign in.
 
-Admins read what came in through the forms, and change the projects, products and jobs of
-the site. A change is on the site at once. Without `DATABASE_URL` the site shows the sample content instead.
+Admins read what came in through the forms, and change the projects, products, jobs and
+blog posts of the site. A change is on the site at once. Without `DATABASE_URL` the site shows the sample content instead.
 
 The panel is built with [shadcn/ui](https://ui.shadcn.com), and is a root layout of its own:
 its styles are in `src/app/admin/admin.css`, apart from those of the website. The components
@@ -59,7 +59,7 @@ Each takes a form or JSON. Mistakes come back as `{ error, code?, fields? }`.
 | `POST /api/auth/forgot-password` | email: sends a code for a new password |
 | `POST /api/auth/change-password` | email, password (the generated one), newPassword |
 | `POST /api/auth/reset-password` | email, code, password |
-| `POST /api/admin/content/<kind>` | adds a project, product or job (`projects`, `products`, `jobs`) |
+| `POST /api/admin/content/<kind>` | adds a project, product, job or blog post (`projects`, `products`, `jobs`, `posts`) |
 | `PUT, DELETE /api/admin/content/<kind>/<id>` | replaces all its fields, or deletes it |
 | `PATCH, DELETE /api/admin/entries/<kind>/<id>` | status, notes (`messages`, `demos`, `applications`) |
 | `POST /api/emails/send` | only for QStash: an email from the queue |
@@ -78,7 +78,7 @@ The tokens are in cookies that scripts on the page can't read. The access token 
 ```
 src/
   app/          Routes. Each page.tsx lays out the sections of its page.
-  features/     One folder per area: home, work, products, careers, contact.
+  features/     One folder per area: home, work, products, blog, careers, contact.
     <feature>/
       components/   The sections and parts it is made of
       data/         Its text and content
@@ -114,6 +114,20 @@ Each role in `src/features/careers/data/roles.ts` gets its own page at `/careers
 in the list on the careers page and an entry in the sitemap. The salaries there are made up.
 "What we offer" is the same on every role page and comes from `offers` in `content.ts`.
 
+## Blog
+
+Posts are written on the "Blog posts" page of the admin panel, and show at `/blog` and
+`/blog/<slug>` once they are published. A draft has a preview for admins at
+`/admin/preview/<id>`. The three newest are on the home page too.
+
+The text comes from a [Tiptap](https://tiptap.dev) editor and is kept as data, not as HTML.
+`features/blog/data/post-body.ts` lists the parts it can have, `server/body-schema.ts` checks
+them and `components/post-body.tsx` draws them. For a new part, change these three and
+`features/admin/components/rich-text-field.tsx`.
+
+If the address of a published post changes, the old one leads to the new one. Pictures that
+are taken out of a text stay on Cloudinary.
+
 ## Search engines and shared links
 
 - `src/shared/config/site.ts` has the live address, `url`. The sitemap, robots.txt, canonical
@@ -121,6 +135,8 @@ in the list on the careers page and an entry in the sitemap. The salaries there 
 - Every `page.tsx` sets its title and description with `pageMetadata` and has an
   `opengraph-image.tsx` next to it, the picture shown when its link is shared.
 - `src/app/sitemap.ts` lists the pages, and `src/app/robots.ts` makes robots.txt.
+- Each post has `BlogPosting` data, its own share image, and a place in the sitemap and in the
+  RSS feed at `/blog/rss.xml`. Its search title and description can be set in the panel.
 - The sample projects, products and roles are left out of the structured data
   (`src/shared/seo/structured-data.tsx`). Add them once they are real.
 

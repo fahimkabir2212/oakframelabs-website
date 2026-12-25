@@ -13,10 +13,11 @@ import {
   contentKinds,
   isContentKind,
   jobStatusLabels,
+  postLabels,
   shownLabels,
   statusTone,
 } from "@/features/admin/data/kinds";
-import { listJobs, listProducts, listProjects } from "@/features/admin/server/content";
+import { listJobs, listPosts, listProducts, listProjects } from "@/features/admin/server/content";
 import { readView, type TableView } from "@/features/admin/table-view";
 import { Button } from "@/shared/ui/button";
 import type { ContentKind } from "@/shared/server/content-cache";
@@ -30,11 +31,17 @@ type Row = {
   title: string;
   about: string;
   status: string;
-  position: number;
+  /** Posts have none: the newest is first. */
+  position?: number;
   updatedAt: Date;
   /** Only jobs have them. */
   applications?: number;
+  /** Its own page, if it has one that isn't the whole list. */
+  page?: { label: string; href: string };
 };
+
+const labelsOf = (kind: ContentKind): Record<string, string> =>
+  kind === "jobs" ? jobStatusLabels : kind === "posts" ? postLabels : shownLabels;
 
 async function listRows(kind: ContentKind): Promise<Row[]> {
   if (kind === "jobs")
@@ -42,6 +49,17 @@ async function listRows(kind: ContentKind): Promise<Row[]> {
       ...job,
       about: teamLabels[team],
       applications: _count.applications,
+    }));
+  if (kind === "posts")
+    return (await listPosts()).map(({ id, slug, title, topic, published, updatedAt }) => ({
+      id,
+      title,
+      about: topic,
+      status: published ? "PUBLISHED" : "DRAFT",
+      updatedAt,
+      page: published
+        ? { label: "See on the site", href: `/blog/${slug}` }
+        : { label: "Preview", href: `/admin/preview/${id}` },
     }));
   const rows =
     kind === "projects"
@@ -70,12 +88,19 @@ function search(rows: Row[], { q, status, sort, descending }: TableView<(typeof 
 
 function getColumns(kind: ContentKind): Column<Row>[] {
   const { one, page } = contentKinds[kind];
-  const labels: Record<string, string> = kind === "jobs" ? jobStatusLabels : shownLabels;
+  const labels = labelsOf(kind);
   const editor = (id: string) => `/admin/content/${kind}/${id}`;
   const applications: Column<Row> = {
     title: "Applications",
     className: "tabular-nums max-md:hidden",
     cell: (row) => row.applications,
+  };
+
+  const order: Column<Row> = {
+    title: "Order",
+    sort: "position",
+    className: "tabular-nums max-md:hidden",
+    cell: ({ position }) => position,
   };
 
   return [
@@ -90,12 +115,7 @@ function getColumns(kind: ContentKind): Column<Row>[] {
       cell: ({ status }) => <StatusBadge label={labels[status]} tone={statusTone(status)} />,
     },
     ...(kind === "jobs" ? [applications] : []),
-    {
-      title: "Order",
-      sort: "position",
-      className: "tabular-nums max-md:hidden",
-      cell: ({ position }) => position,
-    },
+    ...(kind === "posts" ? [] : [order]),
     {
       title: "Changed",
       sort: "updatedAt",
@@ -110,12 +130,12 @@ function getColumns(kind: ContentKind): Column<Row>[] {
       title: "Actions",
       hideTitle: true,
       className: "w-0 text-right",
-      cell: ({ id, title }) => (
+      cell: ({ id, title, page: own = { label: "See on the site", href: page } }) => (
         <RowMenu
           name={title}
           links={[
             { label: "Edit", href: editor(id) },
-            { label: "See on the site", href: page, outside: true },
+            { ...own, outside: true },
           ]}
           removal={{
             label: "Delete",
@@ -132,11 +152,11 @@ async function Content({ params, searchParams }: Props) {
   const { kind } = await params;
   if (!isContentKind(kind)) notFound();
   const { title, one, page } = contentKinds[kind];
-  const statuses = kind === "jobs" ? jobStatusLabels : shownLabels;
+  const statuses = labelsOf(kind);
   const view = readView(`/admin/content/${kind}`, await searchParams, {
     statuses,
     sorts,
-    defaultSort: "position",
+    defaultSort: kind === "posts" ? "-updatedAt" : "position",
   });
   const rows = search(await listRows(kind), view);
 

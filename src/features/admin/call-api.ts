@@ -6,7 +6,12 @@ export type Answer = {
   /** What is wrong, by the name of the field. */
   fields?: Record<string, string>;
   code?: string;
+  /** Of something that was just added. */
+  id?: string;
+  /** Of an uploaded picture. */
   url?: string;
+  width?: number;
+  height?: number;
   user?: { role: string };
 };
 

@@ -12,6 +12,8 @@ const tones = {
 };
 
 type ServiceTileProps = {
+  /** The footer links to it. */
+  id: string;
   title: string;
   text: string;
   tone?: keyof typeof tones;
@@ -22,6 +24,7 @@ type ServiceTileProps = {
 };
 
 export function ServiceTile({
+  id,
   title,
   text,
   tone = "light",
@@ -29,7 +32,7 @@ export function ServiceTile({
   children,
 }: ServiceTileProps) {
   return (
-    <Reveal className={`group/tile ${wide ? "sm:col-span-2" : ""}`}>
+    <Reveal id={id} className={`group/tile scroll-mt-10 ${wide ? "sm:col-span-2" : ""}`}>
       <TileStage
         className={`relative h-[400px] overflow-hidden border transition-[translate,box-shadow] duration-500 ease-smooth group-hover/tile:shadow-lift motion-safe:group-hover/tile:-translate-y-1.5 sm:h-[440px] ${tones[tone].tile}`}
       >

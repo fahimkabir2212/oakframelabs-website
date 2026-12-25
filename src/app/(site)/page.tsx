@@ -1,4 +1,5 @@
 import { HomeHero, HowWeWork, JoinTeam, OurProducts, SelectedWork, Services } from "@/features/home";
+import { LatestPosts } from "@/features/blog";
 import { PageTransition } from "@/shared/components/page-transition";
 import { site } from "@/shared/config/site";
 import { pageMetadata } from "@/shared/seo/metadata";
@@ -18,6 +19,7 @@ export default function Page() {
         <SelectedWork />
         <OurProducts />
         <HowWeWork />
+        <LatestPosts />
         <JoinTeam />
       </PageTransition>
     </>

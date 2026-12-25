@@ -1,6 +1,6 @@
 // The database of the Oakframe Labs website.
 //
-// Content, shown on the site:       Project, Product, Job
+// Content, shown on the site:       Project, Product, Job, Post
 // Incoming, sent through the forms: ContactMessage, DemoRequest, Application
 // Accounts, admins and customers:   User, Session, RefreshToken, OneTimeCode
 
@@ -94,6 +94,36 @@ model Job {
   applications   Application[]
 
   @@index([status, position])
+}
+
+/// A post on the blog, with its own page at /blog/<slug>.
+model Post {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  /// Addresses it had before while it was on the site. They lead to the new one
+  oldSlugs       String[]
+  title          String
+  /// One or two sentences for the lists and the top of the page
+  summary        String
+  /// Such as "Product design". Posts are filtered by it
+  topic          String
+  /// The text as blocks, from the editor. See features/blog/data/post-body.ts
+  body           Json
+  /// Shown as the writer. Empty for the firm itself
+  author         String?
+  imageUrl       String?
+  imageAlt       String?
+  /// For search results, if they should differ from the title and the summary
+  seoTitle       String?
+  seoDescription String?
+  /// A draft until this is true
+  published      Boolean   @default(false)
+  /// When it was first on the site
+  publishedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([published, publishedAt])
 }
 
 enum Team {

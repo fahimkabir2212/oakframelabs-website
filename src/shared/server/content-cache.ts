@@ -1,7 +1,7 @@
 import { revalidateTag } from "next/cache";
 
 /** What the pages of the site read from the database. Also the names of the cache tags. */
-export type ContentKind = "projects" | "products" | "jobs";
+export type ContentKind = "projects" | "products" | "jobs" | "posts";
 
 /** Shows a change on the site from the next visit on. */
 export function refreshContent(kind: ContentKind) {

@@ -3,10 +3,13 @@
  * npm run db:seed. What is already there stays as it is.
  */
 import { createAdmin } from "@/features/auth/server/create-admin";
+import { samplePosts } from "@/features/blog/data/sample-posts";
 import { sampleJobs } from "@/features/careers/data/roles";
 import { sampleProducts } from "@/features/products/data/products";
 import { sampleProjects } from "@/features/work/data/projects";
+import type { Prisma } from "@/generated/prisma/client";
 import { getDb } from "@/shared/server/db";
+import { requireEnv } from "@/shared/server/env";
 
 const inOrder = <T>(items: T[]) => items.map((item, index) => ({ ...item, position: index + 1 }));
 
@@ -32,6 +35,19 @@ async function seed() {
       status: "OPEN" as const,
     }));
     console.log(`Jobs added: ${(await db.job.createMany({ data })).count}`);
+  }
+  if ((await db.post.count()) === 0) {
+    // On the live site a sample would end up in search results, so there it starts as a draft
+    const { hostname } = new URL(requireEnv("DATABASE_URL"));
+    const published = ["localhost", "127.0.0.1", "[::1]"].includes(hostname);
+    const data = samplePosts.map((post, index) => ({
+      ...post,
+      body: post.body as Prisma.InputJsonObject,
+      published,
+      publishedAt: published ? new Date(Date.now() - index * 60_000) : null,
+    }));
+    const { count } = await db.post.createMany({ data });
+    console.log(`Posts added${published ? "" : " as drafts"}: ${count}`);
   }
   console.log("The sample content is in place");
   await seedAdmin();

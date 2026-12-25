@@ -22,7 +22,7 @@ function connect() {
   return cloudinary;
 }
 
-/** Uploads a file and gives its address. */
+/** Uploads a file. */
 async function upload(content: Buffer, options: UploadApiOptions) {
   const { uploader } = connect();
   const file = await new Promise<UploadApiResponse>((resolve, reject) => {
@@ -32,21 +32,26 @@ async function upload(content: Buffer, options: UploadApiOptions) {
       )
       .end(content);
   });
-  return file.secure_url;
+  return file;
 }
 
 /** Saves a resume as a private file: its address alone does not open it. */
 export async function uploadResume(content: Buffer, extension: string) {
-  return upload(content, {
+  const file = await upload(content, {
     public_id: `${resumeFolder}/${randomUUID()}${extension}`,
     resource_type: "raw",
     type: "private",
   });
+  return file.secure_url;
 }
 
-/** Saves a picture that anyone may see. */
+/** Saves a picture that anyone may see. Gives its address and its size in pixels. */
 export async function uploadImage(content: Buffer) {
-  return upload(content, { public_id: `${imageFolder}/${randomUUID()}`, resource_type: "image" });
+  const { secure_url, width, height } = await upload(content, {
+    public_id: `${imageFolder}/${randomUUID()}`,
+    resource_type: "image",
+  });
+  return { url: secure_url, width, height };
 }
 
 /** The end of the address, which is the name that Cloudinary knows a resume by. */
@@ -64,14 +69,16 @@ export function resumeLink(url: string) {
   });
 }
 
-
 export async function deleteResume(url: string) {
   await connect().uploader.destroy(resumeId(url), { resource_type: "raw", type: "private" });
 }
 
 /** Deletes a picture that is no longer used. A failure only leaves it lying around. */
 export async function deleteImage(url: string) {
-  const name = new URL(url).pathname.split("/").pop()?.replace(/\.\w+$/, "");
+  const name = new URL(url).pathname
+    .split("/")
+    .pop()
+    ?.replace(/\.\w+$/, "");
   try {
     await connect().uploader.destroy(`${imageFolder}/${name}`, { invalidate: true });
   } catch (error) {

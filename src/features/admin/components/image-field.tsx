@@ -6,8 +6,8 @@ import { useRef, useState, type ChangeEvent } from "react";
 import { showToast } from "@/shared/components/toasts";
 import { Button } from "@/shared/ui/button";
 import { Spinner } from "@/shared/ui/spinner";
-import { callApi } from "../call-api";
 import { InputField } from "./fields";
+import { imageTypes, uploadImage } from "./upload-image";
 
 /**
  * Client component: uploads a picture as soon as it is chosen. The form only sends its
@@ -22,14 +22,8 @@ export function ImageField({ url: savedUrl, alt }: { url: string; alt: string })
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file || busy) return;
-    if (file.size > 4 * 1024 * 1024) {
-      showToast("The picture is too large. The limit is 4 MB.", { failed: true });
-      return;
-    }
-    const body = new FormData();
-    body.set("image", file);
     setBusy(true);
-    const answer = await callApi("/api/admin/images", "POST", body);
+    const answer = await uploadImage(file);
     setBusy(false);
     if (answer.url) setUrl(answer.url);
     else showToast(answer.error ?? "", { failed: true });
@@ -42,7 +36,7 @@ export function ImageField({ url: savedUrl, alt }: { url: string; alt: string })
         <input
           ref={input}
           type="file"
-          accept=".jpg,.jpeg,.png,.webp"
+          accept={imageTypes}
           aria-label="Picture"
           onChange={handleChange}
           hidden

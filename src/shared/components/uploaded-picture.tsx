@@ -7,10 +7,20 @@ type UploadedPictureProps = {
   alt: string | null;
   /** Tailwind height classes, and placement if needed. */
   className: string;
+  /** How wide it is on screens. */
+  sizes?: string;
+  /** For a picture that is in view when the page opens. */
+  priority?: boolean;
 };
 
 /** A picture that was uploaded in the admin panel. */
-export function UploadedPicture({ url, alt, className }: UploadedPictureProps) {
+export function UploadedPicture({
+  url,
+  alt,
+  className,
+  sizes = "(max-width: 1080px) 100vw, 1280px",
+  priority = false,
+}: UploadedPictureProps) {
   return (
     <div className={`relative overflow-hidden bg-deep ${className}`}>
       <Image
@@ -18,7 +28,9 @@ export function UploadedPicture({ url, alt, className }: UploadedPictureProps) {
         src={url ?? light}
         alt={(url && alt) || ""}
         fill
-        sizes="(max-width: 1080px) 100vw, 1280px"
+        sizes={sizes}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
       />
     </div>
   );

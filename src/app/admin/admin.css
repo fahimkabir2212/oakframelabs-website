@@ -134,3 +134,87 @@ body:has([data-square]) {
     }
   }
 }
+
+/* The text of a post in its editor, close to how the blog shows it. The editor makes these
+   elements itself, so they can't have classes. */
+.post-text {
+  font-size: 16px;
+  line-height: 1.7;
+
+  > * + * {
+    margin-top: 1em;
+  }
+
+  h2,
+  h3 {
+    margin-top: 1.4em;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 19px;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.5em;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  blockquote {
+    border-left: 3px solid var(--ring);
+    padding-left: 1em;
+  }
+
+  :not(pre) > code {
+    border-radius: 4px;
+    background: var(--muted);
+    padding: 0.15em 0.35em;
+    font-size: 0.9em;
+  }
+
+  pre {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    background: var(--foreground);
+    padding: 1em;
+    color: var(--background);
+    font-size: 14px;
+  }
+
+  img {
+    height: auto;
+    max-width: 100%;
+  }
+
+  hr {
+    margin-block: 2em;
+  }
+
+  .ProseMirror-selectednode {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}

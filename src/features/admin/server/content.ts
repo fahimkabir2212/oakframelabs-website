@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { maxBodyBytes, postBody } from "@/features/blog/server/body-schema";
+import type { Prisma } from "@/generated/prisma/client";
 import { EmploymentType, JobStatus, SalaryPeriod, Team } from "@/generated/prisma/enums";
 import { ApiError } from "@/shared/server/api";
 import { refreshContent, type ContentKind } from "@/shared/server/content-cache";
@@ -99,6 +101,22 @@ const jobSchema = z
     error: "The higher salary is below the lower one.",
   });
 
+const postSchema = z.object({
+  slug,
+  title: line("Title"),
+  summary: line("Summary", 300),
+  topic: line("Topic", 60),
+  body: postBody,
+  author: optionalLine("Author"),
+  seoTitle: optionalLine("Search title", 120),
+  seoDescription: optionalLine("Search description", 300),
+  published: checkbox,
+  ...image,
+});
+
+/** The text of a post can be long. The rest is small. */
+export const maxContentBytes = maxBodyBytes + 100 * 1024;
+
 /** As on the site. */
 const orderBy = [{ position: "asc" as const }, { createdAt: "asc" as const }];
 
@@ -110,11 +128,25 @@ export const listJobs = async () =>
     include: { _count: { select: { applications: true } } },
   });
 
+export const listPosts = async () =>
+  (await getAdminDb()).post.findMany({ omit: { body: true }, orderBy: { updatedAt: "desc" } });
+
+/** The topics in use, to choose from. */
+export const listTopics = async () =>
+  (
+    await (
+      await getAdminDb()
+    ).post.findMany({ distinct: "topic", select: { topic: true }, orderBy: { topic: "asc" } })
+  ).map(({ topic }) => topic);
+
 export const getProject = async (id: string) =>
   (await getAdminDb()).project.findUnique({ where: { id } });
 export const getProduct = async (id: string) =>
   (await getAdminDb()).product.findUnique({ where: { id } });
 export const getJob = async (id: string) => (await getAdminDb()).job.findUnique({ where: { id } });
+
+export const getPost = async (id: string) =>
+  (await getAdminDb()).post.findUnique({ where: { id } });
 
 /** Says plainly what is wrong when the database refuses a change. */
 function explain(error: unknown): never {
@@ -125,11 +157,12 @@ function explain(error: unknown): never {
   throw error;
 }
 
-/** Adds something new, or changes what has this id. */
+/** Adds something new, or changes what has this id. Gives the id. */
 export async function saveContent(kind: ContentKind, id: string | null, body: unknown) {
   const db = await getAdminDb();
   let oldImage: string | null | undefined;
   let newImage: string | null | undefined;
+  let savedId = id;
   try {
     if (kind === "projects") {
       const data = projectSchema.parse(body);
@@ -137,24 +170,38 @@ export async function saveContent(kind: ContentKind, id: string | null, body: un
       if (id) {
         oldImage = (await db.project.findUnique({ where: { id } }))?.imageUrl;
         await db.project.update({ where: { id }, data });
-      } else await db.project.create({ data });
+      } else savedId = (await db.project.create({ data })).id;
     } else if (kind === "products") {
       const data = productSchema.parse(body);
       newImage = data.imageUrl;
       if (id) {
         oldImage = (await db.product.findUnique({ where: { id } }))?.imageUrl;
         await db.product.update({ where: { id }, data });
-      } else await db.product.create({ data });
+      } else savedId = (await db.product.create({ data })).id;
+    } else if (kind === "posts") {
+      const data = postSchema.parse(body);
+      const old = id ? await db.post.findUnique({ where: { id } }) : null;
+      if (id && !old) throw notFoundError();
+      oldImage = old?.imageUrl;
+      newImage = data.imageUrl;
+      // Links to an address that people have seen keep working
+      const oldSlugs = (old?.oldSlugs ?? []).filter((slug) => slug !== data.slug);
+      if (old?.publishedAt && old.slug !== data.slug) oldSlugs.push(old.slug);
+      const publishedAt = old?.publishedAt ?? (data.published ? new Date() : null);
+      const post = { ...data, body: data.body as Prisma.InputJsonObject, oldSlugs, publishedAt };
+      if (old) await db.post.update({ where: { id: old.id }, data: post });
+      else savedId = (await db.post.create({ data: post })).id;
     } else {
       const data = jobSchema.parse(body);
       if (id) await db.job.update({ where: { id }, data });
-      else await db.job.create({ data });
+      else savedId = (await db.job.create({ data })).id;
     }
   } catch (error) {
     explain(error);
   }
   refreshContent(kind);
   if (oldImage && oldImage !== newImage) await deleteImage(oldImage);
+  return savedId;
 }
 
 export async function deleteContent(kind: ContentKind, id: string) {
@@ -163,6 +210,7 @@ export async function deleteContent(kind: ContentKind, id: string) {
   try {
     if (kind === "projects") image = (await db.project.delete({ where: { id } })).imageUrl;
     else if (kind === "products") image = (await db.product.delete({ where: { id } })).imageUrl;
+    else if (kind === "posts") image = (await db.post.delete({ where: { id } })).imageUrl;
     else await db.job.delete({ where: { id } });
   } catch (error) {
     explain(error);

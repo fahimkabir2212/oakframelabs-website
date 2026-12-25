@@ -16,8 +16,10 @@ import { TextLink } from "@/shared/components/text-link";
 import { pageMetadata } from "@/shared/seo/metadata";
 import { BreadcrumbStructuredData } from "@/shared/seo/structured-data";
 
-
 export const generateStaticParams = getRoleParams;
+
+/** An address that isn’t here waits for its page, so that it answers with a real 404. */
+export const ensureStatic = "navigation";
 
 export async function generateMetadata({ params }: PageProps<"/careers/[id]">): Promise<Metadata> {
   const role = await findRole((await params).id);

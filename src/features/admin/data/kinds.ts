@@ -22,6 +22,7 @@ export const contentKinds = {
   projects: { title: "Projects", one: "project", page: "/work" },
   products: { title: "Products", one: "product", page: "/products" },
   jobs: { title: "Jobs", one: "job", page: "/careers" },
+  posts: { title: "Blog posts", one: "blog post", page: "/blog" },
 };
 
 export type EntryKind = keyof typeof entryKinds;
@@ -32,6 +33,8 @@ export const isContentKind = (kind: string): kind is keyof typeof contentKinds =
 
 /** For projects and products. */
 export const shownLabels = { PUBLISHED: "Published", HIDDEN: "Hidden" };
+
+export const postLabels = { PUBLISHED: "Published", DRAFT: "Draft" };
 
 const requestLabels: Record<RequestStatus, string> = {
   NEW: "New",

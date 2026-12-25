@@ -15,7 +15,7 @@ export default function Page() {
     <>
       <BreadcrumbStructuredData trail={[{ name: "Contact", path: "/contact" }]} />
       <PageHero
-        sizeClass="pt-18"
+        sizeClass="min-h-svh pt-18"
         contentClass="grid grid-cols-1 content-center pt-12 sm:pt-8 gap-x-[clamp(40px,6.7vw,96px)] gap-y-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"
       >
         <div className="flex flex-col gap-6">
