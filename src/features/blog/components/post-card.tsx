@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { UploadedPicture } from "@/shared/components/uploaded-picture";
+import { pictureShapes } from "@/shared/config/picture-shapes";
 import type { PostSummary } from "../data/post";
 import { PostFacts } from "./post-facts";
 
@@ -17,7 +18,7 @@ export function PostCard({ post, wide = false }: { post: PostSummary; wide?: boo
       <UploadedPicture
         url={post.imageUrl}
         alt={post.imageAlt}
-        className={wide ? "aspect-[16/10]" : "aspect-[16/10] w-full"}
+        className={pictureShapes.posts.className}
         sizes={
           wide
             ? "(max-width: 800px) 100vw, 740px"

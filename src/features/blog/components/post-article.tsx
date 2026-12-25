@@ -2,6 +2,7 @@ import { ButtonLink } from "@/shared/components/button";
 import { Reveal } from "@/shared/components/reveal";
 import { Section } from "@/shared/components/section";
 import { UploadedPicture } from "@/shared/components/uploaded-picture";
+import { pictureShapes } from "@/shared/config/picture-shapes";
 import type { Post, PostSummary } from "../data/post";
 import { findHeadings } from "../data/post-body";
 import { PostBody } from "./post-body";
@@ -21,7 +22,7 @@ export function PostArticle({ post, related }: { post: Post; related: PostSummar
           <UploadedPicture
             url={post.imageUrl}
             alt={post.imageAlt}
-            className="aspect-[16/9] w-full lg:aspect-[21/9]"
+            className={pictureShapes.posts.className}
             priority
           />
         )}

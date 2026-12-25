@@ -19,7 +19,11 @@ export function ProductFields({ product }: { product: Product | null }) {
             <PositionField id="position" value={product?.position} />
           </FormSection>
           <FormSection title="Picture">
-            <ImageField url={product?.imageUrl ?? ""} alt={product?.imageAlt ?? ""} />
+            <ImageField
+              use="products"
+              url={product?.imageUrl ?? ""}
+              alt={product?.imageAlt ?? ""}
+            />
           </FormSection>
         </>
       }
