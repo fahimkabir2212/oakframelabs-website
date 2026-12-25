@@ -4,6 +4,7 @@ import type { CodePurpose, User } from "@/generated/prisma/client";
 import { ApiError } from "@/shared/server/api";
 import { getDb } from "@/shared/server/db";
 import { queueEmail } from "@/shared/server/email-queue";
+import { drawEmail } from "@/shared/server/email-template";
 import { requireEnv } from "@/shared/server/env";
 
 const validMinutes = 10;
@@ -62,14 +63,21 @@ export async function sendCode(user: User, purpose: CodePurpose) {
   if (!code) return;
 
   const { subject, use } = emails[purpose];
-  const text = [
-    `Hello ${user.name},`,
-    `Your code to ${use} is ${code}. It works for ${validMinutes} minutes.`,
-    "If you did not ask for it, you can ignore this email. Never share the code.",
-    "Oakframe Labs",
-  ].join("\n\n");
+  const content = drawEmail({
+    heading: subject,
+    preview: `Your code works for ${validMinutes} minutes.`,
+    parts: [
+      { type: "text", text: `Hello ${user.name},\nUse this code to ${use}:` },
+      { type: "code", code },
+      { type: "note", text: `It works for ${validMinutes} minutes. Never share it with anyone.` },
+    ],
+    reason: `You get this email because someone asked for a code for your account. If it was not you, you can ignore it.`,
+  });
   // A third retry would come after the code has expired
-  await queueEmail({ to: user.email, subject: `${subject} | Oakframe Labs`, text }, { retries: 2 });
+  await queueEmail(
+    { to: user.email, subject: `${subject} | Oakframe Labs`, ...content },
+    { retries: 2 },
+  );
 }
 
 /** Uses up the code of this user, or refuses. */

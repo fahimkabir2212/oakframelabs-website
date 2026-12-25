@@ -11,6 +11,7 @@
     "db:migrate": "prisma migrate dev",
     "db:setup": "prisma migrate deploy",
     "db:seed": "tsx --env-file-if-exists=.env.local src/scripts/seed.ts",
+    "db:seed:posts": "tsx --env-file-if-exists=.env.local src/scripts/seed-posts.ts",
     "db:studio": "prisma studio",
     "admin:create": "tsx --env-file-if-exists=.env.local src/scripts/create-admin.ts"
   },

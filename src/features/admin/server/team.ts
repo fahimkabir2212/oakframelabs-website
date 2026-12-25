@@ -1,8 +1,10 @@
 import { z } from "zod";
 import { generatePassword, hashPassword } from "@/features/auth/server/password";
 import { getCurrentUser } from "@/features/auth/server/session";
+import { site } from "@/shared/config/site";
 import { ApiError } from "@/shared/server/api";
 import { queueEmail } from "@/shared/server/email-queue";
+import { drawEmail } from "@/shared/server/email-template";
 import { email, line } from "@/shared/server/form-schema";
 import { getAdminDb, notFoundError } from "./admin";
 
@@ -41,17 +43,32 @@ type Invitation = { name: string; email: string; password: string };
 
 /** `origin` is the address of the site that the panel is open on. */
 async function sendInvitation({ name, email: to, password }: Invitation, origin: string) {
-  const text = [
-    `Hello ${name},`,
-    "You can now use the admin panel of Oakframe Labs. Sign in here:",
-    `${origin}/admin/login`,
-    `Email: ${to}\nPassword: ${password}`,
-    `You will choose a password of your own when you first sign in. This one works for ${validDays} days.`,
-    "If you did not expect this email, you can ignore it.",
-    "Oakframe Labs",
-  ].join("\n\n");
+  const content = drawEmail({
+    heading: "Welcome to the team",
+    preview: "Your sign-in details for the admin panel.",
+    parts: [
+      {
+        type: "text",
+        text: `Hello ${name},\nYou can now use the admin panel of ${site.name}. Here is how to sign in:`,
+      },
+      {
+        type: "details",
+        items: [
+          { label: "Email", value: to },
+          { label: "Password", value: password, mono: true },
+        ],
+      },
+      { type: "button", label: "Sign in", href: `${origin}/admin/login` },
+      {
+        type: "note",
+        text: `You will choose a password of your own when you first sign in. This one works for ${validDays} days.`,
+      },
+    ],
+    reason:
+      "You get this email because an admin added you to the team. If you did not expect it, you can ignore it.",
+  });
   try {
-    await queueEmail({ to, subject: "Your account for the Oakframe Labs admin panel", text });
+    await queueEmail({ to, subject: "Your account for the Oakframe Labs admin panel", ...content });
   } catch (error) {
     console.error("An invitation was not sent:", error);
     throw new ApiError(502, "The email could not be sent. Please try again.");

@@ -15,10 +15,13 @@ export async function saveMessage(data: z.infer<typeof messageSchema>) {
   await limitByEmail((since) =>
     contactMessage.count({ where: { email, createdAt: { gte: since } } }),
   );
-  await contactMessage.create({ data });
-  notifyTeam(
-    `Message from ${name}`,
-    { Name: name, Email: email, Phone: phone, Company: company, Topic: topic, Message: message },
-    email,
-  );
+  const { id } = await contactMessage.create({ data });
+  notifyTeam({
+    subject: `Message from ${name}`,
+    heading: `New message from ${name}`,
+    path: `/admin/entries/messages/${id}`,
+    details: { Name: name, Email: email, Phone: phone, Company: company, Topic: topic },
+    message: { label: "Message", text: message },
+    replyTo: email,
+  });
 }

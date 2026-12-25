@@ -15,10 +15,15 @@ export async function saveDemoRequest(input: z.infer<typeof demoRequestSchema>) 
   const { name, email, phone, company, message } = data;
   await limitByEmail((since) => demoRequest.count({ where: { email, createdAt: { gte: since } } }));
   const product = await products.findFirst({ where: { name: productName }, select: { id: true } });
-  await demoRequest.create({ data: { ...data, productName, productId: product?.id } });
-  notifyTeam(
-    `Demo of ${productName} for ${name}`,
-    { Name: name, Email: email, Phone: phone, Company: company, Product: productName, Message: message },
-    email,
-  );
+  const { id } = await demoRequest.create({
+    data: { ...data, productName, productId: product?.id },
+  });
+  notifyTeam({
+    subject: `Demo of ${productName} for ${name}`,
+    heading: `${name} asked for a demo`,
+    path: `/admin/entries/demos/${id}`,
+    details: { Name: name, Email: email, Phone: phone, Company: company, Product: productName },
+    message: { label: "Message", text: message },
+    replyTo: email,
+  });
 }

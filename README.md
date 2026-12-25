@@ -16,7 +16,8 @@ PostgreSQL holds the data, through Prisma. Resend sends the emails. Copy `.env.e
 
 ```bash
 npm run db:setup    # make or update all tables
-npm run db:seed     # sample content for empty tables, and the first admin
+npm run db:seed     # sample content for empty tables, the blog posts and the first admin
+npm run db:seed:posts  # only the blog posts
 npm run db:migrate  # after a change in prisma/schema.prisma: write a new migration
 npm run db:studio   # look at the data in the browser
 npm run admin:create  # make another admin: asks for name, email and password
@@ -25,6 +26,10 @@ npm run admin:create  # make another admin: asks for name, email and password
 On the live site, emails go through Upstash QStash: the site hands it each email, and it
 calls `/api/emails/send` to send it, again later if that fails. It calls the address in
 `shared/config/site.ts`. Without `QSTASH_TOKEN` an email goes out directly, once.
+
+All emails share one design, `shared/server/email-template.ts`, which also makes the plain text
+version. An email lists its parts (text, code, button, details, message) where it is sent. Its
+pictures are in `public/email` and load from the live site, so they show once that is deployed.
 
 ## Admin panel
 
@@ -126,6 +131,9 @@ The text comes from a [Tiptap](https://tiptap.dev) editor and is kept as data, n
 `features/blog/data/post-body.ts` lists the parts it can have, `server/body-schema.ts` checks
 them and `components/post-body.tsx` draws them. For a new part, change these three and
 `features/admin/components/rich-text-field.tsx`.
+
+The first posts are Markdown files in `src/scripts/posts`. `npm run db:seed:posts` adds those that
+are not in the database yet, as drafts without a cover. Posts that are there stay as they are.
 
 If the address of a published post changes, the old one leads to the new one. Pictures that
 are taken out of a text stay on Cloudinary.

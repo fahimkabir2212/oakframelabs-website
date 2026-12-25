@@ -51,8 +51,9 @@ export async function saveApplication(input: z.infer<typeof applicationSchema>) 
   });
 
   const resumeUrl = await uploadResume(content, extension);
+  let id: string;
   try {
-    await application.create({
+    ({ id } = await application.create({
       data: {
         name,
         email,
@@ -62,21 +63,18 @@ export async function saveApplication(input: z.infer<typeof applicationSchema>) 
         jobId: job?.id,
         resumeUrl,
       },
-    });
+    }));
   } catch (error) {
     // Nobody would find the resume without its application
     await deleteResume(resumeUrl).catch(console.error);
     throw error;
   }
-  notifyTeam(
-    `Application from ${name}: ${jobTitle}`,
-    {
-      Name: name,
-      Email: email,
-      Role: jobTitle,
-      Link: link,
-      "Why this role": motivation,
-    },
-    email,
-  );
+  notifyTeam({
+    subject: `Application from ${name}: ${jobTitle}`,
+    heading: `${name} applied for a role`,
+    path: `/admin/entries/applications/${id}`,
+    details: { Name: name, Email: email, Role: jobTitle, Link: link },
+    message: { label: "Why this role", text: motivation },
+    replyTo: email,
+  });
 }
