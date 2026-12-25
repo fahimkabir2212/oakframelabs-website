@@ -1,10 +1,11 @@
 export const site = {
   name: "Oakframe Labs",
   /**
-   * The address of the live site, without a slash at the end. Change it when the site
-   * gets its own domain: the sitemap, robots.txt, canonical links and share images use it.
+   * The address of the live site, without a slash at the end: the sitemap, robots.txt, canonical
+   * links, share images, emails and the email queue use it. It has to be the one with www,
+   * because the address without it only redirects, and QStash needs the real one.
    */
-  url: "https://oakframelabs-website.vercel.app",
+  url: "https://www.oakframelabs.com",
   description:
     "Oakframe Labs is a custom software development company. We design and build web platforms, mobile apps, SaaS products and AI tools for our clients.",
   /**
