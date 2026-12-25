@@ -1,4 +1,4 @@
-import { SubmitButton } from "@/shared/components/button";
+import { SubmitButton } from "@/shared/components/submit-button";
 import { ContactFields } from "@/shared/components/contact-fields";
 import { Field, Select, TextareaField } from "@/shared/components/fields";
 import { Form } from "@/shared/components/form";
@@ -16,6 +16,7 @@ export function ContactForm() {
         id="contact-message"
         label="What would you like to build?"
         name="message"
+        maxLength={5000}
         required
       />
       <SubmitButton>Send message</SubmitButton>

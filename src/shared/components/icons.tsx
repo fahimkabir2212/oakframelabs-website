@@ -24,6 +24,19 @@ export function CloseIcon({ className }: IconProps) {
   );
 }
 
+/** Crossed out while a press would hide the text again. */
+export function EyeIcon({ className, crossed = false }: IconProps & { crossed?: boolean }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="1.5">
+        <path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+        <circle cx="12" cy="12" r="3" />
+        {crossed && <path d="M4 20L20 4" />}
+      </g>
+    </svg>
+  );
+}
+
 export function UploadIcon({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true">

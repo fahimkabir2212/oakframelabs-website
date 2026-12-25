@@ -1,10 +1,6 @@
-/**
- * Where each form sends its fields. Set an address (your form service or your
- * own server) and the form posts there. While one is empty, that form tells
- * the visitor that nothing was sent.
- */
+/** The API that each form sends its fields to. */
 export const formEndpoints = {
-  contact: "",
-  demo: "",
-  careers: "",
+  contact: "/api/contact",
+  demo: "/api/demo",
+  careers: "/api/applications",
 };

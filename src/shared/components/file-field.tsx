@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
+import { useProblem } from "./checked-form";
 import { Field } from "./fields";
 import { UploadIcon } from "./icons";
 
@@ -38,6 +39,8 @@ export function FileField({
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
+  const missing = useProblem(id);
+  const problem = error || missing;
   const rules = `${typesLabel}, up to ${maxMegabytes} MB`;
 
   function check(chosen: File | null) {
@@ -58,9 +61,9 @@ export function FileField({
   }
 
   return (
-    <Field id={id} label={label} required={required} full>
+    <Field id={id} label={label} required={required} problem={problem} full>
       <div
-        className={`relative flex items-center gap-4 border bg-field px-3.5 py-4 outline-3 outline-offset-0 outline-transparent transition-[border-color,outline-color] duration-200 hover:border-quiet has-focus-visible:border-field-focus has-focus-visible:outline-field-focus/35 ${
+        className={`relative flex items-center gap-4 border bg-field px-3.5 py-4 outline-3 outline-offset-0 outline-transparent transition-[border-color,outline-color] duration-200 hover:border-quiet has-focus-visible:border-field-focus has-focus-visible:outline-field-focus/35 has-aria-invalid:border-danger has-aria-invalid:has-focus-visible:outline-danger/30 ${
           dragging ? "border-field-focus outline-field-focus/35" : "border-field-line"
         } ${file ? "" : "border-dashed"}`}
       >
@@ -69,12 +72,8 @@ export function FileField({
           <p className="max-w-none truncate font-medium">
             {file ? file.name : "Choose a file or drop it here"}
           </p>
-          <p
-            className={`max-w-none text-sm ${error ? "font-medium text-danger" : "text-quiet"}`}
-            id={`${id}-hint`}
-            aria-live="polite"
-          >
-            {error || (file ? sizeLabel(file.size) : rules)}
+          <p className="max-w-none text-sm text-quiet" id={`${id}-hint`}>
+            {file ? sizeLabel(file.size) : rules}
           </p>
         </div>
         {file && <span className="text-sm font-medium underline underline-offset-4">Change</span>}
@@ -85,8 +84,8 @@ export function FileField({
           name={name}
           accept={types.join(",")}
           required={required}
-          aria-describedby={`${id}-hint`}
-          aria-invalid={error ? true : undefined}
+          aria-describedby={problem ? `${id}-problem ${id}-hint` : `${id}-hint`}
+          aria-invalid={problem ? true : undefined}
           onChange={handleChange}
           onDragEnter={() => setDragging(true)}
           onDragLeave={() => setDragging(false)}

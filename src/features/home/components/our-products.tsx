@@ -1,8 +1,11 @@
-import { ProductCard, products } from "@/features/products";
+import { ProductCard, getProducts } from "@/features/products";
 import { Reveal } from "@/shared/components/reveal";
 import { Section } from "@/shared/components/section";
 
-export function OurProducts() {
+export async function OurProducts() {
+  const products = await getProducts();
+  if (products.length === 0) return null;
+
   return (
     <Section spacing="joined">
       <Reveal className="flex flex-wrap items-end justify-between gap-x-16 gap-y-3">
@@ -13,7 +16,7 @@ export function OurProducts() {
       </Reveal>
       <div className="grid grid-cols-1 gap-9 lg:grid-cols-3 lg:gap-6">
         {products.map((product) => (
-          <Reveal key={product.id}>
+          <Reveal key={product.slug}>
             <ProductCard product={product} />
           </Reveal>
         ))}

@@ -43,6 +43,11 @@
     outline-offset: 3px;
   }
 
+  /* Edge has an eye of its own in password fields */
+  ::-ms-reveal {
+    display: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { contactLink, mainLinks } from "@/shared/config/site";
 import { ButtonLink } from "./button";
 import { Logo } from "./logo";
@@ -14,14 +15,16 @@ export function SiteHeader() {
         <Link className="relative z-1 justify-self-start" href="/">
           <Logo className="w-[148px] md:w-[164px]" />
         </Link>
-        <SiteNav links={mainLinks}>
-          <ButtonLink
-            className="justify-center max-md:h-14 max-md:text-base/none md:self-center md:justify-self-end"
-            href={contactLink.href}
-          >
-            {contactLink.label}
-          </ButtonLink>
-        </SiteNav>
+        <Suspense>
+          <SiteNav links={mainLinks}>
+            <ButtonLink
+              className="justify-center max-md:h-14 max-md:text-base/none md:self-center md:justify-self-end"
+              href={contactLink.href}
+            >
+              {contactLink.label}
+            </ButtonLink>
+          </SiteNav>
+        </Suspense>
       </div>
     </header>
   );

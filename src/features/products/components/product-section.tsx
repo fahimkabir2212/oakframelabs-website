@@ -41,7 +41,7 @@ export function ProductSection({ product, alternate }: ProductSectionProps) {
         </Modal>
       </Reveal>
       <Reveal className={alternate ? "md:-order-1" : ""}>
-        <ProductPicture id={product.id} className="h-[360px] sm:h-[380px] md:h-[460px]" />
+        <ProductPicture product={product} className="h-[360px] sm:h-[380px] md:h-[460px]" />
       </Reveal>
     </Section>
   );

@@ -1,0 +1,51 @@
+import type { ApplicationStatus, JobStatus, RequestStatus } from "@/generated/prisma/client";
+
+/** What people send through the forms. */
+export const entryKinds = {
+  messages: { title: "Messages", about: "Topic", empty: "No messages yet." },
+  demos: { title: "Demo requests", about: "Product", empty: "No demo requests yet." },
+  applications: { title: "Applications", about: "Role", empty: "No applications yet." },
+};
+
+/** What the site shows. */
+export const contentKinds = {
+  projects: { title: "Projects", one: "project", page: "/work" },
+  products: { title: "Products", one: "product", page: "/products" },
+  jobs: { title: "Jobs", one: "job", page: "/careers" },
+};
+
+export type EntryKind = keyof typeof entryKinds;
+
+export const isEntryKind = (kind: string): kind is EntryKind => Object.hasOwn(entryKinds, kind);
+export const isContentKind = (kind: string): kind is keyof typeof contentKinds =>
+  Object.hasOwn(contentKinds, kind);
+
+const requestLabels: Record<RequestStatus, string> = {
+  NEW: "New",
+  IN_PROGRESS: "In progress",
+  DONE: "Done",
+  SPAM: "Spam",
+};
+
+const applicationLabels: Record<ApplicationStatus, string> = {
+  NEW: "New",
+  REVIEWING: "Reviewing",
+  INTERVIEW: "Interview",
+  OFFER: "Offer",
+  HIRED: "Hired",
+  REJECTED: "Rejected",
+  SPAM: "Spam",
+};
+
+/** The statuses that an entry can have, with their names. */
+export const entryStatuses: Record<EntryKind, Record<string, string>> = {
+  messages: requestLabels,
+  demos: requestLabels,
+  applications: applicationLabels,
+};
+
+export const jobStatusLabels: Record<JobStatus, string> = {
+  DRAFT: "Draft",
+  OPEN: "Open",
+  CLOSED: "Closed",
+};

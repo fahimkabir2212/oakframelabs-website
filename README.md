@@ -9,6 +9,63 @@ npm run build   # production build
 npm run start   # serve the production build
 ```
 
+## Database and email
+
+PostgreSQL holds the data, through Prisma. Resend sends the emails. Copy `.env.example` to
+`.env.local` and fill it in, then:
+
+```bash
+npm run db:setup    # make or update all tables
+npm run db:seed     # sample content for empty tables, and the first admin
+npm run db:migrate  # after a change in prisma/schema.prisma: write a new migration
+npm run db:studio   # look at the data in the browser
+npm run admin:create  # make another admin: asks for name, email and password
+```
+
+On the live site, emails go through Upstash QStash: the site hands it each email, and it
+calls `/api/emails/send` to send it, again later if that fails. It calls the address in
+`shared/config/site.ts`. Without `QSTASH_TOKEN` an email goes out directly, once.
+
+## Admin panel
+
+`/admin` is for admins, the first made by `npm run db:seed` from `ADMIN_*` in
+`.env.local`, others on its Team page or by `npm run admin:create`. On the Team page they
+get a generated password by email, which they have to change when they first sign in.
+
+Admins read what came in through the forms, and change the projects, products and jobs of
+the site. A change is on the site at once. Without `DATABASE_URL` the site shows the sample content instead.
+
+## APIs
+
+Each takes a form or JSON. Mistakes come back as `{ error, code?, fields? }`.
+
+| Address | Fields |
+| --- | --- |
+| `POST /api/contact` | name, email, phone, company?, topic, message |
+| `POST /api/demo` | name, email, phone, company?, product, message |
+| `POST /api/applications` | name, email, role, link?, why, resume (file) |
+| `POST /api/auth/login` | email, password |
+| `POST /api/auth/refresh` | none: swaps the refresh token for new tokens |
+| `POST /api/auth/logout` | none |
+| `GET /api/auth/me` | none: who is signed in |
+| `POST /api/auth/resend-code` | email: sends a code to confirm the address |
+| `POST /api/auth/verify-email` | email, code |
+| `POST /api/auth/forgot-password` | email: sends a code for a new password |
+| `POST /api/auth/change-password` | email, password (the generated one), newPassword |
+| `POST /api/auth/reset-password` | email, code, password |
+| `POST /api/admin/content/<kind>` | adds a project, product or job (`projects`, `products`, `jobs`) |
+| `PUT, DELETE /api/admin/content/<kind>/<id>` | replaces all its fields, or deletes it |
+| `PATCH, DELETE /api/admin/entries/<kind>/<id>` | status, notes (`messages`, `demos`, `applications`) |
+| `POST /api/emails/send` | only for QStash: an email from the queue |
+| `POST /api/admin/team` | name, email: adds an admin and emails a generated password |
+| `DELETE /api/admin/team/<id>` | none: removes an admin |
+| `POST /api/admin/team/<id>/invitation` | none: emails a new generated password |
+| `GET /api/admin/resumes/<id>` | none: opens the resume of an application |
+| `POST /api/admin/images` | image (file) |
+
+The tokens are in cookies that scripts on the page can't read. The access token works for
+15 minutes, a sign-in for 30 days. An API for admins is wrapped in `adminRoute`.
+
 ## Folders
 
 ```
@@ -18,8 +75,10 @@ src/
     <feature>/
       components/   The sections and parts it is made of
       data/         Its text and content
+      server/       What its APIs do: checks, database, emails
       styles/       Raw CSS, only where Tailwind does not fit
       index.ts      What other features and routes may import
+  scripts/      Commands to run by hand.
   shared/       Used by several features: header, footer, buttons, forms, styles, images.
 ```
 
@@ -70,7 +129,12 @@ in the list on the careers page and an entry in the sitemap. The salaries there 
 Everything is a server component except these, which need the browser:
 
 - `shared/components/site-nav.tsx`: mobile menu and current page
-- `shared/components/form.tsx`: form submission message
+- `shared/components/form.tsx`: sends a form, and says so in a toast
+- `shared/components/checked-form.tsx` and `fields.tsx`: check the fields, and show what is
+  wrong under them. `field-problem.ts` has the rules
+- `shared/components/password-field.tsx`: a password, with an eye to show it
+- `shared/components/submit-button.tsx`: says when a form is being sent
+- `shared/components/toasts.tsx`: messages in the corner, with Sonner: `showToast("Saved.")`
 - `shared/components/file-field.tsx`: the chosen file, and checks of its type and size
 - `shared/components/modal.tsx`: a button and the modal it opens, such as the application and demo forms
 - `shared/components/smooth-scroll.tsx`: smooth wheel scrolling, with Lenis
@@ -83,7 +147,8 @@ Everything is a server component except these, which need the browser:
 ## Before launch
 
 1. Address: change `url` in `src/shared/config/site.ts` when the site gets its own domain.
-2. Forms: set the addresses in `src/shared/config/forms.ts`. Until then the forms
-   say that nothing was sent.
+2. Server: give the site a hosted database and the settings in `.env.example`.
+   Without them the forms say that something went wrong.
 3. Replace the sample content in `features/work/data`, `features/products/data`,
-   `features/careers/data` and `features/home/components/how-we-work.tsx`.
+   `features/careers/data` and `features/home/components/how-we-work.tsx`. Projects,
+   products and jobs are changed in the admin panel once there is a database.

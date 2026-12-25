@@ -1,11 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Scrollbar } from "@/shared/components/scrollbar";
-import { SiteFooter } from "@/shared/components/site-footer";
-import { SiteHeader } from "@/shared/components/site-header";
-import { SmoothScroll } from "@/shared/components/smooth-scroll";
+import { Toasts } from "@/shared/components/toasts";
 import { site } from "@/shared/config/site";
-import { SiteStructuredData } from "@/shared/seo/structured-data";
 import "./globals.css";
 
 const inter = Inter({
@@ -26,22 +23,14 @@ export const viewport: Viewport = {
   themeColor: "#050608",
 };
 
+/** Shared by the website and the admin panel, which each have a layout of their own. */
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={inter.variable}>
       <body className="flex min-h-svh flex-col">
-        <SiteStructuredData />
-        <SmoothScroll />
-        <a
-          className="absolute -top-15 left-4 z-20 bg-mist px-4 py-2.5 text-ink underline focus:top-4"
-          href="#main"
-        >
-          Skip to content
-        </a>
-        <SiteHeader />
-        <main id="main" className="flex grow flex-col">{children}</main>
-        <SiteFooter />
+        {children}
         <Scrollbar />
+        <Toasts />
       </body>
     </html>
   );

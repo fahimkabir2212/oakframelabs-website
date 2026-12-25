@@ -1,45 +1,58 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { CheckedForm, type Refusal } from "./checked-form";
+import { showToast } from "./toasts";
 
 type FormProps = {
   label: string;
-  /** Address the form posts to. Empty means the form is not connected yet. */
+  /** The API the fields go to. */
   endpoint: string;
-  /** Set this when the form has a file field, or only the name of the file is sent. */
-  hasFiles?: boolean;
   children: ReactNode;
 };
 
-/**
- * Client component around server-rendered fields. With an endpoint the browser
- * posts the form there. Without one it says plainly that nothing was sent.
- */
-export function Form({ label, endpoint, hasFiles = false, children }: FormProps) {
-  const [note, setNote] = useState("");
+const failure = "This could not be sent. Please check your connection and try again.";
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    if (endpoint) return;
-    event.preventDefault();
-    setNote("This form isn’t connected yet, so your message was not sent.");
+async function send(endpoint: string, body: FormData) {
+  try {
+    const response = await fetch(endpoint, { method: "POST", body });
+    return {
+      ok: response.ok,
+      ...((await response.json()) as Refusal & { message?: string }),
+    };
+  } catch {
+    return { ok: false, error: failure };
+  }
+}
+
+/**
+ * Client component around server-rendered fields. Sends them and says how it went. Once
+ * they have arrived it empties the fields, and closes the modal it is in.
+ */
+export function Form({ label, endpoint, children }: FormProps) {
+  const [sent, setSent] = useState(0);
+
+  async function handleSend(form: HTMLFormElement) {
+    const { ok, message = "", ...refusal } = await send(endpoint, new FormData(form));
+    if (!ok) return refusal;
+    form.closest("dialog")?.close();
+    showToast(message);
+    setSent((count) => count + 1);
   }
 
   return (
-    <form
+    <CheckedForm
       className="grid grid-cols-1 gap-5 sm:grid-cols-2"
       method="post"
-      action={endpoint || undefined}
-      encType={hasFiles ? "multipart/form-data" : undefined}
+      action={endpoint}
+      encType="multipart/form-data"
       aria-label={label}
-      onSubmit={handleSubmit}
+      onSend={handleSend}
     >
-      {children}
-      <p
-        className="col-span-full max-w-none bg-note px-4 py-3 text-note-ink empty:hidden"
-        role="status"
-      >
-        {note}
-      </p>
-    </form>
+      {/* A new key brings back empty fields */}
+      <div key={sent} className="contents">
+        {children}
+      </div>
+    </CheckedForm>
   );
 }

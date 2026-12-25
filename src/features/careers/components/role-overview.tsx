@@ -9,7 +9,7 @@ export function RoleOverview({ role }: { role: Role }) {
     { label: "Hours", value: role.hours },
     { label: "Location", value: role.location },
     { label: "Salary", value: role.salary },
-  ];
+  ].filter(({ value }) => value);
 
   return (
     <div className="flex flex-col border border-line-card bg-card p-6 sm:p-7">
@@ -29,7 +29,7 @@ export function RoleOverview({ role }: { role: Role }) {
         title="Apply for this role"
         subtitle={role.title}
       >
-        <ApplicationForm id={`apply-${role.id}`} role={role.title} />
+        <ApplicationForm id={`apply-${role.slug}`} role={role.title} />
       </Modal>
     </div>
   );

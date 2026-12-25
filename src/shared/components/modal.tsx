@@ -12,6 +12,7 @@ import {
 import { Button } from "./button";
 import { CloseIcon } from "./icons";
 import { lockScroll } from "./smooth-scroll";
+import { Toasts } from "./toasts";
 
 type ModalProps = {
   /** Text of the button that opens the modal. */
@@ -44,7 +45,8 @@ export function Modal({
   subtitle,
   children,
 }: ModalProps) {
-  const titleId = useId();
+  const id = useId();
+  const titleId = `${id}-title`;
   const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const pressedOutside = useRef(false);
@@ -85,6 +87,7 @@ export function Modal({
       </Button>
       <dialog
         ref={dialog}
+        id={id}
         className={`on-light mt-auto max-h-[calc(100dvh-32px)] w-full max-w-none flex-col bg-mist text-ink open:flex sm:m-auto sm:max-w-[680px] ${motion} ${backdrop}`}
         aria-labelledby={titleId}
         onClose={() => lockScroll(false)}
@@ -116,6 +119,7 @@ export function Modal({
         >
           {children}
         </div>
+        <Toasts id={id} />
       </dialog>
     </>
   );

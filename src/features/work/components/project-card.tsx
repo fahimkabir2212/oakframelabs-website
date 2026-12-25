@@ -5,7 +5,7 @@ import { ProjectPicture } from "./project-picture";
 export function ProjectCard({ project, pictureHeight }: { project: Project; pictureHeight: string }) {
   return (
     <Link className="group/card flex flex-col gap-4" href="/work">
-      <ProjectPicture id={project.id} height={pictureHeight} compact />
+      <ProjectPicture project={project} height={pictureHeight} compact />
       <div>
         <h3 className="decoration-1 underline-offset-[5px] group-hover/card:underline">
           {project.title}

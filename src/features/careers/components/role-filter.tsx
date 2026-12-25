@@ -2,17 +2,16 @@
 
 import { useState, type ReactNode } from "react";
 import { Reveal } from "@/shared/components/reveal";
-import type { Team } from "../data/roles";
 
 type RoleFilterProps = {
-  teams: Team[];
+  teams: string[];
   /** Each role arrives already rendered on the server. */
-  roles: { id: string; team: Team; content: ReactNode }[];
+  roles: { id: string; team: string; content: ReactNode }[];
 };
 
 /** Client component: shows the roles of one team. */
 export function RoleFilter({ teams, roles }: RoleFilterProps) {
-  const [team, setTeam] = useState<Team | null>(null);
+  const [team, setTeam] = useState<string | null>(null);
 
   return (
     <>
@@ -33,6 +32,11 @@ export function RoleFilter({ teams, roles }: RoleFilterProps) {
         </div>
       </Reveal>
       <Reveal className="border-b border-line-light">
+        {roles.length === 0 && (
+          <p className="border-t border-line-light py-6 text-quiet">
+            There are no open roles right now. You can send an open application below.
+          </p>
+        )}
         {roles.map((role) => (
           <div key={role.id} hidden={team !== null && role.team !== team}>
             {role.content}
