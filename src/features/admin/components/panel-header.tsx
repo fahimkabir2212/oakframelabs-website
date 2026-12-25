@@ -18,6 +18,7 @@ import { contentKinds, entryKinds, isContentKind, isEntryKind } from "../data/ki
 function readPath(pathname: string) {
   const [, , area, kind = "", id] = pathname.split("/");
   if (area === "team") return { list: "Team" };
+  if (area === "footer") return { list: "Footer" };
   if (area === "entries" && isEntryKind(kind))
     return { list: entryKinds[kind].title, item: id && entryKinds[kind].one };
   if (area === "content" && isContentKind(kind)) {

@@ -4,7 +4,7 @@ import { revalidateTag } from "next/cache";
 export type ContentKind = "projects" | "products" | "jobs" | "posts";
 
 /** Shows a change on the site from the next visit on. */
-export function refreshContent(kind: ContentKind) {
+export function refreshContent(kind: ContentKind | "footer") {
   revalidateTag(kind, { expire: 0 });
 }
 

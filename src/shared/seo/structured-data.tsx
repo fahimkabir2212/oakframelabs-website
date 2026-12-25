@@ -1,3 +1,4 @@
+import type { Footer } from "@/shared/config/footer";
 import { site } from "@/shared/config/site";
 
 const organizationId = `${site.url}/#organization`;
@@ -15,8 +16,8 @@ function JsonLd({ graph }: { graph: object[] }) {
   );
 }
 
-/** The firm and its website. Add the address, phone and social profiles once they are known. */
-export function SiteStructuredData() {
+/** The firm and its website. Add the address and phone once they are known. */
+export function SiteStructuredData({ email, socials }: Pick<Footer, "email" | "socials">) {
   return (
     <JsonLd
       graph={[
@@ -27,7 +28,8 @@ export function SiteStructuredData() {
           url: site.url,
           logo: `${site.url}/icon.svg`,
           description: site.description,
-          email: site.email,
+          email: email ?? undefined,
+          sameAs: socials.length > 0 ? socials.map(({ url }) => url) : undefined,
           makesOffer: site.services.map(({ name }) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name },

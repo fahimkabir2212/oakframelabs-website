@@ -1,14 +1,17 @@
 import { Suspense, type ReactNode } from "react";
+import { getFooter } from "@/shared/server/get-footer";
 import { SiteStructuredData } from "@/shared/seo/structured-data";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 import { SmoothScroll } from "./smooth-scroll";
 
 /** What is around every page of the website: header, footer and smooth scrolling. */
-export function SiteShell({ children }: { children: ReactNode }) {
+export async function SiteShell({ children }: { children: ReactNode }) {
+  const footer = await getFooter();
+
   return (
     <>
-      <SiteStructuredData />
+      <SiteStructuredData email={footer.email} socials={footer.socials} />
       {/* It asks for the address, which isn’t known yet for the page of a new job */}
       <Suspense>
         <SmoothScroll />
@@ -20,8 +23,10 @@ export function SiteShell({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <SiteHeader />
-      <main id="main" className="flex grow flex-col">{children}</main>
-      <SiteFooter />
+      <main id="main" className="flex grow flex-col">
+        {children}
+      </main>
+      <SiteFooter footer={footer} />
     </>
   );
 }

@@ -7,10 +7,8 @@ export const site = {
   url: "https://oakframelabs-website.vercel.app",
   description:
     "Oakframe Labs is a custom software development company. We design and build web platforms, mobile apps, SaaS products and AI tools for our clients.",
-  /** Where people can write to. It is in the footer and in the facts for search engines. */
-  email: "hello@oakframelabs.com",
   /**
-   * What the firm offers. id is the tile on the home page, label the link in the footer
+   * What the firm offers. id is the tile on the home page, label the link in the first footer
    * and name the full name for search engines.
    */
   services: [

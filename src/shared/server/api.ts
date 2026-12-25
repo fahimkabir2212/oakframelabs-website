@@ -43,7 +43,11 @@ export function route<Context = unknown>(handler: Handler<Context>): Handler<Con
         );
       if (error instanceof z.ZodError) {
         const fields: Record<string, string> = {};
-        for (const { path, message } of error.issues) fields[String(path[0])] ??= message;
+        for (const { path, message } of error.issues) {
+          fields[String(path[0])] ??= message;
+          // A field in a list, such as "links.0.href"
+          fields[path.join(".")] ??= message;
+        }
         return Response.json({ error: error.issues[0].message, fields }, { status: 422 });
       }
       console.error(error);

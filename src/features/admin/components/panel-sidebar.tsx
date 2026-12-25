@@ -12,6 +12,7 @@ import {
   MonitorPlayIcon,
   NewspaperIcon,
   PackageIcon,
+  PanelBottomIcon,
   UsersIcon,
   type LucideIcon,
 } from "lucide-react";
@@ -72,6 +73,7 @@ const groups: { title?: string; items: Item[] }[] = [
       { href: "/admin/content/products", title: contentKinds.products.title, icon: PackageIcon },
       { href: "/admin/content/jobs", title: contentKinds.jobs.title, icon: BriefcaseIcon },
       { href: "/admin/content/posts", title: contentKinds.posts.title, icon: NewspaperIcon },
+      { href: "/admin/footer", title: "Footer", icon: PanelBottomIcon },
     ],
   },
   { title: "Settings", items: [{ href: "/admin/team", title: "Team", icon: UsersIcon }] },

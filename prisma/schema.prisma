@@ -1,6 +1,6 @@
 // The database of the Oakframe Labs website.
 //
-// Content, shown on the site:       Project, Product, Job, Post
+// Content, shown on the site:       Project, Product, Job, Post, Footer
 // Incoming, sent through the forms: ContactMessage, DemoRequest, Application
 // Accounts, admins and customers:   User, Session, RefreshToken, OneTimeCode
 
@@ -124,6 +124,21 @@ model Post {
   updatedAt      DateTime  @updatedAt
 
   @@index([published, publishedAt])
+}
+
+/// The footer of the website. There is one row at most: without it the site shows the
+/// footer in shared/config/footer.ts, where the shape of the lists is too
+model Footer {
+  id          Int      @id @default(1)
+  heading     String
+  buttonLabel String
+  buttonHref  String
+  email       String?
+  /// The columns: [{ title, links: [{ label, href }] }]
+  groups      Json
+  /// [{ network, url }]
+  socials     Json
+  updatedAt   DateTime @updatedAt
 }
 
 enum Team {

@@ -32,8 +32,8 @@ calls `/api/emails/send` to send it, again later if that fails. It calls the add
 `.env.local`, others on its Team page or by `npm run admin:create`. On the Team page they
 get a generated password by email, which they have to change when they first sign in.
 
-Admins read what came in through the forms, and change the projects, products, jobs and
-blog posts of the site. A change is on the site at once. Without `DATABASE_URL` the site shows the sample content instead.
+Admins read what came in through the forms, and change the projects, products, jobs,
+blog posts and the footer of the site. A change is on the site at once. Without `DATABASE_URL` the site shows the sample content instead.
 
 The panel is built with [shadcn/ui](https://ui.shadcn.com), and is a root layout of its own:
 its styles are in `src/app/admin/admin.css`, apart from those of the website. The components
@@ -67,6 +67,7 @@ Each takes a form or JSON. Mistakes come back as `{ error, code?, fields? }`.
 | `DELETE /api/admin/team/<id>` | none: removes an admin |
 | `POST /api/admin/team/<id>/invitation` | none: emails a new generated password |
 | `GET /api/admin/resumes/<id>` | none: opens the resume of an application |
+| `PUT /api/admin/footer` | replaces the footer: heading, buttonLabel, buttonHref, email?, groups, socials |
 | `POST /api/admin/images` | image (file) |
 
 The tokens are in cookies that scripts on the page can't read. The access token works for
@@ -127,6 +128,14 @@ them and `components/post-body.tsx` draws them. For a new part, change these thr
 
 If the address of a published post changes, the old one leads to the new one. Pictures that
 are taken out of a text stay on Cloudinary.
+
+## Footer
+
+Its texts, columns of links and social profiles are changed on the "Footer" page of the admin
+panel. Until it is saved there, the site shows `defaultFooter` in `shared/config/footer.ts`.
+The pages keep it like their own content: they stay static, and show a change at once after
+it is saved. For another social network, add it to `networks` in that file and draw its icon
+in `shared/components/social-icon.tsx`.
 
 ## Search engines and shared links
 

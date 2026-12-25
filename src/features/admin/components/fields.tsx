@@ -18,6 +18,8 @@ import { Textarea } from "@/shared/ui/textarea";
 type Common = {
   id: string;
   label: string;
+  /** Only for screen readers, where it is clear without. */
+  hideLabel?: boolean;
   /** A line of help under the field. */
   hint?: string;
   /** Takes the whole width of the form. */
@@ -34,6 +36,7 @@ export function useInvalid(id: string) {
 export function Labelled({
   id,
   label,
+  hideLabel,
   hint,
   full,
   required,
@@ -43,7 +46,7 @@ export function Labelled({
 
   return (
     <Field data-invalid={problem ? true : undefined} className={full ? "col-span-full" : undefined}>
-      <FieldLabel htmlFor={id}>
+      <FieldLabel htmlFor={id} className={hideLabel ? "sr-only" : undefined}>
         {label}
         {required && <span aria-hidden="true">*</span>}
       </FieldLabel>
@@ -60,12 +63,20 @@ export function Labelled({
 export function InputField({
   id,
   label,
+  hideLabel,
   hint,
   full,
   ...props
 }: Common & Omit<ComponentProps<"input">, "id">) {
   return (
-    <Labelled id={id} label={label} hint={hint} full={full} required={props.required}>
+    <Labelled
+      id={id}
+      label={label}
+      hideLabel={hideLabel}
+      hint={hint}
+      full={full}
+      required={props.required}
+    >
       <Input id={id} {...useInvalid(id)} {...props} />
     </Labelled>
   );
@@ -124,22 +135,30 @@ type SelectFieldProps = Common & {
   options: Record<string, string>;
   /** Without one it starts at the first option. */
   defaultValue?: string;
+  onChange?: (value: string) => void;
 };
 
 export function SelectField({
   id,
   label,
+  hideLabel,
   hint,
   full,
   name,
   options,
   defaultValue,
+  onChange,
 }: SelectFieldProps) {
   const [value, setValue] = useState(defaultValue ?? Object.keys(options)[0]);
 
+  function handleChange(chosen: string) {
+    setValue(chosen);
+    onChange?.(chosen);
+  }
+
   return (
-    <Labelled id={id} label={label} hint={hint} full={full}>
-      <Select name={name} value={value} onValueChange={setValue}>
+    <Labelled id={id} label={label} hideLabel={hideLabel} hint={hint} full={full}>
+      <Select name={name} value={value} onValueChange={handleChange}>
         <SelectTrigger id={id} className="w-full">
           <SelectValue>{options[value]}</SelectValue>
         </SelectTrigger>
