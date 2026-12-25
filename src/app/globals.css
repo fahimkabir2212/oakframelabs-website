@@ -1,6 +1,11 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* The admin panel has its own styles, in admin/admin.css */
+@source not "./admin";
+@source not "../features/admin";
+@source not "../shared/ui";
+
 /* Global colours, text sizes, fonts and spacing */
 @import "../shared/styles/token.css";
 @import "../shared/styles/base.css";

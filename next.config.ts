@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   experimental: {
     agentFeedback: true,
+    // The website and the admin panel are separate root layouts
+    globalNotFound: true,
   },
   cacheComponents: true,
   partialPrefetching: true,

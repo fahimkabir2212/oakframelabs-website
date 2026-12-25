@@ -2,11 +2,19 @@
 
 import { useState } from "react";
 import { CheckedForm } from "@/shared/components/checked-form";
-import { InputField } from "@/shared/components/fields";
-import { PasswordField } from "@/shared/components/password-field";
 import { showToast } from "@/shared/components/toasts";
+import { Button } from "@/shared/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/shared/ui/card";
 import { callApi } from "../call-api";
-import { ActionButton } from "./action-button";
+import { SendButton } from "./admin-form";
+import { InputField, PasswordField } from "./fields";
 
 type Step = "login" | "change" | "verify" | "forgot" | "reset";
 
@@ -52,14 +60,12 @@ export function SignIn() {
   const [email, setEmail] = useState("");
   /** The generated password, while they choose another. */
   const [tempPassword, setTempPassword] = useState("");
-  const [busy, setBusy] = useState(false);
   const { title, text, button, path } = steps[step];
   const hasCode = step === "verify" || step === "reset";
   const isNewPassword = step === "change" || step === "reset";
   const newPasswordName = step === "change" ? "newPassword" : "password";
 
   async function handleSend(form: HTMLFormElement) {
-    setBusy(true);
     const fields = Object.fromEntries(new FormData(form));
     const body = { ...fields, email };
     const answer = await callApi(
@@ -73,7 +79,6 @@ export function SignIn() {
       return;
     }
     if (answer.user) await callApi("/api/auth/logout", "POST");
-    setBusy(false);
     if (answer.user) return { error: noAccess };
     if (answer.code === "EMAIL_NOT_VERIFIED") {
       showToast(answer.error ?? "");
@@ -97,87 +102,91 @@ export function SignIn() {
   }
 
   return (
-    <div className="on-light w-full max-w-[420px] bg-card p-7 text-ink sm:p-9">
-      <h1 className="text-h2">{title}</h1>
-      {text && <p className="mt-2 text-md text-quiet">{text}</p>}
-      {/* A new key empties the fields of the step before */}
-      <CheckedForm key={step} className="mt-6 grid gap-5" method="post" onSend={handleSend}>
-        <InputField
-          id="sign-in-email"
-          label="Email"
-          name="email"
-          type="email"
-          autoComplete="username"
-          value={email}
-          readOnly={hasCode || step === "change"}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
-        {hasCode && (
+    <Card className="text-base [--card-spacing:--spacing(7)] **:data-[slot=input]:h-12 **:data-[slot=input]:px-3.5 **:data-[slot=input]:text-base **:data-[slot=input-group]:h-12 **:data-[slot=input-group-control]:h-full **:data-[slot=input-group-control]:px-3.5 **:data-[slot=input-group-control]:text-base">
+      <CardHeader>
+        <CardTitle className="text-2xl tracking-tight">
+          <h1>{title}</h1>
+        </CardTitle>
+        {text && <CardDescription>{text}</CardDescription>}
+      </CardHeader>
+      <CardContent>
+        {/* A new key empties the fields of the step before */}
+        <CheckedForm key={step} className="grid gap-5" method="post" onSend={handleSend}>
           <InputField
-            id="sign-in-code"
-            label="Code"
-            name="code"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            pattern="[0-9]{6}"
-            title="Enter the 6 digits from our email."
-            maxLength={6}
-            autoFocus
+            id="sign-in-email"
+            label="Email"
+            name="email"
+            type="email"
+            autoComplete="username"
+            value={email}
+            readOnly={hasCode || step === "change"}
+            onChange={(event) => setEmail(event.target.value)}
             required
           />
-        )}
-        {step === "login" && (
-          <PasswordField
-            id="sign-in-password"
-            label="Password"
-            name="password"
-            autoComplete="current-password"
-            required
-          />
-        )}
-        {isNewPassword && (
-          <>
-            <PasswordField
-              id="sign-in-new-password"
-              label="New password, at least 10 characters"
-              name={newPasswordName}
-              autoComplete="new-password"
-              minLength={10}
-              maxLength={200}
-              autoFocus={step === "change"}
+          {hasCode && (
+            <InputField
+              id="sign-in-code"
+              label="Code"
+              name="code"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6}"
+              title="Enter the 6 digits from our email."
+              maxLength={6}
+              autoFocus
               required
             />
-            {/* Without a name, because only the browser compares it */}
+          )}
+          {step === "login" && (
             <PasswordField
-              id="sign-in-confirm-password"
-              label="Confirm password"
-              data-repeats={newPasswordName}
-              autoComplete="new-password"
+              id="sign-in-password"
+              label="Password"
+              name="password"
+              autoComplete="current-password"
               required
             />
-          </>
-        )}
-        <ActionButton type="submit" className="h-12" disabled={busy}>
-          {busy ? "One moment…" : button}
-        </ActionButton>
-      </CheckedForm>
-      <div className="mt-5 flex flex-wrap justify-between gap-3 text-sm font-medium underline underline-offset-4">
+          )}
+          {isNewPassword && (
+            <>
+              <PasswordField
+                id="sign-in-new-password"
+                label="New password, at least 10 characters"
+                name={newPasswordName}
+                autoComplete="new-password"
+                minLength={10}
+                maxLength={200}
+                autoFocus={step === "change"}
+                required
+              />
+              {/* Without a name, because only the browser compares it */}
+              <PasswordField
+                id="sign-in-confirm-password"
+                label="Confirm password"
+                data-repeats={newPasswordName}
+                autoComplete="new-password"
+                required
+              />
+            </>
+          )}
+          <SendButton className="h-12 w-full text-base">{button}</SendButton>
+        </CheckedForm>
+      </CardContent>
+      <CardFooter className="justify-between">
         {step === "login" ? (
-          <button className="cursor-pointer" type="button" onClick={() => setStep("forgot")}>
+          <Button className="px-0" variant="link" onClick={() => setStep("forgot")}>
             Forgot password?
-          </button>
+          </Button>
         ) : (
-          <button className="cursor-pointer" type="button" onClick={() => setStep("login")}>
+          <Button className="px-0" variant="link" onClick={() => setStep("login")}>
             Back to sign in
-          </button>
+          </Button>
         )}
         {hasCode && (
-          <button className="cursor-pointer" type="button" onClick={resend}>
+          <Button className="px-0" variant="link" onClick={resend}>
             Send a new code
-          </button>
+          </Button>
         )}
-      </div>
-    </div>
+      </CardFooter>
+    </Card>
   );
 }

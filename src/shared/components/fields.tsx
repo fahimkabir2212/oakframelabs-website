@@ -52,23 +52,12 @@ export function Field({ id, label, full = false, required, problem, children }: 
 type InputFieldProps = ComponentProps<"input"> & {
   id: string;
   label: string;
-  /** Lies over the right end of the input, such as a button. */
-  end?: ReactNode;
 };
 
-export function InputField({ id, label, end, ...props }: InputFieldProps) {
+export function InputField({ id, label, ...props }: InputFieldProps) {
   return (
     <Field id={id} label={label} required={props.required}>
-      <div className="relative">
-        <input
-          id={id}
-          className={`${control} h-12 ${end ? "pr-12" : ""}`}
-          type="text"
-          {...useInvalid(id)}
-          {...props}
-        />
-        {end}
-      </div>
+      <input id={id} className={`${control} h-12`} type="text" {...useInvalid(id)} {...props} />
     </Field>
   );
 }
