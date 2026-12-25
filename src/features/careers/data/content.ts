@@ -14,7 +14,7 @@ export const benefits = [
   { title: "Room to grow", text: "Time to learn, share and try new technology." },
 ];
 
-// What every role comes with. Sample content: check each line before launch.
+// What a new job starts with in the admin panel. Sample content: check it before launch.
 export const offers = [
   "Remote or hybrid work with flexible hours",
   "Paid holidays and sick leave",

@@ -71,7 +71,3 @@ export function Button({
     </button>
   );
 }
-
-export function SubmitButton(props: Omit<ButtonProps, "type">) {
-  return <Button {...props} type="submit" />;
-}

@@ -7,19 +7,23 @@ export const site = {
   url: "https://oakframelabs-website.vercel.app",
   description:
     "Oakframe Labs is a custom software development company. We design and build web platforms, mobile apps, SaaS products and AI tools for our clients.",
-  /** What the firm offers, for search engines. The same as the tiles on the home page. */
+  /**
+   * What the firm offers. id is the tile on the home page, label the link in the first footer
+   * and name the full name for search engines.
+   */
   services: [
-    "Product design",
-    "Web application development",
-    "Mobile app development",
-    "SaaS product development",
-    "AI and automation",
+    { id: "product-design", label: "Product design", name: "Product design" },
+    { id: "web-applications", label: "Web applications", name: "Web application development" },
+    { id: "mobile-apps", label: "Mobile apps", name: "Mobile app development" },
+    { id: "saas-products", label: "SaaS products", name: "SaaS product development" },
+    { id: "ai-and-automation", label: "AI and automation", name: "AI and automation" },
   ],
 };
 
 export const mainLinks = [
   { href: "/work", label: "Work" },
   { href: "/products", label: "Products" },
+  { href: "/blog", label: "Blog" },
   { href: "/careers", label: "Careers" },
 ];
 

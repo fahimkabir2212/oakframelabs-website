@@ -7,7 +7,7 @@ export function RoleRow({ role }: { role: Role }) {
   return (
     <Link
       className="group/role grid grid-cols-[minmax(0,1fr)_24px] items-center gap-x-4 border-t border-line-light py-[18px] text-sm text-quiet-light md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))_24px] md:gap-x-6 md:py-6 md:text-md"
-      href={`/careers/${role.id}`}
+      href={`/careers/${role.slug}`}
     >
       <h3 className="text-lg/7 text-ink decoration-1 underline-offset-[5px] group-hover/role:underline md:text-xl/7">
         {role.title}

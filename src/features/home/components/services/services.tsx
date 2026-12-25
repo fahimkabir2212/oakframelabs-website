@@ -18,18 +18,21 @@ export function Services() {
       </Reveal>
       <div className="grid grid-flow-dense grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         <ServiceTile
+          id="product-design"
           title="Product design"
           text="Clickable prototypes you can test before we build."
         >
           <DesignArt />
         </ServiceTile>
         <ServiceTile
+          id="web-applications"
           title="Web applications"
           text="Platforms and portals built around how you work."
         >
           <WebArt />
         </ServiceTile>
         <ServiceTile
+          id="mobile-apps"
           title="Mobile apps"
           text="iOS and Android, from prototype to app store."
           tone="blue"
@@ -37,6 +40,7 @@ export function Services() {
           <MobileArt />
         </ServiceTile>
         <ServiceTile
+          id="saas-products"
           title="SaaS products"
           text="We help you launch, bill and grow."
           tone="dark"
@@ -44,7 +48,11 @@ export function Services() {
         >
           <SaasArt />
         </ServiceTile>
-        <ServiceTile title="AI and automation" text="Assistants that take over repetitive work.">
+        <ServiceTile
+          id="ai-and-automation"
+          title="AI and automation"
+          text="Assistants that take over repetitive work."
+        >
           <AiArt />
         </ServiceTile>
       </div>

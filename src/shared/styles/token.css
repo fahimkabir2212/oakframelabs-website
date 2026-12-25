@@ -103,8 +103,6 @@
   --color-field-line: var(--field-line);
   --color-field-focus: var(--field-focus);
   --color-danger: var(--danger);
-  --color-note: var(--note);
-  --color-note-ink: var(--note-ink);
 }
 
 /* Dark sections are the default */
@@ -119,9 +117,7 @@
   --picker: var(--color-panel);
   --picker-ink: var(--color-mist);
   --picker-hover: var(--color-raised);
-  --danger: #ff9b8a;
-  --note: var(--color-mist);
-  --note-ink: var(--color-ink);
+  --danger: #ff8080;
 }
 
 /* Inside a light section the same classes switch to these */
@@ -137,6 +133,4 @@
   --picker-ink: var(--color-ink);
   --picker-hover: var(--color-mist);
   --danger: #b3261e;
-  --note: var(--color-ink);
-  --note-ink: var(--color-mist);
 }

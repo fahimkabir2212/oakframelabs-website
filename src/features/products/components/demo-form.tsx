@@ -1,15 +1,15 @@
-import { SubmitButton } from "@/shared/components/button";
+import { SubmitButton } from "@/shared/components/submit-button";
 import { ContactFields } from "@/shared/components/contact-fields";
 import { Field, Select, TextareaField } from "@/shared/components/fields";
 import { Form } from "@/shared/components/form";
 import { formEndpoints } from "@/shared/config/forms";
-import { products, type Product } from "../data/products";
-
-const productNames = products.map(({ name }) => name);
+import type { Product } from "../data/products";
+import { getProducts } from "../server/get-products";
 
 /** The product is the one that is chosen at first. */
-export function DemoForm({ product }: { product: Product }) {
-  const id = `demo-${product.id}`;
+export async function DemoForm({ product }: { product: Product }) {
+  const id = `demo-${product.slug}`;
+  const productNames = (await getProducts()).map(({ name }) => name);
 
   return (
     <Form label={`Demo of ${product.name}`} endpoint={formEndpoints.demo}>
@@ -26,6 +26,7 @@ export function DemoForm({ product }: { product: Product }) {
         id={`${id}-message`}
         label="What would you like to see?"
         name="message"
+        maxLength={5000}
         required
       />
       <SubmitButton tone="dark">Request demo</SubmitButton>

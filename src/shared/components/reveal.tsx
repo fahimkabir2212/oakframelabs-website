@@ -27,6 +27,7 @@ function getObserver() {
 
 type RevealProps = {
   as?: "div" | "li";
+  id?: string;
   className?: string;
   children: ReactNode;
 };
@@ -37,7 +38,7 @@ type RevealProps = {
  * stays rendered on the server, and shows at once without JavaScript or with
  * reduced motion. While a page opens it only fades, without moving.
  */
-export function Reveal({ as: Tag = "div", className = "", children }: RevealProps) {
+export function Reveal({ as: Tag = "div", id, className = "", children }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
   const [delay, setDelay] = useState<number | null>(null);
   const visible = delay !== null;
@@ -55,6 +56,7 @@ export function Reveal({ as: Tag = "div", className = "", children }: RevealProp
   return (
     <Tag
       ref={ref as Ref<HTMLDivElement & HTMLLIElement>}
+      id={id}
       data-visible={visible || undefined}
       className={`transition-[opacity,translate] duration-800 ease-smooth motion-safe:not-data-visible:translate-y-8 motion-safe:not-data-visible:opacity-0 page-change:not-data-visible:translate-y-0! noscript:translate-y-0! noscript:opacity-100! print:translate-y-0! print:opacity-100! ${className}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}

@@ -1,0 +1,16 @@
+/* Raw CSS: the cards of "How we work" stack up while scrolling. Each one stops a little
+   lower than the one before, so that the first line of every card stays in view. The
+   margins let the whole stack go at the same time, and leave the same gap between the
+   cards. On phones and low screens the cards just follow each other. */
+@layer components {
+  @media (width >= 801px) and (height >= 700px) {
+    .step-stack { --strip: 61px; }
+    .step-stack > li {
+      position: sticky;
+      top: calc(24px + var(--step) * var(--strip));
+      margin-bottom: calc((3 - var(--step)) * var(--strip));
+    }
+    .step-stack > li + li { margin-top: calc((var(--step) - 4) * var(--strip)); }
+    .step-stack > li + li > * { box-shadow: 0 -10px 30px rgb(5 6 8 / 0.14); }
+  }
+}

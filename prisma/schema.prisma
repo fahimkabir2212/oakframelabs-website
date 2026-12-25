@@ -1,0 +1,353 @@
+// The database of the Oakframe Labs website.
+//
+// Content, shown on the site:       Project, Product, Job, Post, Footer
+// Incoming, sent through the forms: ContactMessage, DemoRequest, Application
+// Accounts, admins and customers:   User, Session, RefreshToken, OneTimeCode
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// The address of the database goes in prisma.config.ts, from an environment variable
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------- Content
+
+/// A client project on the work page.
+model Project {
+  id        String   @id @default(cuid())
+  /// The name in web addresses, such as "analytics"
+  slug      String   @unique
+  /// Such as "Web platform" or "Mobile app"
+  category  String
+  title     String
+  summary   String
+  brief     String
+  solution  String
+  /// Name of a picture drawn in code, such as "analytics"
+  picture   String?
+  /// Address of an uploaded picture on Cloudinary. Used instead of the drawn one
+  imageUrl  String?
+  imageAlt  String?
+  /// Also shown on the home page
+  featured  Boolean  @default(false)
+  /// Hidden from the site until this is true
+  published Boolean  @default(false)
+  /// Order on the page, lowest first
+  position  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([published, position])
+}
+
+/// One of the firm's own products.
+model Product {
+  id          String        @id @default(cuid())
+  slug        String        @unique
+  name        String        @unique
+  summary     String
+  description String
+  features    String[]
+  picture     String?
+  imageUrl    String?
+  imageAlt    String?
+  published   Boolean       @default(false)
+  position    Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  demos       DemoRequest[]
+
+  @@index([published, position])
+}
+
+/// A job on the careers page, with its own page at /careers/<slug>.
+model Job {
+  id             String         @id @default(cuid())
+  slug           String         @unique
+  title          String
+  team           Team
+  employment     EmploymentType @default(FULL_TIME)
+  /// Such as "Remote or hybrid"
+  location       String
+  summary        String
+  /// What you'll do
+  duties         String[]
+  /// What you'll bring
+  requirements   String[]
+  /// What we offer
+  offers         String[]
+  /// Whole amounts. Leave both empty to show no salary
+  salaryMin      Int?
+  salaryMax      Int?
+  /// Three-letter code, such as "USD"
+  salaryCurrency String         @default("USD") @db.Char(3)
+  salaryPeriod   SalaryPeriod   @default(YEAR)
+  /// Only open jobs are on the site
+  status         JobStatus      @default(DRAFT)
+  position       Int            @default(0)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  applications   Application[]
+
+  @@index([status, position])
+}
+
+/// A post on the blog, with its own page at /blog/<slug>.
+model Post {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  /// Addresses it had before while it was on the site. They lead to the new one
+  oldSlugs       String[]
+  title          String
+  /// One or two sentences for the lists and the top of the page
+  summary        String
+  /// Such as "Product design". Posts are filtered by it
+  topic          String
+  /// The text as blocks, from the editor. See features/blog/data/post-body.ts
+  body           Json
+  /// Shown as the writer. Empty for the firm itself
+  author         String?
+  imageUrl       String?
+  imageAlt       String?
+  /// For search results, if they should differ from the title and the summary
+  seoTitle       String?
+  seoDescription String?
+  /// A draft until this is true
+  published      Boolean   @default(false)
+  /// When it was first on the site
+  publishedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([published, publishedAt])
+}
+
+/// The footer of the website. There is one row at most: without it the site shows the
+/// footer in shared/config/footer.ts, where the shape of the lists is too
+model Footer {
+  id          Int      @id @default(1)
+  heading     String
+  buttonLabel String
+  buttonHref  String
+  email       String?
+  /// The columns: [{ title, links: [{ label, href }] }]
+  groups      Json
+  /// [{ network, url }]
+  socials     Json
+  updatedAt   DateTime @updatedAt
+}
+
+enum Team {
+  ENGINEERING
+  DESIGN
+  PRODUCT
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+enum SalaryPeriod {
+  HOUR
+  MONTH
+  YEAR
+}
+
+enum JobStatus {
+  DRAFT
+  OPEN
+  CLOSED
+}
+
+// ---------------------------------------------------------------- Incoming
+
+/// Sent through the contact form.
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  company   String?
+  /// The choice under "I'm interested in"
+  topic     String
+  message   String
+  status    RequestStatus @default(NEW)
+  /// For the team only
+  notes     String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+/// Sent through "Ask for a demo".
+model DemoRequest {
+  id          String        @id @default(cuid())
+  /// Empty once the product is deleted. productName still tells which it was
+  product     Product?      @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productId   String?
+  productName String
+  name        String
+  email       String
+  phone       String
+  company     String?
+  message     String
+  status      RequestStatus @default(NEW)
+  notes       String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([status, createdAt])
+  @@index([productId])
+  @@index([email])
+}
+
+/// Sent through "Apply for this role". Without a job it is an open application.
+model Application {
+  id         String            @id @default(cuid())
+  /// Empty for an open application, or once the job is deleted
+  job        Job?              @relation(fields: [jobId], references: [id], onDelete: SetNull)
+  jobId      String?
+  /// The title at the time, or "Open application"
+  jobTitle   String
+  name       String
+  email      String
+  /// Link to their work
+  link       String?
+  /// Why this role?
+  motivation String
+  /// Address of the resume on Cloudinary, uploaded as private: it only opens through a
+  /// signed link that expires, made on the server
+  resumeUrl  String
+  status     ApplicationStatus @default(NEW)
+  notes      String?
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  @@index([status, createdAt])
+  @@index([jobId, createdAt])
+  @@index([email])
+}
+
+enum RequestStatus {
+  NEW
+  IN_PROGRESS
+  DONE
+  SPAM
+}
+
+enum ApplicationStatus {
+  NEW
+  REVIEWING
+  INTERVIEW
+  OFFER
+  HIRED
+  REJECTED
+  SPAM
+}
+
+// ---------------------------------------------------------------- Accounts
+
+/// Someone who can sign in: an admin, or later a customer.
+model User {
+  id                    String        @id @default(cuid())
+  name                  String
+  /// Saved in lower case, so that each address has one account
+  email                 String        @unique
+  /// Never the password itself, only its hash
+  passwordHash          String
+  /// Only while the password is one that we generated: until when it works. It can't be used
+  /// to get in, just to choose another
+  tempPasswordExpiresAt DateTime?
+  /// Decides which portal opens. Signing up can only make customers
+  role                  UserRole      @default(CUSTOMER)
+  status                UserStatus    @default(ACTIVE)
+  /// Empty until the code sent by email has been entered
+  emailVerifiedAt       DateTime?
+  /// Wrong passwords in a row, and the pause that follows too many
+  failedLogins          Int           @default(0)
+  lockedUntil           DateTime?
+  lastLoginAt           DateTime?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  sessions              Session[]
+  codes                 OneTimeCode[]
+
+  @@index([role, createdAt])
+}
+
+enum UserRole {
+  ADMIN
+  CUSTOMER
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+/// One sign-in on one device. Access tokens carry its id and are not saved: they
+/// are signed and expire within minutes.
+model Session {
+  id            String         @id @default(cuid())
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String
+  userAgent     String?
+  ipAddress     String?
+  /// Set on signing out, on a new password, or when a refresh token is used twice
+  revokedAt     DateTime?
+  expiresAt     DateTime
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  refreshTokens RefreshToken[]
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}
+
+/// Swapped for a new one every time it is used. A used one that comes back was
+/// probably stolen, so the whole session ends.
+model RefreshToken {
+  id        String    @id @default(cuid())
+  session   Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  sessionId String
+  /// Never the token itself, only its hash
+  tokenHash String    @unique
+  usedAt    DateTime?
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([sessionId])
+  @@index([expiresAt])
+}
+
+/// A code sent by email. It works once, for a few minutes and a few tries.
+model OneTimeCode {
+  id        String      @id @default(cuid())
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId    String
+  purpose   CodePurpose
+  /// Never the code itself, only its hash, made with a secret of the server
+  codeHash  String
+  /// Wrong tries so far
+  attempts  Int         @default(0)
+  usedAt    DateTime?
+  expiresAt DateTime
+  createdAt DateTime    @default(now())
+
+  @@index([userId, purpose, createdAt])
+  @@index([expiresAt])
+}
+
+enum CodePurpose {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}

@@ -10,35 +10,36 @@ const layouts = {
     article: "gap-6 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-10 lg:gap-18",
     picture: "",
     text: stacked,
+    height: "h-[400px] sm:h-[460px]",
   },
   /** Picture on the right. */
   flip: {
     article: "gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-10 lg:gap-18",
     picture: "md:order-1",
     text: stacked,
+    height: "h-[430px] sm:h-[460px]",
   },
   /** Text under a wide picture. */
   full: {
     article: "gap-8",
     picture: "",
     text: "grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]",
+    height: "h-[400px] sm:h-[540px]",
   },
 };
 
 type CaseStudyProps = {
   project: Project;
-  /** Tailwind height classes of the picture. */
-  pictureHeight: string;
   layout?: keyof typeof layouts;
 };
 
-export function CaseStudy({ project, pictureHeight, layout = "default" }: CaseStudyProps) {
+export function CaseStudy({ project, layout = "default" }: CaseStudyProps) {
   const classes = layouts[layout];
 
   return (
     <article className={`grid grid-cols-1 items-center ${classes.article}`}>
       <Reveal className={classes.picture}>
-        <ProjectPicture id={project.id} height={pictureHeight} />
+        <ProjectPicture project={project} height={classes.height} />
       </Reveal>
       <Reveal className={classes.text}>
         <div className="flex flex-col gap-1.5">

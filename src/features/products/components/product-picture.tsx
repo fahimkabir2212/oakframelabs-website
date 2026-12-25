@@ -1,16 +1,20 @@
-import type { ProductId } from "../data/products";
+import type { ComponentType } from "react";
+import { UploadedPicture } from "@/shared/components/uploaded-picture";
+import type { Product } from "../data/products";
 import { BillingPicture } from "./billing-picture";
 import { FlowPicture } from "./flow-picture";
 import { MonitorPicture } from "./monitor-picture";
 
-const pictures = {
+const pictures: Partial<Record<string, ComponentType<{ className: string }>>> = {
   monitor: MonitorPicture,
   flow: FlowPicture,
   billing: BillingPicture,
 };
 
-export function ProductPicture({ id, className }: { id: ProductId; className: string }) {
-  const Picture = pictures[id];
+export function ProductPicture({ product, className }: { product: Product; className: string }) {
+  const { imageUrl, imageAlt, picture } = product;
+  const Drawn = imageUrl ? undefined : pictures[picture ?? ""];
 
-  return <Picture className={className} />;
+  if (Drawn) return <Drawn className={className} />;
+  return <UploadedPicture url={imageUrl} alt={imageAlt} className={className} />;
 }

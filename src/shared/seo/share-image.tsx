@@ -52,7 +52,8 @@ async function drawShareImage(heading: string) {
           style={{
             display: "flex",
             maxWidth: 670,
-            fontSize: 72,
+            // The title of a post can be long
+            fontSize: heading.length > 60 ? 54 : 72,
             lineHeight: 1.08,
             letterSpacing: "-0.035em",
             textWrap: "balance",

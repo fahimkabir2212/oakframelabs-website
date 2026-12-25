@@ -1,31 +1,100 @@
-export type Team = "Engineering" | "Design" | "Product";
+import type { Prisma } from "@/generated/prisma/client";
+import { offers } from "./content";
 
+export const teamLabels = { ENGINEERING: "Engineering", DESIGN: "Design", PRODUCT: "Product" };
+
+export const employmentLabels = {
+  FULL_TIME: "Full time",
+  PART_TIME: "Part time",
+  CONTRACT: "Contract",
+  INTERNSHIP: "Internship",
+};
+
+export const salaryPeriodLabels = { HOUR: "an hour", MONTH: "a month", YEAR: "a year" };
+
+export const teams = Object.values(teamLabels);
+
+export const openApplication = "Open application";
+
+/** A job from the database, in the words that the site shows. */
 export type Role = {
-  /** The last part of the page's address: /careers/<id>. Keep it once the role is published. */
-  id: string;
+  /** The last part of the page's address: /careers/<slug>. */
+  slug: string;
   title: string;
-  team: Team;
+  team: string;
   hours: string;
   location: string;
+  /** Empty if the salary isn't told. */
   salary: string;
   summary: string;
   duties: string[];
   requirements: string[];
+  offers: string[];
 };
 
-export const teams: Team[] = ["Engineering", "Design", "Product"];
+export const jobFields = {
+  slug: true,
+  title: true,
+  team: true,
+  employment: true,
+  location: true,
+  salaryMin: true,
+  salaryMax: true,
+  salaryCurrency: true,
+  salaryPeriod: true,
+  summary: true,
+  duties: true,
+  requirements: true,
+  offers: true,
+} satisfies Prisma.JobSelect;
 
-export const openApplication = "Open application";
+type JobData = Prisma.JobGetPayload<{ select: typeof jobFields }>;
 
-// Sample roles with made-up salaries. Replace them with real openings before launch.
-export const roles: Role[] = [
+function salaryText({ salaryMin, salaryMax, salaryCurrency, salaryPeriod }: JobData) {
+  const amounts = [...new Set([salaryMin, salaryMax])].filter((amount) => amount !== null);
+  if (amounts.length === 0) return "";
+  const money = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: salaryCurrency,
+    maximumFractionDigits: 0,
+  });
+  return `${amounts.map((amount) => money.format(amount)).join(" – ")} ${salaryPeriodLabels[salaryPeriod]}`;
+}
+
+export function toRole(job: JobData): Role {
+  const { slug, title, location, summary, duties, requirements } = job;
+  return {
+    slug,
+    title,
+    location,
+    summary,
+    duties,
+    requirements,
+    offers: job.offers,
+    team: teamLabels[job.team],
+    hours: employmentLabels[job.employment],
+    salary: salaryText(job),
+  };
+}
+
+const shared = {
+  employment: "FULL_TIME",
+  location: "Remote or hybrid",
+  salaryCurrency: "USD",
+  salaryPeriod: "YEAR",
+  offers,
+} as const;
+
+// Sample jobs with made-up salaries. npm run db:seed copies them to the database, and the
+// admin panel changes them there. These are only shown while the site has no database.
+export const sampleJobs: JobData[] = [
   {
-    id: "full-stack-engineer",
+    ...shared,
+    slug: "full-stack-engineer",
     title: "Full-stack engineer",
-    team: "Engineering",
-    hours: "Full time",
-    location: "Remote or hybrid",
-    salary: "$70,000 – $95,000 a year",
+    team: "ENGINEERING",
+    salaryMin: 70000,
+    salaryMax: 95000,
     summary:
       "Build web applications for our clients and our own products, from the database and API to the interface.",
     duties: [
@@ -40,12 +109,12 @@ export const roles: Role[] = [
     ],
   },
   {
-    id: "mobile-app-developer",
+    ...shared,
+    slug: "mobile-app-developer",
     title: "Mobile app developer",
-    team: "Engineering",
-    hours: "Full time",
-    location: "Remote or hybrid",
-    salary: "$70,000 – $95,000 a year",
+    team: "ENGINEERING",
+    salaryMin: 70000,
+    salaryMax: 95000,
     summary:
       "Build iOS and Android apps for our clients, from the first prototype to the store release.",
     duties: [
@@ -60,12 +129,12 @@ export const roles: Role[] = [
     ],
   },
   {
-    id: "product-designer",
+    ...shared,
+    slug: "product-designer",
     title: "Product designer",
-    team: "Design",
-    hours: "Full time",
-    location: "Remote or hybrid",
-    salary: "$60,000 – $85,000 a year",
+    team: "DESIGN",
+    salaryMin: 60000,
+    salaryMax: 85000,
     summary:
       "Design web and mobile products with our engineers, from early sketches to finished screens.",
     duties: [
@@ -80,12 +149,12 @@ export const roles: Role[] = [
     ],
   },
   {
-    id: "software-product-manager",
+    ...shared,
+    slug: "software-product-manager",
     title: "Software product manager",
-    team: "Product",
-    hours: "Full time",
-    location: "Remote or hybrid",
-    salary: "$75,000 – $100,000 a year",
+    team: "PRODUCT",
+    salaryMin: 75000,
+    salaryMax: 100000,
     summary:
       "Lead client projects and our own products, and keep each team working on what matters most.",
     duties: [
@@ -100,7 +169,3 @@ export const roles: Role[] = [
     ],
   },
 ];
-
-export function findRole(id: string) {
-  return roles.find((role) => role.id === id);
-}
