@@ -6,9 +6,8 @@ import type { User, UserRole } from "@/generated/prisma/client";
 import { ApiError } from "@/shared/server/api";
 import { getDb } from "@/shared/server/db";
 import { requireEnv } from "@/shared/server/env";
+import { accessCookie, refreshCookie, signedInCookie } from "../cookie-names";
 
-const accessCookie = "access_token";
-const refreshCookie = "refresh_token";
 const accessSeconds = 15 * 60;
 const sessionSeconds = 30 * 24 * 60 * 60;
 /** Two tabs may refresh at the same moment. That is not a stolen token. */
@@ -35,12 +34,14 @@ async function setCookies(sessionId: string, refreshToken: string, expiresAt: Da
   store.set(accessCookie, accessToken, { ...options, path: "/", maxAge: accessSeconds });
   // Only sent to the sign-in APIs, which are the only ones that need it
   store.set(refreshCookie, refreshToken, { ...options, path: "/api/auth", expires: expiresAt });
+  store.set(signedInCookie, "1", { ...options, path: "/", expires: expiresAt });
 }
 
 async function clearCookies() {
   const store = await cookies();
   store.delete({ name: accessCookie, path: "/" });
   store.delete({ name: refreshCookie, path: "/api/auth" });
+  store.delete({ name: signedInCookie, path: "/" });
 }
 
 export async function startSession(userId: string, request: Request) {
@@ -63,14 +64,20 @@ export async function refreshSession() {
   const db = getDb();
   const token = (await cookies()).get(refreshCookie)?.value;
   const signedOut = new ApiError(401, "Please sign in again.", "SIGNED_OUT");
-  if (!token) throw signedOut;
+  if (!token) {
+    await clearCookies();
+    throw signedOut;
+  }
 
   const now = new Date();
   const found = await db.refreshToken.findUnique({
     where: { tokenHash: hashToken(token) },
     include: { session: { include: { user: true } } },
   });
-  if (!found) throw signedOut;
+  if (!found) {
+    await clearCookies();
+    throw signedOut;
+  }
   const { session } = found;
   if (session.revokedAt || session.expiresAt <= now || session.user.status !== "ACTIVE") {
     await clearCookies();

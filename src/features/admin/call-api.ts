@@ -45,6 +45,9 @@ export async function callApi(
       response = await call(path, method, body);
     return { ...(await response.json()), ok: response.ok };
   } catch {
-    return { ok: false, error: "This did not reach the server. Check your connection and try again." };
+    return {
+      ok: false,
+      error: "This did not reach the server. Check your connection and try again.",
+    };
   }
 }

@@ -16,7 +16,9 @@ const list = (label: string) =>
       (Array.isArray(value) ? value : String(value ?? "").split("\n"))
         .map((item) => String(item).trim())
         .filter(Boolean),
-    z.array(z.string().max(200, `A line under ${label} is too long.`)).max(20, `${label} has too many lines.`),
+    z
+      .array(z.string().max(200, `A line under ${label} is too long.`))
+      .max(20, `${label} has too many lines.`),
   );
 
 const wholeNumber = (label: string) =>

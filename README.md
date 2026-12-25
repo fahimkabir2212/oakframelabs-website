@@ -35,6 +35,12 @@ get a generated password by email, which they have to change when they first sig
 Admins read what came in through the forms, and change the projects, products and jobs of
 the site. A change is on the site at once. Without `DATABASE_URL` the site shows the sample content instead.
 
+The panel is built with [shadcn/ui](https://ui.shadcn.com), and is a root layout of its own:
+its styles are in `src/app/admin/admin.css`, apart from those of the website. The components
+are in `src/shared/ui`. Add another with `npx shadcn@latest add <name>`, which follows
+`components.json`. A table keeps its search, filter, order and page in the address
+(`features/admin/table-view.ts`), and `features/admin/components/data-table.tsx` draws it.
+
 ## APIs
 
 Each takes a form or JSON. Mistakes come back as `{ error, code?, fields? }`.
@@ -65,6 +71,7 @@ Each takes a form or JSON. Mistakes come back as `{ error, code?, fields? }`.
 
 The tokens are in cookies that scripts on the page can't read. The access token works for
 15 minutes, a sign-in for 30 days. An API for admins is wrapped in `adminRoute`.
+`src/proxy.ts` sends signed-out visitors of `/admin` to the sign-in page before anything loads.
 
 ## Folders
 
@@ -80,6 +87,7 @@ src/
       index.ts      What other features and routes may import
   scripts/      Commands to run by hand.
   shared/       Used by several features: header, footer, buttons, forms, styles, images.
+    ui/           Components of shadcn/ui, only for the admin panel.
 ```
 
 ## Styling
@@ -126,13 +134,12 @@ in the list on the careers page and an entry in the sitemap. The salaries there 
 
 ## Server and client components
 
-Everything is a server component except these, which need the browser:
+On the website everything is a server component except these, which need the browser:
 
 - `shared/components/site-nav.tsx`: mobile menu and current page
 - `shared/components/form.tsx`: sends a form, and says so in a toast
 - `shared/components/checked-form.tsx` and `fields.tsx`: check the fields, and show what is
   wrong under them. `field-problem.ts` has the rules
-- `shared/components/password-field.tsx`: a password, with an eye to show it
 - `shared/components/submit-button.tsx`: says when a form is being sent
 - `shared/components/toasts.tsx`: messages in the corner, with Sonner: `showToast("Saved.")`
 - `shared/components/file-field.tsx`: the chosen file, and checks of its type and size

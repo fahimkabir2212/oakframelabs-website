@@ -19,55 +19,70 @@ export type EntryRow = {
 
 const row = { id: true, name: true, email: true, status: true, createdAt: true } as const;
 
-type Search = { status?: string; take: number; skip?: number };
+/** What a table of entries can be sorted by. */
+export const entrySorts = ["name", "about", "status", "createdAt"] as const;
+export type EntrySearch = {
+  q: string;
+  status?: string;
+  sort: (typeof entrySorts)[number];
+  descending: boolean;
+  page: number;
+};
 
-/** The newest entries first. A status that doesn't exist counts as none. */
-async function findRows(kind: EntryKind, { status, take, skip }: Search): Promise<EntryRow[]> {
+/**
+ * One page of entries, and how many there are in all. A status that doesn't exist counts
+ * as none, and a page after the last one as the last.
+ */
+export async function listEntries(
+  kind: EntryKind,
+  { q, status, sort, descending, page }: EntrySearch,
+  take = pageSize,
+) {
   const db = await getAdminDb();
-  const page = { take, skip, orderBy: { createdAt: "desc" } } as const;
+  const has = { contains: q, mode: "insensitive" } as const;
+  const by = descending ? ("desc" as const) : ("asc" as const);
+  const onPage = (total: number) => {
+    const pages = Math.max(Math.ceil(total / take), 1);
+    const current = Math.min(page, pages);
+    return { take, skip: (current - 1) * take, total, pages, page: current };
+  };
+  // The newest first where the rest is the same
+  const then = { createdAt: "desc" } as const;
+  const request = z.enum(RequestStatus).optional().catch(undefined).parse(status);
+
   if (kind === "messages") {
-    const where = { status: z.enum(RequestStatus).optional().catch(undefined).parse(status) };
-    const rows = await db.contactMessage.findMany({ where, ...page, select: { ...row, topic: true } });
-    return rows.map(({ topic, ...rest }) => ({ ...rest, about: topic }));
+    const where = { status: request, OR: [{ name: has }, { email: has }, { topic: has }] };
+    const { take, skip, ...counts } = onPage(await db.contactMessage.count({ where }));
+    const orderBy = [sort === "about" ? { topic: by } : { [sort]: by }, then];
+    const select = { ...row, topic: true };
+    const found = await db.contactMessage.findMany({ where, take, skip, orderBy, select });
+    return {
+      ...counts,
+      rows: found.map(({ topic, ...rest }): EntryRow => ({ ...rest, about: topic })),
+    };
   }
   if (kind === "demos") {
-    const where = { status: z.enum(RequestStatus).optional().catch(undefined).parse(status) };
-    const rows = await db.demoRequest.findMany({
-      where,
-      ...page,
-      select: { ...row, productName: true },
-    });
-    return rows.map(({ productName, ...rest }) => ({ ...rest, about: productName }));
+    const where = { status: request, OR: [{ name: has }, { email: has }, { productName: has }] };
+    const { take, skip, ...counts } = onPage(await db.demoRequest.count({ where }));
+    const orderBy = [sort === "about" ? { productName: by } : { [sort]: by }, then];
+    const select = { ...row, productName: true };
+    const found = await db.demoRequest.findMany({ where, take, skip, orderBy, select });
+    return {
+      ...counts,
+      rows: found.map(({ productName, ...rest }): EntryRow => ({ ...rest, about: productName })),
+    };
   }
-  const where = { status: z.enum(ApplicationStatus).optional().catch(undefined).parse(status) };
-  const rows = await db.application.findMany({ where, ...page, select: { ...row, jobTitle: true } });
-  return rows.map(({ jobTitle, ...rest }) => ({ ...rest, about: jobTitle }));
-}
-
-/** One page of entries. Reads one more than it shows, to know if there is a next page. */
-export async function listEntries(kind: EntryKind, status: string | undefined, page: number) {
-  const rows = await findRows(kind, { status, take: pageSize + 1, skip: (page - 1) * pageSize });
-  return { rows: rows.slice(0, pageSize), hasMore: rows.length > pageSize };
-}
-
-/** For the first page of the panel: how many are new, and what came in last. */
-export async function getOverview() {
-  const db = await getAdminDb();
-  const where = { status: "NEW" } as const;
-  const [messages, demos, applications, ...latest] = await Promise.all([
-    db.contactMessage.count({ where }),
-    db.demoRequest.count({ where }),
-    db.application.count({ where }),
-    ...(["messages", "demos", "applications"] as const).map(async (kind) =>
-      (await findRows(kind, { take: 8 })).map((entry) => ({ ...entry, kind })),
-    ),
-  ]);
+  const where = {
+    status: z.enum(ApplicationStatus).optional().catch(undefined).parse(status),
+    OR: [{ name: has }, { email: has }, { jobTitle: has }],
+  };
+  const { take: size, skip, ...counts } = onPage(await db.application.count({ where }));
+  const orderBy = [sort === "about" ? { jobTitle: by } : { [sort]: by }, then];
+  const select = { ...row, jobTitle: true };
+  const found = await db.application.findMany({ where, take: size, skip, orderBy, select });
   return {
-    unread: { messages, demos, applications },
-    latest: latest
-      .flat()
-      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-      .slice(0, 8),
+    ...counts,
+    rows: found.map(({ jobTitle, ...rest }): EntryRow => ({ ...rest, about: jobTitle })),
   };
 }
 

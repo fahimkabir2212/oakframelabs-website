@@ -1,23 +1,36 @@
-import Link from "next/link";
+import { cookies } from "next/headers";
 import { Suspense, type ReactNode } from "react";
-import { AdminNav } from "@/features/admin/components/admin-nav";
-import { Logo } from "@/shared/components/logo";
+import { PanelHeader } from "@/features/admin/components/panel-header";
+import { PanelLoading } from "@/features/admin/components/panel-loading";
+import { PanelSidebar } from "@/features/admin/components/panel-sidebar";
+import { RestoreSignIn } from "@/features/admin/components/restore-sign-in";
+import { getPanel } from "@/features/admin/server/dashboard";
+import { SidebarInset, SidebarProvider } from "@/shared/ui/sidebar";
+
+/**
+ * The menu and the bar around every page, only for admins. Anyone else sees nothing of it
+ * while the sign-in is renewed or the sign-in page opens. The sidebar stays as they left it.
+ */
+async function Panel({ children }: { children: ReactNode }) {
+  const panel = await getPanel();
+  if (!panel) return <RestoreSignIn placeholder={<PanelLoading />} />;
+  const isOpen = (await cookies()).get("sidebar_state")?.value !== "false";
+
+  return (
+    <SidebarProvider defaultOpen={isOpen}>
+      <PanelSidebar panel={panel} />
+      <SidebarInset className="min-w-0">
+        <PanelHeader />
+        <div className="mx-auto w-full max-w-7xl p-4 lg:p-6">{children}</div>
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
 
 export default function PanelLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex grow flex-col md:flex-row">
-      <header className="flex flex-col gap-4 bg-ink px-5 py-4 md:sticky md:top-0 md:h-svh md:w-[232px] md:shrink-0 md:gap-7 md:overflow-y-auto md:py-7">
-        <Link className="self-start md:px-3" href="/admin">
-          <Logo className="w-[140px]" />
-        </Link>
-        {/* Which page is open is only known once someone asks for it */}
-        <Suspense fallback={<div className="h-10" />}>
-          <AdminNav />
-        </Suspense>
-      </header>
-      <main className="on-light flex min-w-0 grow flex-col bg-mist px-5 py-8 text-ink md:px-10 md:py-10">
-        <div className="w-full max-w-[1040px]">{children}</div>
-      </main>
-    </div>
+    <Suspense fallback={<PanelLoading />}>
+      <Panel>{children}</Panel>
+    </Suspense>
   );
 }

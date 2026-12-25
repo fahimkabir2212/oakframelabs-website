@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdminForm } from "@/features/admin/components/admin-form";
 import { AdminGate } from "@/features/admin/components/admin-gate";
 import { DeleteButton } from "@/features/admin/components/delete-button";
 import { JobFields } from "@/features/admin/components/job-fields";
+import { PageTitle } from "@/features/admin/components/page-title";
 import { ProductFields } from "@/features/admin/components/product-fields";
 import { ProjectFields } from "@/features/admin/components/project-fields";
 import { contentKinds, isContentKind } from "@/features/admin/data/kinds";
@@ -36,30 +36,24 @@ async function Editor({ params }: Props) {
 
   const list = `/admin/content/${kind}`;
   const endpoint = `/api/admin/content/${kind}${id ? `/${id}` : ""}`;
-  const { title: listTitle, one } = contentKinds[kind];
+  const { one } = contentKinds[kind];
 
   return (
-    <>
-      <Link className="text-sm font-medium underline underline-offset-4" href={list}>
-        {listTitle}
-      </Link>
-      <h1 className="mt-3 mb-7 text-h2">{title ?? `New ${one}`}</h1>
-      <section className="max-w-[760px] border border-line-card bg-card p-5 sm:p-7">
-        <AdminForm
-          label={title ?? `New ${one}`}
-          endpoint={endpoint}
-          method={id ? "PUT" : "POST"}
-          after={list}
-        >
-          {fields}
-        </AdminForm>
-      </section>
-      {id && (
-        <div className="mt-8">
-          <DeleteButton endpoint={endpoint} what={`this ${one}`} after={list} />
-        </div>
-      )}
-    </>
+    <div className="flex flex-col gap-6">
+      <PageTitle title={title ?? `New ${one}`}>
+        {id && (
+          <DeleteButton label="Delete" endpoint={endpoint} what={`this ${one}`} after={list} />
+        )}
+      </PageTitle>
+      <AdminForm
+        label={title ?? `New ${one}`}
+        endpoint={endpoint}
+        method={id ? "PUT" : "POST"}
+        after={list}
+      >
+        {fields}
+      </AdminForm>
+    </div>
   );
 }
 

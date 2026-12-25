@@ -1,10 +1,11 @@
 import { Suspense, type ReactNode } from "react";
 import { getCurrentUser } from "@/features/auth/server/session";
+import { PageSkeleton } from "./page-skeleton";
 import { RestoreSignIn } from "./restore-sign-in";
 
 async function OnlyAdmins({ children }: { children: ReactNode }) {
   const user = await getCurrentUser();
-  return user?.role === "ADMIN" ? children : <RestoreSignIn />;
+  return user?.role === "ADMIN" ? children : <RestoreSignIn placeholder={<PageSkeleton />} />;
 }
 
 /**
@@ -13,7 +14,7 @@ async function OnlyAdmins({ children }: { children: ReactNode }) {
  */
 export function AdminGate({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={<p className="text-quiet">Loading…</p>}>
+    <Suspense fallback={<PageSkeleton />}>
       <OnlyAdmins>{children}</OnlyAdmins>
     </Suspense>
   );

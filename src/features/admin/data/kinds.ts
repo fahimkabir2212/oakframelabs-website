@@ -2,9 +2,19 @@ import type { ApplicationStatus, JobStatus, RequestStatus } from "@/generated/pr
 
 /** What people send through the forms. */
 export const entryKinds = {
-  messages: { title: "Messages", about: "Topic", empty: "No messages yet." },
-  demos: { title: "Demo requests", about: "Product", empty: "No demo requests yet." },
-  applications: { title: "Applications", about: "Role", empty: "No applications yet." },
+  messages: { title: "Messages", one: "Message", about: "Topic", empty: "No messages yet." },
+  demos: {
+    title: "Demo requests",
+    one: "Demo request",
+    about: "Product",
+    empty: "No demo requests yet.",
+  },
+  applications: {
+    title: "Applications",
+    one: "Application",
+    about: "Role",
+    empty: "No applications yet.",
+  },
 };
 
 /** What the site shows. */
@@ -19,6 +29,9 @@ export type EntryKind = keyof typeof entryKinds;
 export const isEntryKind = (kind: string): kind is EntryKind => Object.hasOwn(entryKinds, kind);
 export const isContentKind = (kind: string): kind is keyof typeof contentKinds =>
   Object.hasOwn(contentKinds, kind);
+
+/** For projects and products. */
+export const shownLabels = { PUBLISHED: "Published", HIDDEN: "Hidden" };
 
 const requestLabels: Record<RequestStatus, string> = {
   NEW: "New",
@@ -43,6 +56,13 @@ export const entryStatuses: Record<EntryKind, Record<string, string>> = {
   demos: requestLabels,
   applications: applicationLabels,
 };
+
+/** Where a status stands, for its colour. */
+export function statusTone(status: string) {
+  if (status === "NEW") return "new";
+  if (["DONE", "HIRED", "OPEN", "PUBLISHED"].includes(status)) return "good";
+  return ["IN_PROGRESS", "REVIEWING", "INTERVIEW", "OFFER"].includes(status) ? "active" : "off";
+}
 
 export const jobStatusLabels: Record<JobStatus, string> = {
   DRAFT: "Draft",

@@ -1,14 +1,14 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { callApi, refreshSignIn } from "../call-api";
 
 /**
  * Client component, shown when nobody is signed in: the access token may just have run
- * out. Gets a new one and shows the page again, or goes to the sign-in page.
+ * out. Shows the placeholder while it gets a new one and shows the page again, or goes to the sign-in page.
  */
-export function RestoreSignIn() {
+export function RestoreSignIn({ placeholder }: { placeholder: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -27,5 +27,5 @@ export function RestoreSignIn() {
     };
   }, [router, pathname]);
 
-  return <p className="text-quiet">One moment…</p>;
+  return placeholder;
 }

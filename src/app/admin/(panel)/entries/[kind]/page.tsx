@@ -1,66 +1,45 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { actionClass } from "@/features/admin/components/action-button";
 import { AdminGate } from "@/features/admin/components/admin-gate";
-import { EntryList } from "@/features/admin/components/entry-list";
+import { Pages } from "@/features/admin/components/data-table";
+import { EntryTable } from "@/features/admin/components/entry-table";
+import { PageTitle } from "@/features/admin/components/page-title";
+import { TableToolbar } from "@/features/admin/components/table-toolbar";
 import { entryKinds, entryStatuses, isEntryKind } from "@/features/admin/data/kinds";
-import { listEntries } from "@/features/admin/server/entries";
+import { entrySorts, listEntries } from "@/features/admin/server/entries";
+import { readView } from "@/features/admin/table-view";
 
 type Props = PageProps<"/admin/entries/[kind]">;
 
 async function Entries({ params, searchParams }: Props) {
   const { kind } = await params;
   if (!isEntryKind(kind)) notFound();
-  const query = await searchParams;
+  const { title, about, empty } = entryKinds[kind];
   const statuses = entryStatuses[kind];
-  const status =
-    typeof query.status === "string" && Object.hasOwn(statuses, query.status)
-      ? query.status
-      : undefined;
-  const page = Math.min(Math.max(Math.trunc(Number(query.page)) || 1, 1), 10_000);
-  const { rows, hasMore } = await listEntries(kind, status, page);
-
-  function address(nextStatus: string | undefined, nextPage = 1) {
-    const search = new URLSearchParams();
-    if (nextStatus) search.set("status", nextStatus);
-    if (nextPage > 1) search.set("page", String(nextPage));
-    return `/admin/entries/${kind}${search.size ? `?${search}` : ""}`;
-  }
+  const view = readView(`/admin/entries/${kind}`, await searchParams, {
+    statuses,
+    sorts: entrySorts,
+    defaultSort: "-createdAt",
+  });
+  const { rows, ...counts } = await listEntries(kind, view);
 
   return (
-    <>
-      <h1 className="mb-6 text-h2">{entryKinds[kind].title}</h1>
-      <nav className="mb-5 flex flex-wrap gap-2" aria-label="Filter by status">
-        {[undefined, ...Object.keys(statuses)].map((option) => (
-          <Link
-            key={option ?? "all"}
-            className="rounded-full border border-edge px-3.5 py-1 text-sm font-medium hover:border-ink aria-[current]:border-ink aria-[current]:bg-ink aria-[current]:text-mist"
-            href={address(option)}
-            aria-current={option === status ? "true" : undefined}
-          >
-            {option ? statuses[option] : "All"}
-          </Link>
-        ))}
-      </nav>
-      <EntryList
-        entries={rows.map((entry) => ({ ...entry, kind }))}
-        empty={status || page > 1 ? "Nothing here." : entryKinds[kind].empty}
+    <div className="flex flex-col gap-4">
+      <PageTitle title={title} />
+      <TableToolbar
+        key={kind}
+        view={view}
+        statuses={statuses}
+        placeholder={`Search name, email or ${about.toLowerCase()}`}
       />
-      {(page > 1 || hasMore) && (
-        <nav className="mt-5 flex gap-3" aria-label="Pages">
-          {page > 1 && (
-            <Link className={actionClass("quiet")} href={address(status, page - 1)}>
-              Newer
-            </Link>
-          )}
-          {hasMore && (
-            <Link className={actionClass("quiet")} href={address(status, page + 1)}>
-              Older
-            </Link>
-          )}
-        </nav>
-      )}
-    </>
+      <EntryTable
+        label={title}
+        entries={rows.map((entry) => ({ ...entry, kind }))}
+        about={about}
+        empty={empty}
+        view={view}
+      />
+      <Pages view={view} {...counts} />
+    </div>
   );
 }
 
