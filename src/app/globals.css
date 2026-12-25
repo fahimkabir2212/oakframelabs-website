@@ -17,5 +17,6 @@
 @import "../shared/styles/scrollbar.css";
 @import "../features/home/styles/design-art.css";
 @import "../features/home/styles/art-motion.css";
+@import "../features/home/styles/step-stack.css";
 @import "../features/work/styles/stepped-frame.css";
 @import "../features/products/styles/uptime.css";

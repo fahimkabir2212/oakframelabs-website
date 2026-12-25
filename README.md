@@ -106,6 +106,7 @@ Raw CSS is kept for these parts only:
 - `shared/styles/scrollbar.css`: the thin scrollbar
 - `features/home/styles/design-art.css`: dotted canvas and selection handles
 - `features/home/styles/art-motion.css`: the animations inside the service tiles
+- `features/home/styles/step-stack.css`: the cards of "How we work" that stack up
 - `features/work/styles/stepped-frame.css`: pictures cut with the logo's stepped corner
 - `features/products/styles/uptime.css`: uptime bars
 
@@ -182,5 +183,5 @@ On the website everything is a server component except these, which need the bro
 2. Server: give the site a hosted database and the settings in `.env.example`.
    Without them the forms say that something went wrong.
 3. Replace the sample content in `features/work/data`, `features/products/data`,
-   `features/careers/data` and `features/home/components/how-we-work.tsx`. Projects,
+   `features/careers/data` and `features/home/components/process/how-we-work.tsx`. Projects,
    products and jobs are changed in the admin panel once there is a database.

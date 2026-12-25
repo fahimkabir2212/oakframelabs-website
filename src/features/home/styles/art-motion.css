@@ -1,4 +1,4 @@
-/* The small animations inside the service tiles. Each one ends on the finished
+/* The small animations inside the service tiles and the steps of "How we work". Each one ends on the finished
    picture. Delays are set where they are used, with [animation-delay:…]. */
 @theme {
   --animate-art-rise: art-rise 700ms var(--ease-smooth) both;
@@ -7,6 +7,9 @@
   --animate-art-status: art-status 700ms ease-out both;
   --animate-art-cursor: art-cursor 1000ms cubic-bezier(0.65, 0, 0.35, 1) both;
   --animate-art-press: art-press 360ms ease-in-out both;
+  --animate-art-fill: art-fill 1200ms var(--ease-smooth) both;
+  --animate-art-move: art-move 900ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  --animate-art-draw: art-draw 1600ms cubic-bezier(0.65, 0, 0.35, 1) both;
 
   /* Slides up into place */
   @keyframes art-rise {
@@ -59,6 +62,33 @@
   @keyframes art-press {
     50% {
       transform: scale(0.94);
+    }
+  }
+
+  /* A progress bar */
+  @keyframes art-fill {
+    from {
+      transform: scaleX(0.2);
+    }
+  }
+
+  /* A task goes to the column beside it */
+  @keyframes art-move {
+    from {
+      transform: translateX(calc(-100% - 12px));
+    }
+    50% {
+      transform: translateX(calc(-50% - 6px)) rotate(2.5deg);
+    }
+  }
+
+  /* A line with a pathLength of 1 */
+  @keyframes art-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
     }
   }
 }
